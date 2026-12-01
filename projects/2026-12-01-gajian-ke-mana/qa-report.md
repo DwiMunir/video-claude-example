@@ -80,6 +80,10 @@
 | ✅ | license recorded: assets/voice-samples/narrator-tri.mp3 |
 | ✅ | license recorded: assets/voice-samples/narrator-wing.mp3 |
 | ✅ | license recorded: assets/voice-samples/temi-v2-line.mp3 |
-| ❌ | scene missing: scenes/9x16/index.html |
+| ✅ | 9x16: deterministic (no Date.now/Math.random) |
+| ✅ | 9x16: visual 30.00s vs VO 26.91s |
+| ✅ | 9x16: final 1080x1920 |
+| ✅ | 9x16: audio stream present |
+| ✅ | 9x16: loudness -14.3 LUFS |
 
 Manual checks still required: contact sheets in snaps/<ratio>/contact.png (text cut off, overlap, PPT feel), caption safe zone, facts vs research.md sources.

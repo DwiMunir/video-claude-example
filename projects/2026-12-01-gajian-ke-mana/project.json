@@ -16,7 +16,7 @@
     "style": "approved",
     "storyboard": "approved",
     "assets": "approved",
-    "scenes": "pending",
+    "scenes": "approved",
     "assembly": "pending",
     "qa": "pending",
     "voice": "approved"
@@ -74,10 +74,12 @@
     "enabled": true,
     "maxWords": 4,
     "position": "lower",
-    "fontFamily": null,
+    "fontFamily": "Nunito",
+    "fontWeight": 900,
     "color": "#FFFFFF",
-    "highlight": null,
-    "stroke": "#000000"
+    "highlight": "#FFD15C",
+    "stroke": "#102A56",
+    "sizeScale": 1
   },
   "decisions": [
     {
