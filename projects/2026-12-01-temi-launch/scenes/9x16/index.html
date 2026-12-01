@@ -627,7 +627,7 @@ camSet(FM,{fx:540,fy:960,z:1.06});cam(FM,1.2,{z:.96},'power2.out');
 
 /* ---------- s07 · "Deg-degan boleh… panik jangan. Tenang, cukup chat Temi." ---------- */
 thump(W('deg-degan')+.01);thump(W('deg-degan')+.47,.8);thump(W('deg-degan')+.97,.45);
-slap('#stat',FM-.06,{rot:3,spin:12,x:-260,y:4});
+slap('#stat',FM-.06,{rot:-4,spin:-12,x:-24,y:-4});   // top-right (as approved preview) so it never covers "Tenang,"
 const DG=W('deg-degan')+.04;
 tl.set('#deg',{autoAlpha:1},DG);
 tl.fromTo('#deg',{x:-700},{x:0,duration:.4,ease:'power4.out',immediateRender:false},DG);
@@ -652,7 +652,8 @@ rise(bw,[T7+.23,T7+.23,W('chat',1),W('temi',2)]);
 cam(T7+.02,1.3,{fy:1000,z:1.08},'power2.inOut');                          // push to Temi
 
 /* ---------- s08 · CTA "Coba gratis di sigap dot a i." — fields snap teal → blue → white, logo locked ---------- */
-const E1=W('temi',2)+.82,E2=E1+.22,E3=E1+.44;   // 30.75 / 30.97 / 31.19
+const WE=(w,n=0)=>{let k=0;for(const x of VO.words){if(norm(x[0])===w){if(k===n)return x[2];k++;}}};
+const E1=WE('temi',2)+.03,E2=E1+.22,E3=E1+.44;   // 30.75 / 30.97 / 31.19 ("Temi." ends 30.72, "Coba" 30.947)
 tl.set('#f-end',{autoAlpha:1,backgroundColor:'#5DE9DE'},E1);
 tl.set(['#bubble','#stat'],{autoAlpha:0},E1);
 camSet(E1,{fx:540,fy:960,z:1.0});

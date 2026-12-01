@@ -36,7 +36,20 @@
     "file": "assets/music/music.mp3",
     "volume": 0.22,
     "duckTo": 0.08,
-    "prompt": "30-second instrumental for a Gen Z fintech ad on TikTok. 0–6s: punchy heartbeat 808 double-kick, stuttering tension, short risers. At 6.5s a cartoonish 'pop' then a bright bouncy jersey-club-inspired pop beat at 140 bpm, glossy synth stabs, playful vocal-chop textures without words, energetic but friendly. Final 3s: big hit and short tail. No lyrics."
+    "prompt": "Eleven Music composition plan (style C): 0-8.9s dark punchy heartbeat 808 double-kick, stuttering tension, short risers; 8.9s starts instantly with a cartoonish pop into a bright bouncy jersey-club pop beat at 140 bpm, glossy synth stabs, playful wordless vocal chops; short energy break (filtered drums, stop, riser) then a big re-drop; groove continues to one big bright final hit and a short tail. Instrumental, no lyrics.",
+    "landmarks": {
+      "pop": 8.92,
+      "stopBeforePop": [
+        7.73,
+        8.92
+      ],
+      "breakStart": 15.77,
+      "reDrop": 17.063,
+      "finalHit": 33.27,
+      "bpm": 140.0,
+      "beatSec": 0.4285,
+      "end": 35.0
+    }
   },
   "captions": {
     "enabled": true,
