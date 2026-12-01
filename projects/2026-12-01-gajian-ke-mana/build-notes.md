@@ -97,3 +97,14 @@
 - 22.25–22.35: the phone is edge-on during the 3D turn.
 - The slot digits in s03 change every 1/24 s on purpose (chaos), and they freeze at 10.96.
 - Rendered captions (Nunito 900 around y 1262) will overlay the s05 chat wallpaper and the composer gap. That area is calm.
+
+## QA fix pass (qa-review.md, 2026-12-01)
+1. **PDF / caption band:** I moved the phone down and shortened the thread viewport. The phone (`#phoneMove`) now starts at y 190 instead of 110 and is 1406 tall. The viewport is 808 px and ends at world y 1190, and the composer moved up to local y 1216 (screen ≈1422–1538). s05 and s06 run at camera scale 1.0 (screen = world), so no chat content can reach the caption band. The recap chart bars went from 120 to 76 px. If `thread2` is too tall, it scrolls up at 23.30. The PDF bubble now arrives at **23.40** instead of 23.68 and stays readable until the 24.47 collapse (1.07 s). Its bottom edge is at y ≈1160.
+2. The lock screen now reads **"Selasa, 1 Desember"**.
+3. The frozen s04 "Pengeluaran ✓" chip moved from (640,1300) to (700,1040), so it sits above y 1190 during "lewat.".
+4. s03 chip orbit: rx went from 215 to 180, ry from 70 to 60, and the centre from y 300 to 345. The pre-orbit Modal and Pengeluaran positions moved left. Chip right edges are now ≤ ~880 px on screen, and the chips stay below the shout.
+5. The thread now fades fully out (20.28–20.40) before the stacked entries appear at 20.42, so the duplicate card is gone.
+6. The receipt is now a code-drawn **nota** with full contrast: "NOTA" title, five line items and **TOTAL 218.000**. The same artwork is used for the foreground nota and the photo-bubble thumbnail, on a darker table backdrop.
+7. The 18.25 lean is now s 1.12 with fy ≤ 880, so the header text stays below y 230. The header bar's top edge sits at ≈213.
+- The scroll math now uses the new viewport height (808). Timings were not changed apart from the PDF entrance.
+- Not done here (audio/assembly): music lift during the 18.4–20.2 lull, ending the caption at 27.0, the music fade-in, BT.709 tags, and trimming the audio to 30.0 s.

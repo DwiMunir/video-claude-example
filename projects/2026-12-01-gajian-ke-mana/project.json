@@ -17,8 +17,8 @@
     "storyboard": "approved",
     "assets": "approved",
     "scenes": "approved",
-    "assembly": "pending",
-    "qa": "pending",
+    "assembly": "approved",
+    "qa": "approved",
     "voice": "approved"
   },
   "voice": {
@@ -145,6 +145,11 @@
       "date": "2026-12-01",
       "gate": "qa",
       "decision": "QA FIX: scene fixes (PDF bubble out of caption band & ≥1 s, Selasa 1 Desember, chip/edge/duplicate/nota/header polish) sent to motion-builder; engine: music fade-in 0 (first hit on frame 1), music +5 dB during VO pause 18.3–20.25, caption hold 0.25 s, Rec.709 tags, audio trimmed to video length."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "qa",
+      "decision": "Re-check SHIP. Final out/2026-12-01-gajian-ke-mana-9x16.mp4 (30.0 s, 1080x1920, yuv420p Rec.709, AAC 48 kHz, −14.4 LUFS, 21.8 MB)."
     }
   ],
   "goal": "Brand awareness & product introduction for Temi (Sigap.ai) — campaign GAJIAN KE MANA?",
@@ -167,5 +172,6 @@
     "approvedByUser": true
   },
   "style": "C Dunia Chat",
-  "imageModel": "@cf/black-forest-labs/flux-2-klein-4b"
+  "imageModel": "@cf/black-forest-labs/flux-2-klein-4b",
+  "coverFrameSec": 28.5
 }

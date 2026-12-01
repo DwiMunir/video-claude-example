@@ -75,3 +75,13 @@ All rows pass. Gates research/hook/script/style/storyboard are approved, and the
 ## Cover frame
 - ★ **28.50 s**: the full end card, with Temi in the centre, Bayu and Bu Sari, both headlines, the Temi / sigap.ai lockup and the CTA, and no caption on screen.
 - Alternative, hook-style: **1.50 s**, Bayu mid-jump with "GAJIANNN!" and the money burst. The caption "Akhirnya bisa hidup tenang!" is burned in.
+
+---
+## Re-check after fixes (producer, 2026-12-01)
+- Blocking 1 (PDF bubble in caption band): fixed — chat ends y≤1190, PDF from 23.40 (≥1.07 s); verified at 23.9 s.
+- Blocking 2 (weekday): "Selasa, 1 Desember" verified at 0.3 s.
+- Non-blocking fixed: chip at 12.6 out of band; s03 chips inside margin; duplicate card removed; nota legible (verified 17.8/19.0); header below y 230.
+- Assembly: music fade-in 0 (first hit on frame 1); music +5 dB in VO pause (18.4–20.2 now −22.4 LUFS, was ≈−28); caption hold 0.25 s (no caption over end headline at 27.3); Rec.709 tagged (bt709/bt709/bt709, tv range); video & audio both 30.000 s; −14.4 LUFS integrated.
+- Open for the client (non-blocking): Temi squash ≤14 % on entrances; reply wording/PDF format; CTA "Mulai sekarang" vs site's "Coba Gratis" + waitlist.
+
+**Verdict: SHIP.** Cover: 28.5 s (out/cover-28.5s.png).
