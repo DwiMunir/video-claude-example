@@ -1,0 +1,303 @@
+{
+  "source": "elevenlabs-tts-with-timestamps",
+  "voiceId": "j0oas5XKKWRAofEDSB4S",
+  "model": "eleven_v4",
+  "language": "id",
+  "duration": 26.567,
+  "scenes": [
+    {
+      "id": "s01",
+      "voice": "narrator",
+      "start": 0.08,
+      "end": 3.44,
+      "text": "[excited, shouting] Gajian! [happy] Akhirnya bisa hidup tenang!"
+    },
+    {
+      "id": "s02",
+      "voice": "narrator",
+      "start": 3.88,
+      "end": 6.96,
+      "text": "[confused] Baru lima hari... [shocked] kok saldo udah ikut menghilang?"
+    },
+    {
+      "id": "s03",
+      "voice": "narrator",
+      "start": 7.264,
+      "end": 11.52,
+      "text": "[curious] Yang punya usaha? [puzzled] Omzet ada, tapi untungnya ke mana?"
+    },
+    {
+      "id": "s04",
+      "voice": "temi",
+      "start": 11.75,
+      "end": 16.07,
+      "text": "[playful] Eits! Duitnya jangan cuma lewat. [cheerful] Catat dulu dong!"
+    },
+    {
+      "id": "s05",
+      "voice": "narrator",
+      "start": 16.289,
+      "end": 21.34,
+      "text": "[upbeat] Tinggal chat, kirim suara, atau foto nota. [confident] Temi bantu catat semuanya!"
+    },
+    {
+      "id": "s06",
+      "voice": "narrator",
+      "start": 21.58,
+      "end": 26.54,
+      "text": "[warm] Biar uangmu nggak misterius lagi. [proud, smiling] Temi, teman kelola keuanganmu!"
+    }
+  ],
+  "words": [
+    {
+      "text": "Gajian!",
+      "start": 0.08,
+      "end": 1.12
+    },
+    {
+      "text": "Akhirnya",
+      "start": 1.472,
+      "end": 1.92
+    },
+    {
+      "text": "bisa",
+      "start": 2,
+      "end": 2.16
+    },
+    {
+      "text": "hidup",
+      "start": 2.24,
+      "end": 2.48
+    },
+    {
+      "text": "tenang!",
+      "start": 2.56,
+      "end": 3.44
+    },
+    {
+      "text": "Baru",
+      "start": 3.88,
+      "end": 3.96
+    },
+    {
+      "text": "lima",
+      "start": 4,
+      "end": 4.28
+    },
+    {
+      "text": "hari...",
+      "start": 4.4,
+      "end": 5.08
+    },
+    {
+      "text": "kok",
+      "start": 5.413,
+      "end": 5.44
+    },
+    {
+      "text": "saldo",
+      "start": 5.6,
+      "end": 5.76
+    },
+    {
+      "text": "udah",
+      "start": 5.8,
+      "end": 5.92
+    },
+    {
+      "text": "ikut",
+      "start": 6.04,
+      "end": 6.16
+    },
+    {
+      "text": "menghilang?",
+      "start": 6.213,
+      "end": 6.96
+    },
+    {
+      "text": "Yang",
+      "start": 7.264,
+      "end": 7.28
+    },
+    {
+      "text": "punya",
+      "start": 7.36,
+      "end": 7.52
+    },
+    {
+      "text": "usaha?",
+      "start": 7.6,
+      "end": 8.28
+    },
+    {
+      "text": "Omzet",
+      "start": 8.68,
+      "end": 8.88
+    },
+    {
+      "text": "ada,",
+      "start": 9.04,
+      "end": 9.6
+    },
+    {
+      "text": "tapi",
+      "start": 9.76,
+      "end": 10.16
+    },
+    {
+      "text": "untungnya",
+      "start": 10.24,
+      "end": 10.56
+    },
+    {
+      "text": "ke",
+      "start": 10.64,
+      "end": 10.72
+    },
+    {
+      "text": "mana?",
+      "start": 10.8,
+      "end": 11.52
+    },
+    {
+      "text": "Eits!",
+      "start": 11.75,
+      "end": 12.35
+    },
+    {
+      "text": "Duitnya",
+      "start": 12.47,
+      "end": 12.95
+    },
+    {
+      "text": "jangan",
+      "start": 13.03,
+      "end": 13.27
+    },
+    {
+      "text": "cuma",
+      "start": 13.31,
+      "end": 13.51
+    },
+    {
+      "text": "lewat.",
+      "start": 13.59,
+      "end": 14.35
+    },
+    {
+      "text": "Catat",
+      "start": 14.676,
+      "end": 14.79
+    },
+    {
+      "text": "dulu",
+      "start": 14.87,
+      "end": 15.19
+    },
+    {
+      "text": "dong!",
+      "start": 15.43,
+      "end": 16.07
+    },
+    {
+      "text": "Tinggal",
+      "start": 16.289,
+      "end": 16.54
+    },
+    {
+      "text": "chat,",
+      "start": 16.7,
+      "end": 17.14
+    },
+    {
+      "text": "kirim",
+      "start": 17.26,
+      "end": 17.5
+    },
+    {
+      "text": "suara,",
+      "start": 17.58,
+      "end": 18.1
+    },
+    {
+      "text": "atau",
+      "start": 18.22,
+      "end": 18.5
+    },
+    {
+      "text": "foto",
+      "start": 18.54,
+      "end": 18.78
+    },
+    {
+      "text": "nota.",
+      "start": 18.86,
+      "end": 19.42
+    },
+    {
+      "text": "Temi",
+      "start": 19.647,
+      "end": 19.82
+    },
+    {
+      "text": "bantu",
+      "start": 19.98,
+      "end": 20.3
+    },
+    {
+      "text": "catat",
+      "start": 20.38,
+      "end": 20.62
+    },
+    {
+      "text": "semuanya!",
+      "start": 20.7,
+      "end": 21.34
+    },
+    {
+      "text": "Biar",
+      "start": 21.58,
+      "end": 21.82
+    },
+    {
+      "text": "uangmu",
+      "start": 21.9,
+      "end": 22.3
+    },
+    {
+      "text": "nggak",
+      "start": 22.34,
+      "end": 22.5
+    },
+    {
+      "text": "misterius",
+      "start": 22.54,
+      "end": 23.02
+    },
+    {
+      "text": "lagi.",
+      "start": 23.1,
+      "end": 23.74
+    },
+    {
+      "text": "Temi,",
+      "start": 23.971,
+      "end": 24.5
+    },
+    {
+      "text": "teman",
+      "start": 24.62,
+      "end": 24.94
+    },
+    {
+      "text": "kelola",
+      "start": 25.02,
+      "end": 25.42
+    },
+    {
+      "text": "keuanganmu!",
+      "start": 25.5,
+      "end": 26.54
+    }
+  ]
+}

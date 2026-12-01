@@ -1,0 +1,114 @@
+{
+  "slug": "2026-12-01-gajian-ke-mana",
+  "title": "Gajian ke Mana",
+  "createdAt": "2026-12-01",
+  "language": "id",
+  "formats": [
+    "9x16"
+  ],
+  "targetDurationSec": 30,
+  "fps": 30,
+  "gates": {
+    "brief": "approved",
+    "research": "approved",
+    "hook": "approved",
+    "script": "approved",
+    "style": "pending",
+    "storyboard": "pending",
+    "assets": "pending",
+    "scenes": "pending",
+    "assembly": "pending",
+    "qa": "pending",
+    "voice": "approved"
+  },
+  "voice": {
+    "voiceId": "j0oas5XKKWRAofEDSB4S",
+    "voiceName": "Temi V2",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.3,
+      "similarity_boost": 0.8
+    },
+    "speed": 1
+  },
+  "music": {
+    "source": null,
+    "file": null,
+    "volume": 0.22,
+    "duckTo": 0.08
+  },
+  "captions": {
+    "enabled": true,
+    "maxWords": 4,
+    "position": "lower",
+    "fontFamily": null,
+    "color": "#FFFFFF",
+    "highlight": null,
+    "stroke": "#000000"
+  },
+  "decisions": [
+    {
+      "date": "2026-12-01",
+      "gate": "brief",
+      "decision": "User supplied full creative brief (input/raw.md): 9:16, 30 s, Bahasa Indonesia, humorous; script & storyboard used as-is (research & hook ranking skipped by user choice; product facts already verified on sigap.ai in project 2026-12-01-temi-launch, copied to research-prev.md)."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "style",
+      "decision": "\"Premium 3D\" realised as 2.5D: Flux 3D-render-style human characters (multiple poses/expressions, consistent seeds, cutouts) animated with GSAP; 3D-style props; 2D UI; official Temi asset only."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "script",
+      "decision": "S06 dashboard replaced by chat recap card (Pemasukan/Pengeluaran/Untung) + PDF report, matching the real product (no invented app dashboard)."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "voice",
+      "decision": "Two voices: Temi = Temi V2 (s04); narrator chosen from samples. Model eleven_v4 with emotion tags."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "voice",
+      "decision": "Narrator = Maya (U3dExJoUNcmTY5H6GMuG) after 4 v4 samples (Senandika, Tri, WING, Maya); Temi = Temi V2."
+    }
+  ],
+  "goal": "Brand awareness & product introduction for Temi (Sigap.ai) — campaign GAJIAN KE MANA?",
+  "platform": [
+    "TikTok",
+    "Instagram Reels",
+    "YouTube Shorts"
+  ],
+  "audience": "Primary: karyawan, freelancer, individu sulit kontrol pengeluaran. Secondary: UMKM, pedagang.",
+  "coreMessage": "Uangmu jangan sampai cuma numpang lewat. Kenali, catat, dan kelola keuanganmu bersama Temi.",
+  "cta": "Mulai sekarang di sigap.ai",
+  "voices": {
+    "narrator": {
+      "voiceId": "U3dExJoUNcmTY5H6GMuG",
+      "voiceName": "Maya - Warm, Calm and Soft",
+      "settings": {
+        "stability": 0.3,
+        "similarity_boost": 0.8
+      }
+    },
+    "temi": {
+      "voiceId": "j0oas5XKKWRAofEDSB4S",
+      "voiceName": "Temi V2",
+      "settings": {
+        "stability": 0.35,
+        "similarity_boost": 0.8
+      }
+    }
+  },
+  "voiceGapSec": 0.15,
+  "brandAssets": {
+    "mascot": "assets/img/temi-cutout.png",
+    "layers": [
+      "assets/img/temi-body.png",
+      "assets/img/temi-hand-l.png",
+      "assets/img/temi-hand-r.png"
+    ],
+    "logo": "assets/img/sigap-logo.png",
+    "approvedByUser": true
+  }
+}

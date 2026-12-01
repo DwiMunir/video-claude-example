@@ -1,0 +1,5 @@
+file '/home/user/video-claude-example/projects/2026-12-01-gajian-ke-mana/assets/vo/part-00.wav'
+file '/home/user/video-claude-example/projects/2026-12-01-gajian-ke-mana/assets/vo/gap-00.wav'
+file '/home/user/video-claude-example/projects/2026-12-01-gajian-ke-mana/assets/vo/part-01.wav'
+file '/home/user/video-claude-example/projects/2026-12-01-gajian-ke-mana/assets/vo/gap-01.wav'
+file '/home/user/video-claude-example/projects/2026-12-01-gajian-ke-mana/assets/vo/part-02.wav'

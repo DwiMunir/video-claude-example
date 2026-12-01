@@ -1,0 +1,29 @@
+[
+  {
+    "file": "assets/vo/vo.mp3",
+    "kind": "voice-over",
+    "source": "ElevenLabs TTS",
+    "voiceId": "j0oas5XKKWRAofEDSB4S",
+    "model": "eleven_v4",
+    "license": "ElevenLabs paid plan — commercial use permitted per ElevenLabs Terms (verify voice-library voice terms if a shared voice is used)",
+    "createdAt": "2026-12-01T17:50:24.404Z"
+  },
+  {
+    "file": "assets/img/test-youth-s11.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 11,
+    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T17:50:46.922Z"
+  },
+  {
+    "file": "assets/img/test-owner-s21.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 21,
+    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T17:50:47.530Z"
+  }
+]

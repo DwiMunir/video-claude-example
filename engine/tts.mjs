@@ -3,7 +3,10 @@
 //
 //   npm run tts -- <slug> [--voice <voice_id>] [--model eleven_multilingual_v2] [--dry]
 //
-// Reads  projects/<slug>/script.json  { language, scenes:[{ id, vo }] }
+// Reads  projects/<slug>/script.json  { language, scenes:[{ id, vo, voice? }] }
+//   Multi-voice: a scene's `voice` names a role in project.voices, e.g.
+//   project.voices = { narrator: { voiceId }, temi: { voiceId, settings? } }.
+//   Scenes without `voice` use the default voice. Chunks break on voice change.
 // Writes projects/<slug>/assets/vo/vo.mp3
 //        projects/<slug>/assets/vo/vo.timing.json
 //          { duration, words:[{text,start,end}], scenes:[{id,start,end,text}] }
@@ -27,12 +30,17 @@ const expressive = /v3|v4/.test(model);
 if (!voiceId) { console.error('✖ No voice id. Set project.voice.voiceId, --voice, or ELEVENLABS_VOICE_ID_<LANG>.'); process.exit(2); }
 
 const scenes = script.scenes.filter((s) => s.vo && s.vo.trim());
+const voiceOf = (s) => {
+  const role = s.voice && project.voices?.[s.voice];
+  if (s.voice && !role?.voiceId) { console.error(`✖ scene ${s.id}: voice role "${s.voice}" has no project.voices.${s.voice}.voiceId`); process.exit(2); }
+  return { voiceId: role?.voiceId || voiceId, settings: role?.settings || project.voice?.settings, role: s.voice || 'default' };
+};
 const MAX = 2400;
 const chunks = [];
 let cur = [];
 for (const s of scenes) {
   const len = cur.reduce((n, x) => n + x.vo.length + 2, 0);
-  if (cur.length && len + s.vo.length > MAX) { chunks.push(cur); cur = []; }
+  if (cur.length && (len + s.vo.length > MAX || voiceOf(cur[0]).voiceId !== voiceOf(s).voiceId)) { chunks.push(cur); cur = []; }
   cur.push(s);
 }
 if (cur.length) chunks.push(cur);
@@ -58,17 +66,18 @@ const parts = [];
 for (let ci = 0; ci < chunks.length; ci++) {
   const chunk = chunks[ci];
   const text = chunk.map((s) => s.vo.trim()).join(SEP);
+  const cv = voiceOf(chunk[0]);
   const body = {
     text,
     model_id: model,
-    voice_settings: project.voice?.settings,
+    voice_settings: cv.settings,
     previous_text: !expressive && ci > 0 ? chunks[ci - 1].map((s) => s.vo).join(' ').slice(-600) : undefined,
     next_text: !expressive && ci < chunks.length - 1 ? chunks[ci + 1].map((s) => s.vo).join(' ').slice(0, 600) : undefined,
   };
   if (project.voice?.speed && project.voice.speed !== 1) body.voice_settings = { ...body.voice_settings, speed: project.voice.speed };
   if (lang && /turbo|flash|v3|v4/.test(model)) body.language_code = lang;
 
-  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`, {
+  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${cv.voiceId}/with-timestamps?output_format=mp3_44100_128`, {
     method: 'POST',
     headers: { 'xi-api-key': key, 'content-type': 'application/json' },
     body: JSON.stringify(body),
@@ -77,7 +86,10 @@ for (let ci = 0; ci < chunks.length; ci++) {
   const data = await res.json();
   const part = path.join(voDir, `part-${String(ci).padStart(2, '0')}.mp3`);
   writeFileSync(part, Buffer.from(data.audio_base64, 'base64'));
-  parts.push(part);
+  // decode to wav so offsets are sample-exact (mp3 encoder padding would drift multi-part timings)
+  const partWav = part.replace(/\.mp3$/, '.wav');
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', part, '-ar', '44100', '-ac', '1', partWav]);
+  parts.push(partWav);
 
   const al = data.alignment || data.normalized_alignment;
   const chars = al.characters;
@@ -94,7 +106,7 @@ for (let ci = 0; ci < chunks.length; ci++) {
       if (chars[i0] === '[') { while (i0 < b.b && chars[i0] !== ']') i0++; i0++; } else break;
     }
     let i1 = Math.min(b.b, chars.length) - 1; while (i1 > i0 && /\s/.test(chars[i1] || '')) i1--;
-    sceneTimes.push({ id: b.id, start: +(offset + st[i0]).toFixed(3), end: +(offset + en[i1]).toFixed(3) });
+    sceneTimes.push({ id: b.id, voice: cv.role, start: +(offset + st[i0]).toFixed(3), end: +(offset + en[i1]).toFixed(3) });
   }
 
   // characters → words
@@ -110,13 +122,19 @@ for (let ci = 0; ci < chunks.length; ci++) {
   }
   if (w) words.push(w);
 
-  offset += probe(part);
-  console.log(`  chunk ${ci + 1}/${chunks.length} ✔ (${offset.toFixed(2)}s)`);
+  offset += probe(partWav);
+  // a short breath between chunks of different speakers
+  if (ci < chunks.length - 1 && voiceOf(chunks[ci + 1][0]).voiceId !== cv.voiceId && project.voiceGapSec) {
+    const gap = path.join(voDir, `gap-${String(ci).padStart(2, '0')}.wav`);
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', String(project.voiceGapSec), gap]);
+    parts.push(gap); offset += probe(gap);
+  }
+  console.log(`  chunk ${ci + 1}/${chunks.length} [${cv.role}] ✔ (${offset.toFixed(2)}s)`);
 }
 
 // concat parts → vo.mp3
 const out = path.join(voDir, 'vo.mp3');
-if (parts.length === 1) execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', parts[0], '-c', 'copy', out]);
+if (parts.length === 1) execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', parts[0], '-c:a', 'libmp3lame', '-b:a', '192k', out]);
 else {
   const list = path.join(voDir, 'parts.txt');
   writeFileSync(list, parts.map((p) => `file '${p}'`).join('\n'));
