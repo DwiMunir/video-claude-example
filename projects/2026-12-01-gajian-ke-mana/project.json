@@ -15,7 +15,7 @@
     "script": "approved",
     "style": "approved",
     "storyboard": "approved",
-    "assets": "pending",
+    "assets": "approved",
     "scenes": "pending",
     "assembly": "pending",
     "qa": "pending",
@@ -32,10 +32,43 @@
     "speed": 1
   },
   "music": {
-    "source": null,
-    "file": null,
+    "source": "eleven-music",
+    "file": "assets/music/music.mp3",
     "volume": 0.22,
-    "duckTo": 0.08
+    "duckTo": 0.08,
+    "prompt": "30-second instrumental for a playful fintech social-media commercial. Funky, bubbly electro-pop at exactly 120 BPM, major key, witty and modern: plucky synths, marimba and mallet bubble sounds, slap bass, crisp claps. 0-7 s: playful upbeat groove that starts on the very first beat, light and bouncy. 7-11 s: build-up with rising synth riser and snare roll, tension growing. At 11.2 s: big bright DROP with a sparkly chime hit, full groove kicks in. 11-26 s: steady bright funky groove, lighter and sparser around 18-20 s (stripped to bass, mallets and hats, never stopping), then full again. Around 26 s: a short catchy three-note bright logo motif. Around 27 s: one clean final hit on the tonic, then a ringing tail that sustains to the end with no fade-out. No vocals.",
+    "durationSec": 30,
+    "bpm": 120,
+    "key": "E minor (measured; prompt asked major)",
+    "generations": 1,
+    "unedited": "assets/music/music-gen1-unedited.mp3",
+    "edit": "Drop in the raw generation was at 8.04 s. Pre-drop: beat-aligned splices (skip orig 0.54→1.54, repeat orig 1.54–5.54) then atempo ×0.9857 (−1.4 %) so the drop lands at 11.20 with the first hit still on frame 1. Post-drop: removed 2 bars (orig 12.04–16.04 incl. a bass-out break). FX: s02 low-pass dip, mute 6.32–7.01 for the record scratch, low-pass sweep + gain build 7.01→11.20, light low-pass −3 dB 18.2–20.2, synthesized E5–G5–B5 mallet motif, convolution-reverb tail from the final hit. Tools: tools/music_splice.py, tools/music_fx.py",
+    "landmarks": {
+      "firstHit": 0,
+      "deflatedDip": [
+        3.44,
+        6.32
+      ],
+      "stop": [
+        6.32,
+        7.01
+      ],
+      "buildStart": 7.01,
+      "drop": 11.2,
+      "reentryAccent": 15.2,
+      "lightUnderPause": [
+        18.2,
+        20.2
+      ],
+      "logoMotif": [
+        25.95,
+        26.2,
+        26.45
+      ],
+      "finalHit": 27,
+      "tailEnd": 30
+    },
+    "landmarkNotes": "drop = \"Eits!\" 11.20 (sfx-sparkle-hit). logo motif under \"keuanganmu\" 25.92 with sfx-brand-pop; \"Temi,\" itself is at 24.47 (sfx-whoosh-collapse). finalHit 27.00 = last word end 26.96 + 0.04 (target was +0.15; the beat grid puts the last accent at 27.00). Tail rings to 30.0 with no fade; −21 dB at 27.5, −37 dB at 28.5, −51 dB at 29.5 relative to full scale RMS. Music file has a 15 ms click guard at the very end only. Remotion <Audio loop> is harmless because the file is 30.0 s."
   },
   "captions": {
     "enabled": true,
@@ -86,6 +119,16 @@
       "date": "2026-12-01",
       "gate": "storyboard",
       "decision": "Storyboard approved. 2.0 s silence inserted in VO at 18.20 (after \"foto nota.\") so the s05 demo runs ~7 s; later timings +2.0 s. Demo amounts & mixed personal+business chat approved. December calendar/report. Temi reply uses verified phrase \"Siap, sudah tercatat ✓\" + Rp35.000 chip."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "assets",
+      "decision": "Asset producer: 7 character poses + 16 props generated (flux-2-klein-4b, seeds 12/22 ref-image recipe, 1024x1536), Eleven Music edited to the VO landmarks (drop 11.20), 28 ElevenLabs SFX / 44 cues in sfx.json. Awaiting user review."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "assets",
+      "decision": "Assets accepted by producer: 7 character poses, 17 props (pastel blank money is the consistent money language — accepted), music edited (E minor, drop 11.20, synthesized logo motif 25.95, final hit 27.00; music stop 6.32–7.01 kept for record-scratch gag), 28 SFX/44 cues incl. temi-chirp."
     }
   ],
   "goal": "Brand awareness & product introduction for Temi (Sigap.ai) — campaign GAJIAN KE MANA?",

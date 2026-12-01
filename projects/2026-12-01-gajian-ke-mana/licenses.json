@@ -5,7 +5,7 @@
     "source": "ElevenLabs TTS",
     "voiceId": "j0oas5XKKWRAofEDSB4S",
     "model": "eleven_v4",
-    "license": "ElevenLabs paid plan — commercial use permitted per ElevenLabs Terms (verify voice-library voice terms if a shared voice is used)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (all lines Temi V2, eleven_v4; 2.0 s silence inserted at 18.20)",
     "createdAt": "2026-12-01T17:52:14.939Z"
   },
   {
@@ -13,7 +13,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 11,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:50:46.922Z"
   },
@@ -22,7 +22,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 21,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:50:47.530Z"
   },
@@ -31,7 +31,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 12,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:07.448Z"
   },
@@ -40,7 +40,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 13,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:07.736Z"
   },
@@ -49,7 +49,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 22,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:09.984Z"
   },
@@ -58,7 +58,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 23,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:10.835Z"
   },
@@ -67,7 +67,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 12,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:51.893Z"
   },
@@ -76,7 +76,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 22,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:52.573Z"
   },
@@ -85,7 +85,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 12,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:52:15.241Z"
   },
@@ -94,7 +94,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 22,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:52:17.160Z"
   },
@@ -103,25 +103,27 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
     "seed": 12,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
-    "createdAt": "2026-12-01T17:53:30.658691Z"
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
   },
   {
     "file": "assets/img/owner-confused.png",
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
     "seed": 22,
-    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
-    "createdAt": "2026-12-01T17:53:30.658704Z"
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
   },
   {
     "file": "assets/img/raw/prop-money-burst.jpg",
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 31,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:54:34.387Z"
   },
@@ -130,7 +132,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 41,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:54:38.496Z"
   },
@@ -139,8 +141,799 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 42,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:56:51.808Z"
+  },
+  {
+    "file": "assets/music/music.mp3",
+    "kind": "music",
+    "source": "ElevenLabs Eleven Music (music_v1) generation 1, edited (tools/music_splice.py + tools/music_fx.py); 3-note logo motif and reverb tail synthesized in code (original)",
+    "prompt": "30-second instrumental for a playful fintech social-media commercial. Funky, bubbly electro-pop at exactly 120 BPM, major key, witty and modern: plucky synths, marimba and mallet bubble sounds, slap bass, crisp claps. 0-7 s: playful upbeat groove that starts on the very first beat, light and bouncy. 7-11 s: build-up with rising synth riser and snare roll, tension growing. At 11.2 s: big bright DROP with a sparkly chime hit, full groove kicks in. 11-26 s: steady bright funky groove, lighter and sparser around 18-20 s (stripped to bass, mallets and hats, never stopping), then full again. Around 26 s: a short catchy three-note bright logo motif. Around 27 s: one clean final hit on the tonic, then a ringing tail that sustains to the end with no fade-out. No vocals.",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Eleven Music); code-made edits/motif original",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/raw/youth-jump.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 12,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/youth-wallet-happy.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 12,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/youth-wallet-happy.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 12,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/youth-wallet-shock.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 12,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/youth-wallet-shock.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 12,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/youth-calm-smile.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 12,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/youth-calm-smile.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 12,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/owner-counting.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 22,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/owner-counting.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 22,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/raw/owner-confused.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 22,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/owner-calm-smile.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 22,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/owner-calm-smile.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 22,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-phone.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 32,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/prop-phone.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 32,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-coin.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 33,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90 + tools/warm_despill.py k=0.74"
+  },
+  {
+    "file": "assets/img/raw/prop-coin.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 33,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-banknote.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 34,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/prop-banknote.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 34,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-calendar.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 35,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/prop-calendar.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 35,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-wallet-open-empty.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 36,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90 + tools/warm_despill.py k=0.74"
+  },
+  {
+    "file": "assets/img/raw/prop-wallet-open-empty.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 36,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-iced-coffee.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 37,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90 + tools/warm_despill.py k=0.74"
+  },
+  {
+    "file": "assets/img/raw/prop-iced-coffee.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 37,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-food-box.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 38,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90 + tools/warm_despill.py k=0.86"
+  },
+  {
+    "file": "assets/img/raw/prop-food-box.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 38,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-parcel.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 39,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90 + tools/warm_despill.py k=0.86"
+  },
+  {
+    "file": "assets/img/raw/prop-parcel.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 39,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-shopping-bag.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 40,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90 + tools/warm_despill.py k=0.86"
+  },
+  {
+    "file": "assets/img/raw/prop-shopping-bag.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 40,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-delivery-receipt.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 43,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/prop-delivery-receipt.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 43,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-cash-drawer.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 44,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90 + tools/warm_despill.py k=0.86"
+  },
+  {
+    "file": "assets/img/raw/prop-cash-drawer.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 44,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/set-warung-counter.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 48,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90 + tools/warm_despill.py k=0.86"
+  },
+  {
+    "file": "assets/img/raw/set-warung-counter.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 48,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-calculator.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 45,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90 + tools/warm_despill.py k=0.86"
+  },
+  {
+    "file": "assets/img/raw/prop-calculator.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 45,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-notebook.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 46,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90 + tools/warm_despill.py k=0.86"
+  },
+  {
+    "file": "assets/img/raw/prop-notebook.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 46,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-receipt-pile.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 47,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/prop-receipt-pile.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 47,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-nota.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 49,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "processing": "tools/chroma_cutout.py lo=40 hi=90"
+  },
+  {
+    "file": "assets/img/raw/prop-nota.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 49,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/img/prop-money-burst.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 31,
+    "license": "FLUX.2 [klein] 4B (black-forest-labs/flux-2-klein-4b) is Apache-2.0 — outputs usable commercially; generated via Cloudflare Workers AI.",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/img/temi-cutout.png",
+    "kind": "brand",
+    "source": "official client asset (input/brand/)",
+    "license": "Client-owned brand asset (Sigap.ai / Temi), supplied and approved by the user for this campaign; not for reuse outside client work",
+    "commercialUse": true,
+    "note": "Temi mascot"
+  },
+  {
+    "file": "assets/img/temi-body.png",
+    "kind": "brand",
+    "source": "official client asset (input/brand/)",
+    "license": "Client-owned brand asset (Sigap.ai / Temi), supplied and approved by the user for this campaign; not for reuse outside client work",
+    "commercialUse": true,
+    "note": "Temi mascot body layer"
+  },
+  {
+    "file": "assets/img/temi-hand-l.png",
+    "kind": "brand",
+    "source": "official client asset (input/brand/)",
+    "license": "Client-owned brand asset (Sigap.ai / Temi), supplied and approved by the user for this campaign; not for reuse outside client work",
+    "commercialUse": true,
+    "note": "Temi left-hand layer"
+  },
+  {
+    "file": "assets/img/temi-hand-r.png",
+    "kind": "brand",
+    "source": "official client asset (input/brand/)",
+    "license": "Client-owned brand asset (Sigap.ai / Temi), supplied and approved by the user for this campaign; not for reuse outside client work",
+    "commercialUse": true,
+    "note": "Temi right-hand layer"
+  },
+  {
+    "file": "assets/img/sigap-logo.png",
+    "kind": "brand",
+    "source": "official client asset (input/brand/)",
+    "license": "Client-owned brand asset (Sigap.ai / Temi), supplied and approved by the user for this campaign; not for reuse outside client work",
+    "commercialUse": true,
+    "note": "Sigap.ai logo"
+  },
+  {
+    "file": "assets/voice-samples/narrator-maya.mp3",
+    "kind": "voice-sample",
+    "source": "ElevenLabs TTS (audition sample, not used in final)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/voice-samples/narrator-senandika.mp3",
+    "kind": "voice-sample",
+    "source": "ElevenLabs TTS (audition sample, not used in final)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/voice-samples/narrator-tri.mp3",
+    "kind": "voice-sample",
+    "source": "ElevenLabs TTS (audition sample, not used in final)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/voice-samples/narrator-wing.mp3",
+    "kind": "voice-sample",
+    "source": "ElevenLabs TTS (audition sample, not used in final)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/voice-samples/temi-v2-line.mp3",
+    "kind": "voice-sample",
+    "source": "ElevenLabs TTS (audition sample, not used in final)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/music/music-gen1-unedited.mp3",
+    "kind": "music",
+    "source": "ElevenLabs Eleven Music (music_v1), generation 1 as delivered",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Eleven Music)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z",
+    "note": "kept for reference / re-edit; not used directly"
+  },
+  {
+    "file": "assets/sfx/sfx-brand-pop.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "brand sonic pop: glossy bubble pop into a short bright shimmer",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-bubble-pop.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "glossy soap-bubble balloon pop, wet and playful, short",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-calculator-keys.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "three quick calculator button beeps and plastic key taps",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-calendar-flip.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "rapid paper calendar page flips, five quick flicks",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-camera-shutter.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "smartphone camera shutter click",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-cash-poof.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "cartoon poof vanish with tiny paper flutter",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-cash-register.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "cartoon cash register ka-ching with drawer bell, crisp",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-chat-send.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "light chat message send/receive pop, modern UI, soft",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-coin-pops.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "two quick shiny coin pops with sparkle jingle, cartoon",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-comedic-confused.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "cartoon confused boing with a descending slide whistle",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-entrance-thump.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "soft bouncy cartoon landing thump with a small boing",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-error-beep.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "short double error buzzer beep, comedic, not harsh",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-freeze-magic.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "time-freeze shimmer: soft reverse whoosh into a crystalline magical swell",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-notif-ding.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "bright friendly smartphone notification ding, two-tone, clean",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-paper-tidy.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "papers flying in and stacking neatly, quick shuffle with soft ticks",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-processing.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "short digital scan processing shimmer, rising",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-record-scratch.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "vinyl record scratch comedic stop",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-soft-impact.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "soft deep impact thud with a light sparkle tail for an end card",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-sparkle-hit.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "bright magical sparkle chime hit with glitter tail",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-success-chime.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "positive success chime, three ascending soft bell notes, UI",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-suction-vortex.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "cartoon vacuum suction swirl rising in pitch, money being sucked away",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-swoosh-spin.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "smooth positive transition swoosh of a phone turning around",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-temi-chirp.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "tiny cute friendly robot chirp 'boop', non-verbal",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-typing.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "soft phone keyboard typing taps, short burst",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-voice-blip.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "voice recording start blip, short UI tone",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-whoosh-collapse.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "many soft bubbles rushing inward and merging, airy suck-in",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-whoosh-fast.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "fast airy whoosh passing the camera upward, short",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "assets/sfx/sfx-whoosh-into.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects API (sound-generation), trimmed + peak-normalised to -6 dBFS",
+    "prompt": "deep zoom whoosh flying into a bubble, ending in a soft bloop",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service (Sound Effects)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T18:27:03.593435Z"
+  },
+  {
+    "file": "font:Bagel Fat One",
+    "kind": "font",
+    "source": "Google Fonts",
+    "license": "SIL Open Font License 1.1",
+    "commercialUse": true
+  },
+  {
+    "file": "font:Nunito",
+    "kind": "font",
+    "source": "Google Fonts",
+    "license": "SIL Open Font License 1.1",
+    "commercialUse": true
+  },
+  {
+    "file": "font:Inter",
+    "kind": "font",
+    "source": "Google Fonts",
+    "license": "SIL Open Font License 1.1",
+    "commercialUse": true
   }
 ]
