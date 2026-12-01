@@ -1,11 +1,36 @@
 [
   {
+    "kind": "character-sheet",
+    "name": "_characters",
+    "createdAt": "2026-12-01T17:53:30.657045Z",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b (Apache-2.0; flux-1-schnell on Workers AI rejects 'seed')",
+    "size": "768x1024",
+    "styleSentence": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render",
+    "backgroundSentence": "Isolated on a plain solid background: flat uniform pure chroma-key green screen (#00FF00), evenly lit, no floor, no ground shadow, no text",
+    "characters": {
+      "bayu (young adult)": {
+        "seed": 12,
+        "reference": "assets/img/raw/youth-neutral.jpg",
+        "sheet": "Character: Bayu, a young adult Indonesian man age 24 with adult proportions, tall and slim, defined jawline, thin light mustache stubble, warm light-brown skin, short black wavy hair with soft quiff, wearing a mustard-yellow hoodie over a white t-shirt, navy slim jogger pants, white sneakers, black smartwatch."
+      },
+      "bu sari (kedai owner)": {
+        "seed": 22,
+        "reference": "assets/img/raw/owner-neutral.jpg",
+        "sheet": "Character: Bu Sari, a mature Indonesian woman age 42 who owns a small food stall (warung), warm medium-brown skin, round cheerful face with soft laugh lines and full cheeks, slightly plump build, wearing a simple dusty-pink hijab, a white long-sleeve blouse and a teal canvas apron with a front pocket, dark trousers, simple sandals."
+      }
+    },
+    "howToMakePoses": "Send the neutral raw JPG as input_image_0 (multipart) to flux-2-klein-4b with the same seed and the prompt: 'The exact same character from the reference image (<outfit list>), same premium Pixar-style 3D render and lighting. New pose: <pose + expression>. Full body, ' + backgroundSentence. Then chroma-key cutout. Text-only prompts with the same seed drift; the reference image keeps face+outfit locked (see youth-jump, owner-confused).",
+    "cutoutNote": "Do NOT use white background + engine/cutout.py for these characters: white blouse/sneakers merge with the bg and the cyan rim light leaves a floor shadow. Green screen + despill is clean."
+  },
+  {
     "name": "test-youth-s11",
     "model": "@cf/black-forest-labs/flux-2-klein-4b",
     "seed": 11,
     "prompt": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render. Character: Bayu, a young Indonesian man age 23, warm light-brown skin, short black wavy hair with soft quiff, friendly round face, wearing a mustard-yellow hoodie over a white t-shirt, navy slim jogger pants, white sneakers. Standing relaxed, holding a smartphone in his right hand at chest height, gentle neutral smile, three-quarter front view, full body, isolated on a plain solid white background, full body, no shadow on background",
     "file": "assets/img/test-youth-s11.png",
-    "createdAt": "2026-12-01T17:50:46.922Z"
+    "createdAt": "2026-12-01T17:50:46.922Z",
+    "status": "rejected-look-test",
+    "note": "reads as a child/teen, not 23"
   },
   {
     "name": "test-owner-s21",
@@ -13,7 +38,9 @@
     "seed": 21,
     "prompt": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render. Character: Bu Sari, an Indonesian woman age 38 who owns a small food stall, warm brown skin, round cheerful face, wearing a simple dusty-pink hijab, a white long-sleeve blouse and a teal canvas apron with a front pocket, dark trousers, simple sandals. Standing relaxed, hands resting together in front, gentle neutral smile, three-quarter front view, full body, isolated on a plain solid white background, full body, no shadow on background",
     "file": "assets/img/test-owner-s21.png",
-    "createdAt": "2026-12-01T17:50:47.530Z"
+    "createdAt": "2026-12-01T17:50:47.530Z",
+    "status": "rejected-look-test",
+    "note": "reads too young"
   },
   {
     "name": "test-youth-s12",
@@ -21,7 +48,9 @@
     "seed": 12,
     "prompt": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render. Character: Bayu, a young adult Indonesian man age 24 with adult proportions, tall and slim, defined jawline, thin light mustache stubble, warm light-brown skin, short black wavy hair with soft quiff, wearing a mustard-yellow hoodie over a white t-shirt, navy slim jogger pants, white sneakers, black smartwatch. Standing relaxed, holding a smartphone in his right hand at chest height, gentle neutral smile, three-quarter front view, full body, isolated on a plain solid white background, full body, no shadow on background",
     "file": "assets/img/test-youth-s12.png",
-    "createdAt": "2026-12-01T17:51:07.447Z"
+    "createdAt": "2026-12-01T17:51:07.447Z",
+    "status": "rejected-look-test",
+    "note": "good adult look (white bg cutout kept ground shadow + leg gap)"
   },
   {
     "name": "test-youth-s13",
@@ -29,7 +58,9 @@
     "seed": 13,
     "prompt": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render. Character: Bayu, a young adult Indonesian man age 24 with adult proportions, tall and slim, defined jawline, thin light mustache stubble, warm light-brown skin, short black wavy hair with soft quiff, wearing a mustard-yellow hoodie over a white t-shirt, navy slim jogger pants, white sneakers, black smartwatch. Standing relaxed, holding a smartphone in his right hand at chest height, gentle neutral smile, three-quarter front view, full body, isolated on a plain solid white background, full body, no shadow on background",
     "file": "assets/img/test-youth-s13.png",
-    "createdAt": "2026-12-01T17:51:07.735Z"
+    "createdAt": "2026-12-01T17:51:07.735Z",
+    "status": "rejected-look-test",
+    "note": "garbled text on phone screen"
   },
   {
     "name": "test-owner-s22",
@@ -37,7 +68,9 @@
     "seed": 22,
     "prompt": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render. Character: Bu Sari, a mature Indonesian woman age 42 who owns a small food stall (warung), warm medium-brown skin, round cheerful face with soft laugh lines and full cheeks, slightly plump build, wearing a simple dusty-pink hijab, a white long-sleeve blouse and a teal canvas apron with a front pocket, dark trousers, simple sandals. Standing relaxed, hands resting together in front, gentle neutral smile, three-quarter front view, full body, isolated on a plain solid white background, full body, no shadow on background",
     "file": "assets/img/test-owner-s22.png",
-    "createdAt": "2026-12-01T17:51:09.983Z"
+    "createdAt": "2026-12-01T17:51:09.983Z",
+    "status": "rejected-look-test",
+    "note": "good look (white bg cutout ate white sleeve)"
   },
   {
     "name": "test-owner-s23",
@@ -45,38 +78,96 @@
     "seed": 23,
     "prompt": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render. Character: Bu Sari, a mature Indonesian woman age 42 who owns a small food stall (warung), warm medium-brown skin, round cheerful face with soft laugh lines and full cheeks, slightly plump build, wearing a simple dusty-pink hijab, a white long-sleeve blouse and a teal canvas apron with a front pocket, dark trousers, simple sandals. Standing relaxed, hands resting together in front, gentle neutral smile, three-quarter front view, full body, isolated on a plain solid white background, full body, no shadow on background",
     "file": "assets/img/test-owner-s23.png",
-    "createdAt": "2026-12-01T17:51:10.834Z"
+    "createdAt": "2026-12-01T17:51:10.834Z",
+    "status": "rejected-look-test",
+    "note": "ok, slightly less warm"
   },
   {
     "name": "youth-neutral",
     "model": "@cf/black-forest-labs/flux-2-klein-4b",
     "seed": 12,
     "prompt": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render. Character: Bayu, a young adult Indonesian man age 24 with adult proportions, tall and slim, defined jawline, thin light mustache stubble, warm light-brown skin, short black wavy hair with soft quiff, wearing a mustard-yellow hoodie over a white t-shirt, navy slim jogger pants, white sneakers, black smartwatch. Standing relaxed, holding a smartphone in his right hand at chest height, gentle neutral smile, three-quarter front view, full body. Isolated on a plain solid background: flat uniform neutral medium grey, no floor, no ground shadow, no text",
-    "file": "assets/img/youth-neutral.png",
-    "createdAt": "2026-12-01T17:51:51.891Z"
+    "file": "(overwritten)",
+    "createdAt": "2026-12-01T17:51:51.891Z",
+    "status": "superseded (grey bg had gradient + floor; cutout failed)"
   },
   {
     "name": "owner-neutral",
     "model": "@cf/black-forest-labs/flux-2-klein-4b",
     "seed": 22,
     "prompt": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render. Character: Bu Sari, a mature Indonesian woman age 42 who owns a small food stall (warung), warm medium-brown skin, round cheerful face with soft laugh lines and full cheeks, slightly plump build, wearing a simple dusty-pink hijab, a white long-sleeve blouse and a teal canvas apron with a front pocket, dark trousers, simple sandals. Standing relaxed, hands resting together in front, gentle neutral smile, three-quarter front view, full body. Isolated on a plain solid background: flat uniform neutral medium grey, no floor, no ground shadow, no text",
-    "file": "assets/img/owner-neutral.png",
-    "createdAt": "2026-12-01T17:51:52.572Z"
+    "file": "(overwritten)",
+    "createdAt": "2026-12-01T17:51:52.572Z",
+    "status": "superseded (grey bg had gradient + floor; cutout failed)"
   },
   {
     "name": "youth-neutral",
     "model": "@cf/black-forest-labs/flux-2-klein-4b",
     "seed": 12,
     "prompt": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render. Character: Bayu, a young adult Indonesian man age 24 with adult proportions, tall and slim, defined jawline, thin light mustache stubble, warm light-brown skin, short black wavy hair with soft quiff, wearing a mustard-yellow hoodie over a white t-shirt, navy slim jogger pants, white sneakers, black smartwatch. Standing relaxed, holding a smartphone in his right hand at chest height, gentle neutral smile, three-quarter front view, full body. Isolated on a plain solid background: flat uniform pure chroma-key green screen (#00FF00), evenly lit, no floor, no ground shadow, no text",
-    "file": "assets/img/raw/youth-neutral.jpg",
-    "createdAt": "2026-12-01T17:52:15.240Z"
+    "file": "assets/img/youth-neutral.png",
+    "createdAt": "2026-12-01T17:52:15.240Z",
+    "raw": "assets/img/raw/youth-neutral.jpg",
+    "status": "APPROVED-LOOK (pending user)",
+    "cutout": "chroma-key green screen: border-connected greenness flood + soft alpha + despill (scratch tool chroma_cutout.py, thresholds lo=40 hi=90)"
   },
   {
     "name": "owner-neutral",
     "model": "@cf/black-forest-labs/flux-2-klein-4b",
     "seed": 22,
     "prompt": "Premium 3D animated character render, Pixar-style stylized proportions, slightly oversized head, big expressive eyes, rounded soft shapes, smooth subsurface-scattering skin, soft studio key light with gentle cyan rim light, clean smooth matte fabric materials, high quality 3D commercial render. Character: Bu Sari, a mature Indonesian woman age 42 who owns a small food stall (warung), warm medium-brown skin, round cheerful face with soft laugh lines and full cheeks, slightly plump build, wearing a simple dusty-pink hijab, a white long-sleeve blouse and a teal canvas apron with a front pocket, dark trousers, simple sandals. Standing relaxed, hands resting together in front, gentle neutral smile, three-quarter front view, full body. Isolated on a plain solid background: flat uniform pure chroma-key green screen (#00FF00), evenly lit, no floor, no ground shadow, no text",
-    "file": "assets/img/raw/owner-neutral.jpg",
-    "createdAt": "2026-12-01T17:52:17.159Z"
+    "file": "assets/img/owner-neutral.png",
+    "createdAt": "2026-12-01T17:52:17.159Z",
+    "raw": "assets/img/raw/owner-neutral.jpg",
+    "status": "APPROVED-LOOK (pending user)",
+    "cutout": "chroma-key green screen: border-connected greenness flood + soft alpha + despill (scratch tool chroma_cutout.py, thresholds lo=40 hi=90)"
+  },
+  {
+    "name": "owner-confused",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 22,
+    "prompt": "The exact same character from the reference image (same face, dusty-pink hijab, white long-sleeve blouse, teal apron with front pocket, dark trousers, sandals), same premium Pixar-style 3D render and lighting. New pose: confused and puzzled, scratching the side of her head through the hijab with one hand, other hand holding a few paper receipts, eyebrows raised and mouth twisted sideways, head tilted. Full body, isolated on a plain solid background: flat uniform pure chroma-key green screen (#00FF00), no floor, no shadow, no text",
+    "reference": "assets/img/raw/owner-neutral.jpg",
+    "file": "assets/img/owner-confused.png",
+    "createdAt": "2026-12-01T17:53:01.703Z",
+    "status": "pose-consistency test (usable)",
+    "raw": "assets/img/raw/owner-confused.jpg",
+    "cutout": "chroma-key (same as neutral)"
+  },
+  {
+    "name": "youth-jump",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 12,
+    "prompt": "The exact same character from the reference image (same face, hair, mustard-yellow hoodie, white t-shirt, navy joggers, white sneakers, smartwatch), same premium Pixar-style 3D render and lighting. New pose: jumping high with joy, both feet off the ground, knees bent, one fist raised in celebration, other hand holding the smartphone up, mouth wide open laughing, eyes squeezed happily. Full body, isolated on a plain solid background: flat uniform pure chroma-key green screen (#00FF00), no floor, no shadow, no text",
+    "reference": "assets/img/raw/youth-neutral.jpg",
+    "file": "assets/img/youth-jump.png",
+    "createdAt": "2026-12-01T17:53:04.899Z",
+    "status": "pose-consistency test (usable)",
+    "raw": "assets/img/raw/youth-jump.jpg",
+    "cutout": "chroma-key (same as neutral)"
+  },
+  {
+    "name": "prop-money-burst",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 31,
+    "prompt": "Premium 3D render, Pixar-style stylized props, soft studio key light with gentle cyan rim light, smooth glossy materials. A playful burst of flying money: several stylized generic banknotes in soft pink and light blue with blank simple patterns and no text, and shiny round gold coins with a simple embossed star, tumbling at different angles. Isolated on a plain solid background: flat uniform pure chroma-key green screen (#00FF00), evenly lit, no floor, no shadow, no text",
+    "file": "assets/img/raw/prop-money-burst.jpg",
+    "createdAt": "2026-12-01T17:54:34.386Z"
+  },
+  {
+    "name": "env-room-diorama",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 41,
+    "prompt": "Premium 3D render, Pixar-style stylized miniature isometric cutaway diorama: a small cozy Indonesian young man's rented room (kamar kos) shown as a floating cube with the front and one side wall removed, single bed with teal blanket, small desk with laptop, clothes rack, a few delivery parcels and an iced coffee cup, potted plant, window with warm late-afternoon golden sunlight streaming in, soft shadows, smooth rounded clay-like materials, warm peach and teal colours, empty, no people, no text. The cube floats on a soft peach-to-lavender gradient background",
+    "file": "assets/img/raw/env-room-diorama.jpg",
+    "createdAt": "2026-12-01T17:54:38.496Z"
+  },
+  {
+    "name": "env-warung-diorama",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 42,
+    "prompt": "Premium 3D render, Pixar-style stylized miniature isometric cutaway diorama: a small cozy Indonesian food stall (warung) shown as a floating cube with the front and one side wall removed, wooden counter with a cash drawer and calculator, glass display case with snacks, shelves with jars and drink bottles, hanging sachet strips, a plastic stool, a small chalkboard menu without readable text, warm hanging bulb light, evening, soft shadows, smooth rounded clay-like materials, warm peach and teal colours, empty, no people, no text. The cube floats on a soft peach-to-lavender gradient background",
+    "file": "assets/img/raw/env-warung-diorama.jpg",
+    "createdAt": "2026-12-01T17:56:51.807Z"
   }
 ]

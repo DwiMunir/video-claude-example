@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Option A — Studio Toska (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--teal:#42C5D9;--teal-lit:#6CEFE7;--blue:#1B64D0;--navy:#102A56;--sun:#FFC23D;--sky:#E6F6FF;--sky2:#BFE6F7}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif}
+/* ---- cyclorama studio: wall gradient + floor + key light + light-temperature tint (4 layers) ---- */
+.cyc{position:absolute;inset:-80px}
+.wall{position:absolute;inset:0;background:linear-gradient(180deg,#9FD3F5 0%,#CBE9FB 40%,#F4FBFF 72%)}
+.floor{position:absolute;left:-10%;right:-10%;top:72%;bottom:0;border-radius:50% 50% 0 0/60px 60px 0 0;background:linear-gradient(180deg,#F4FBFF 0%,#D2ECF8 30%,#9ACFEA 100%);box-shadow:0 -30px 60px rgba(255,255,255,.7)}
+.key{position:absolute;left:50%;top:38%;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,255,255,.35) 38%,transparent 66%)}
+.tint{position:absolute;inset:0;background:radial-gradient(55% 35% at 22% 14%,rgba(255,214,120,.55),transparent 70%);mix-blend-mode:soft-light}
+.sweep{position:absolute;top:-200px;bottom:-200px;width:520px;left:-700px;transform:skewX(-14deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(16,42,86,.38),rgba(16,42,86,.12) 60%,transparent)}
+img{position:absolute;display:block}
+/* ---- type ---- */
+.display{position:absolute;font-family:'Fredoka',sans-serif;font-weight:700;color:var(--sun);letter-spacing:-2px;white-space:nowrap;
+  text-shadow:0 2px 0 #E9A51E,0 4px 0 #D9921A,0 6px 0 #C98016,0 8px 0 #B56F12,0 10px 0 var(--navy),0 22px 28px rgba(16,42,86,.35)}
+.display.white{color:#fff;text-shadow:0 2px 0 #CFEFFF,0 4px 0 #A9DDF0,0 6px 0 #7FC6E0,0 8px 0 #3B7FB0,0 10px 0 var(--navy),0 22px 30px rgba(2,18,70,.45)}
+/* ---- phone notification (UI = product/OS font Inter) ---- */
+.notif{position:absolute;left:110px;top:262px;width:860px;height:150px;border-radius:44px;background:rgba(255,255,255,.82);
+  box-shadow:0 30px 60px rgba(16,42,86,.18),inset 0 2px 0 #fff;backdrop-filter:blur(10px);font-family:Inter,sans-serif;display:flex;align-items:center;gap:28px;padding:0 36px;box-sizing:border-box}
+.notif .ic{width:92px;height:92px;border-radius:26px;background:linear-gradient(145deg,#6CEFE7,#1B64D0);box-shadow:inset 0 -6px 12px rgba(0,0,0,.18)}
+.notif .ic::after{content:'Rp';display:block;color:#fff;font:700 34px Inter;text-align:center;line-height:92px}
+.notif b{display:block;font:700 34px Inter;color:var(--navy)}
+.notif span{display:block;font:500 30px Inter;color:#5B6772;margin-top:4px}
+/* ---- caption band sample (Remotion burns this in; shown for layout) ---- */
+.cap{position:absolute;left:0;right:0;top:1262px;text-align:center;font:800 64px 'Plus Jakarta Sans';color:#fff;letter-spacing:-.5px;
+  -webkit-text-stroke:10px var(--navy);paint-order:stroke fill;text-shadow:0 6px 0 var(--navy)}
+.cap em{font-style:normal;color:var(--sun)}
+.tag{position:absolute;right:24px;bottom:24px;font:600 26px 'Plus Jakarta Sans';color:rgba(16,42,86,.55)}
+/* portal */
+.ring{position:absolute;border-radius:50%;border:18px solid #9EF7FD;box-shadow:0 0 60px 20px rgba(108,239,231,.75),inset 0 0 60px 18px rgba(108,239,231,.7)}
+.disc{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#E8FFFE,#6CEFE7 45%,rgba(66,197,217,.0) 100%)}
+#B{opacity:0}
+</style></head><body>
+<div id="stage">
+  <div class="cyc" id="cyc"><div class="wall" id="wall"></div><div class="floor" id="floor"></div><div class="key"></div><div class="tint" id="tint"></div><div class="sweep" id="sweep"></div></div>
+
+  <!-- MOMENT 1 — hook (S01) -->
+  <div id="A">
+    <div class="notif" id="notif"><div class="ic"></div><div><b>Gaji bulan ini sudah masuk</b><span>m-Banking · baru saja</span></div></div>
+    <img id="money" src="../assets/img/prop-money-burst.png" style="left:150px;top:640px;width:820px;opacity:.95">
+    <div class="shadow" id="sh1" style="left:330px;top:1545px;width:420px;height:70px"></div>
+    <img id="bayu" src="../assets/img/youth-jump.png" style="left:300px;top:700px;height:800px">
+    <div class="display" id="gaj" style="left:62px;top:470px;font-size:178px;transform:rotate(-5deg)">GAJIANNN!</div>
+    <div class="cap">Gajian! <em>Akhirnya</em> bisa</div>
+  </div>
+
+  <!-- MOMENT 2 — Temi portal (S04) -->
+  <div id="B">
+    <div class="display white" style="left:0;right:0;text-align:center;top:250px;font-size:120px;line-height:1.02">KENALAN<br>SAMA TEMI!</div>
+    <div class="disc" style="left:190px;top:1420px;width:700px;height:150px"></div>
+    <div class="ring" id="ring" style="left:220px;top:560px;width:640px;height:820px"></div>
+    <img src="../assets/img/owner-confused.png" style="left:-40px;top:980px;height:640px;filter:saturate(.55) brightness(.92)">
+    <img src="../assets/img/youth-neutral.png" style="left:820px;top:1000px;height:620px;filter:saturate(.55) brightness(.92)">
+    <div class="shadow" style="left:380px;top:1440px;width:330px;height:60px;opacity:.6"></div>
+    <img id="temi" src="../assets/img/temi-cutout.png" style="left:295px;top:700px;width:500px">
+    <div class="cap">Eits! Duitnya <em>jangan</em></div>
+  </div>
+  <div class="tag">A · Studio Toska</div>
+</div>
+<script>
+const W=1080,H=1920,DURATION=4;
+const tl=gsap.timeline({paused:true});
+/* moment 1: bayu jump arc with squash on take-off, notif drops in, money bursts */
+tl.fromTo('#bayu',{y:260,scaleY:.86,scaleX:1.1,transformOrigin:'50% 100%'},{y:-30,scaleY:1.04,scaleX:.97,duration:.9,ease:'power3.out'},0)
+  .to('#bayu',{y:0,scaleY:1,scaleX:1,duration:.6,ease:'sine.inOut'},.9)
+  .fromTo('#sh1',{scale:1.2,opacity:.9},{scale:.7,opacity:.45,duration:.9,ease:'power3.out'},0)
+  .fromTo('#notif',{y:-260,rotate:-4},{y:0,rotate:0,duration:.7,ease:'back.out(1.6)'},.1)
+  .fromTo('#gaj',{scale:.3,opacity:0},{scale:1,opacity:1,duration:.55,ease:'back.out(2.2)'},.45)
+  .fromTo('#money',{scale:.4,opacity:0,y:200},{scale:1,opacity:.95,y:-40,duration:1.1,ease:'power2.out'},.35)
+  .fromTo('#sweep',{x:0},{x:2600,duration:1.6,ease:'power1.inOut'},.2)
+/* moment 2: studio flips to teal (colour-temperature change is the trigger), Temi bounces out of ring */
+  .set('#A',{opacity:0},2).set('#B',{opacity:1},2)
+  .set('#wall',{background:'linear-gradient(180deg,#0B5E7A 0%,#1690A8 50%,#3FC3D2 64%)'},2)
+  .set('#floor',{background:'linear-gradient(180deg,#8FE8EC 0%,#2FA7BE 40%,#0E6C88 100%)'},2)
+  .set('#tint',{background:'radial-gradient(50% 35% at 50% 50%,rgba(158,247,253,.55),transparent 70%)',mixBlendMode:'screen'},2)
+  .fromTo('#ring',{scale:.2,opacity:0},{scale:1,opacity:1,duration:.5,ease:'back.out(1.8)'},2)
+  .fromTo('#temi',{y:320,scaleY:1.25,scaleX:.85,transformOrigin:'50% 100%'},{y:0,scaleY:1,scaleX:1,duration:.8,ease:'elastic.out(1,.55)'},2.25);
+window.OPENER={W,H,DURATION,tl,ready:true,seek:t=>tl.seek(t,false)};
+tl.seek(1.2);
+</script></body></html>

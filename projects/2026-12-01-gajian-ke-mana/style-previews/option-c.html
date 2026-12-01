@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Option C — Dunia Chat (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@800;900&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--blue:#1B64D0;--sky:#BFE3FF;--coral:#FF7A45;--navy:#102A56;--mint:#D9FDD3;--teal:#6CEFE7}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Nunito',sans-serif}
+/* mesh-light sky: base gradient + 3 soft blobs + specular haze (≥3 layers) */
+.sky{position:absolute;inset:0;background:linear-gradient(175deg,#9ED2FF 0%,#CFE9FF 45%,#F2F9FF 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(10px)}
+.b1{left:-300px;top:-200px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(255,255,255,.8),transparent 65%)}
+.b2{left:500px;top:900px;width:900px;height:900px;background:radial-gradient(circle,rgba(108,239,231,.45),transparent 65%)}
+.b3{left:-200px;top:1300px;width:900px;height:900px;background:radial-gradient(circle,rgba(255,122,69,.18),transparent 65%)}
+img{position:absolute;display:block}
+/* glossy inflatable chat bubble */
+.bub{position:absolute;border-radius:110px;
+  background:radial-gradient(90% 80% at 28% 22%,rgba(255,255,255,.95) 0%,var(--c) 34%,var(--d) 100%);
+  box-shadow:inset -24px -34px 60px rgba(0,0,0,.16),inset 18px 18px 36px rgba(255,255,255,.55),0 40px 70px rgba(16,42,86,.22)}
+.bub::after{content:'';position:absolute;width:90px;height:80px;bottom:-56px;left:var(--tail,60px);
+  background:var(--d);clip-path:path('M0 0 L90 0 C70 30 40 62 6 80 C22 52 22 24 0 0 Z');filter:drop-shadow(0 10px 10px rgba(16,42,86,.15))}
+.bub.blue{--c:#3D86F0;--d:#1B64D0}.bub.white{--c:#FFFFFF;--d:#D6E6F7}.bub.mint{--c:#E9FFE5;--d:#B6EBAE}.bub.coral{--c:#FF8A57;--d:#E2521C}
+.drop{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff,rgba(190,225,255,.6) 40%,rgba(27,100,208,.25) 100%);box-shadow:0 6px 14px rgba(16,42,86,.18)}
+.film{position:absolute;border-radius:50%;border:6px solid rgba(255,255,255,.75);box-shadow:0 0 30px rgba(255,255,255,.8),inset 0 0 40px rgba(158,210,255,.6)}
+/* display text sits inside a coral bubble tag = the one emphasis form */
+.disp{position:absolute;font-family:'Bagel Fat One',cursive;color:#fff;white-space:nowrap;text-shadow:0 6px 0 rgba(160,50,10,.45)}
+.ui{font-family:Inter;color:var(--navy)}
+.cap{position:absolute;left:0;right:0;top:1262px;text-align:center;font:900 64px 'Nunito';color:#fff;-webkit-text-stroke:10px var(--navy);paint-order:stroke fill}
+.cap em{font-style:normal;color:#FFD15C}
+.tag{position:absolute;right:24px;bottom:24px;font:800 26px 'Nunito';color:rgba(16,42,86,.55)}
+#B{opacity:0}
+</style></head><body>
+<div id="stage">
+  <div class="sky" id="sky"></div><div class="blob b1" id="b1"></div><div class="blob b2" id="b2"></div><div class="blob b3" id="b3"></div>
+  <!-- floating background bubbles (bg motion = drifting glossy blobs) -->
+  <div class="bub white" id="f1" style="left:-80px;top:1500px;width:380px;height:220px;opacity:.75"></div>
+  <div class="bub blue" id="f2" style="left:820px;top:240px;width:320px;height:190px;opacity:.55;--tail:200px"></div>
+  <div class="bub mint" id="f3" style="left:760px;top:1560px;width:360px;height:210px;opacity:.8;--tail:220px"></div>
+
+  <!-- MOMENT 1 — hook: the salary arrives as a bubble that pops, Bayu bursts out -->
+  <div id="A">
+    <div class="bub white ui" id="notif" style="left:110px;top:250px;width:640px;height:150px;border-radius:70px;--tail:70px;padding:28px 44px;box-sizing:border-box">
+      <b style="font:700 36px Inter;display:block">Gaji sudah masuk</b><span style="font:500 28px Inter;color:#5B6772">m-Banking · baru saja</span></div>
+    <div class="bub coral" id="tagA" style="left:200px;top:470px;width:780px;height:190px;border-radius:95px;--tail:560px"></div>
+    <div class="disp" id="gaj" style="left:200px;width:780px;text-align:center;top:488px;font-size:126px">GAJIANNN!</div>
+    <div class="film" id="film" style="left:150px;top:700px;width:780px;height:780px"></div>
+    <img id="money" src="../assets/img/prop-money-burst.png" style="left:170px;top:720px;width:740px">
+    <img id="bayu" src="../assets/img/youth-jump.png" style="left:330px;top:730px;height:760px">
+    <div id="drops"></div>
+    <div class="cap">Gajian! <em>Akhirnya</em> bisa</div>
+  </div>
+
+  <!-- MOMENT 2 — Temi steps out of a giant glossy chat bubble (portal = the product's own medium) -->
+  <div id="B">
+    <div class="bub coral" style="left:120px;top:246px;width:840px;height:250px;border-radius:125px;--tail:120px"></div>
+    <div class="disp" style="left:120px;width:840px;text-align:center;top:262px;font-size:86px;line-height:1.08">KENALAN<br>SAMA TEMI!</div>
+    <div class="bub white" id="portal" style="left:110px;top:600px;width:860px;height:640px;border-radius:220px;--tail:600px"></div>
+    <div id="glow" style="position:absolute;left:170px;top:650px;width:740px;height:540px;border-radius:200px;background:radial-gradient(closest-side,rgba(108,239,231,.75),rgba(108,239,231,.28) 55%,transparent)"></div>
+    <img id="temi" src="../assets/img/temi-cutout.png" style="left:320px;top:560px;width:440px">
+    <img src="../assets/img/owner-neutral.png" style="left:30px;top:1060px;height:560px">
+    <img src="../assets/img/youth-neutral.png" style="left:850px;top:1060px;height:580px">
+    <div class="cap">Catat <em>dulu</em> dong!</div>
+  </div>
+  <div class="tag">C · Dunia Chat</div>
+</div>
+<script>
+const W=1080,H=1920,DURATION=4;
+const dropBox=document.getElementById('drops');const drops=[];
+for(let i=0;i<16;i++){const d=document.createElement('div');d.className='drop';const s=22+(i*17)%40;d.style.width=d.style.height=s+'px';
+  d.style.left=(540-s/2)+'px';d.style.top=(1090-s/2)+'px';dropBox.appendChild(d);drops.push(d);}
+const tl=gsap.timeline({paused:true});
+/* bg: bubbles drift (deterministic tweens) */
+tl.to('#f1',{y:-120,x:30,duration:DURATION,ease:'sine.inOut'},0).to('#f2',{y:90,x:-20,duration:DURATION,ease:'sine.inOut'},0)
+  .to('#f3',{y:-80,duration:DURATION,ease:'sine.inOut'},0).to('#b2',{x:-80,y:-60,duration:DURATION,ease:'sine.inOut'},0);
+/* moment 1: bubble pops (film expands + fades, droplets fly), Bayu bursts out */
+tl.fromTo('#notif',{scale:0,transformOrigin:'10% 100%'},{scale:1,duration:.5,ease:'back.out(2)'},0)
+  .fromTo('#film',{scale:.5,opacity:1},{scale:1.08,opacity:.55,duration:.9,ease:'power2.out'},.2)
+  .fromTo('#bayu',{scale:.4,y:120,transformOrigin:'50% 70%'},{scale:1,y:0,duration:.8,ease:'back.out(1.7)'},.25)
+  .fromTo('#money',{scale:.3,opacity:0},{scale:1,opacity:1,duration:.9,ease:'power2.out'},.3)
+  .fromTo(['#tagA','#gaj'],{scale:0,transformOrigin:'75% 100%'},{scale:1,duration:.55,ease:'elastic.out(1,.5)'},.5);
+drops.forEach((d,i)=>{const a=i/16*Math.PI*2;const r=360+(i*53)%160;tl.fromTo(d,{x:0,y:0,opacity:1},{x:Math.cos(a)*r,y:Math.sin(a)*r*1.1,opacity:.9,duration:.9,ease:'power3.out'},.2);});
+/* moment 2 */
+tl.set('#A',{opacity:0},2).set('#B',{opacity:1},2)
+  .fromTo('#portal',{scale:.2},{scale:1,duration:.5,ease:'back.out(1.6)'},2)
+  .fromTo('#temi',{y:260,scale:.6},{y:0,scale:1,duration:.8,ease:'elastic.out(1,.6)'},2.2);
+window.OPENER={W,H,DURATION,tl,ready:true,seek:t=>tl.seek(t,false)};
+tl.seek(1.2);
+</script></body></html>

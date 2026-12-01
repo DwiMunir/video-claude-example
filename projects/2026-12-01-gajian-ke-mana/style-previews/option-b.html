@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Option B — Diorama Senja (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--amber:#FF9A3C;--peach:#FFD2B0;--lav:#B7A3DB;--navy:#102A56;--teal:#6CEFE7;--purple:#8E3CE8}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Manrope',sans-serif}
+/* sky: gradient + sun glow + grain (3 layers) */
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#352B63 0%,#4E3F7A 12%,#8A72A0 19%,#9B82AC 22%,#BA97AF 50%,#E1AD85 84%,#EDBF98 100%)}
+.sun{position:absolute;left:760px;top:760px;width:1100px;height:1100px;margin:-550px;border-radius:50%;background:radial-gradient(circle,rgba(255,190,110,.75),rgba(255,154,60,.25) 40%,transparent 68%)}
+.grain{position:absolute;inset:-60px;filter:url(#grain);opacity:.13;mix-blend-mode:multiply;pointer-events:none}
+.mote{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#FFF4D6,rgba(255,200,120,0) 70%)}
+img{position:absolute;display:block}
+.plate{-webkit-mask-image:radial-gradient(62% 52% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(62% 52% at 50% 50%,#000 70%,transparent 100%)}
+.sign{position:absolute;left:0;right:0;text-align:center;font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-1px;color:#FFF7EA;white-space:nowrap;
+  text-shadow:0 0 2px #fff,0 0 22px rgba(255,154,60,.95),0 0 60px rgba(255,120,40,.6),0 6px 0 #B4521A}
+.sign.teal{color:#F2FFFE;text-shadow:0 0 2px #fff,0 0 24px rgba(108,239,231,.95),0 0 70px rgba(66,197,217,.7),0 6px 0 #0E4A6E}
+.cap{position:absolute;left:0;right:0;top:1262px;text-align:center;font:800 62px 'Manrope';color:#FFF7EA;
+  -webkit-text-stroke:10px #3A1F4E;paint-order:stroke fill}
+.cap em{font-style:normal;color:#FFB35C}
+.cap.t em{color:var(--teal)}
+.notif{position:absolute;left:600px;top:470px;width:420px;border-radius:30px;background:rgba(255,255,255,.9);box-shadow:0 20px 40px rgba(58,31,78,.25);
+  font-family:Inter;padding:20px 24px;box-sizing:border-box}
+.notif b{display:block;font:700 28px Inter;color:var(--navy)} .notif span{font:500 24px Inter;color:#5B6772}
+.beam{position:absolute;left:300px;top:-100px;width:480px;height:1500px;background:linear-gradient(180deg,rgba(158,247,253,.0),rgba(158,247,253,.55) 55%,rgba(108,239,231,.0));
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(6px)}
+.tag{position:absolute;right:24px;bottom:24px;font:700 26px 'Manrope';color:rgba(58,31,78,.6)}
+#B{opacity:0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="sky" id="sky"></div><div class="sun" id="sun"></div>
+  <div id="motes"></div>
+
+  <!-- MOMENT 1 — hook: Bayu bursts out of his room diorama -->
+  <div id="A">
+    <img class="plate" id="room" src="../assets/img/raw/env-room-diorama.jpg" style="left:90px;top:420px;width:900px">
+    <div class="sign" id="gaj" style="top:250px;font-size:112px">GAJIANNN!</div>
+    <img id="money" src="../assets/img/prop-money-burst.png" style="left:20px;top:560px;width:560px">
+    <img id="bayu" src="../assets/img/youth-jump.png" style="left:90px;top:700px;height:760px">
+    <div class="notif" id="notif"><b>Gaji sudah masuk</b><span>m-Banking · baru saja</span></div>
+    <div class="cap">Gajian! <em>Akhirnya</em> bisa</div>
+  </div>
+
+  <!-- MOMENT 2 — Temi switches the warung's light to teal -->
+  <div id="B">
+    <img class="plate" id="warung" src="../assets/img/raw/env-warung-diorama.jpg" style="left:70px;top:430px;width:940px;mix-blend-mode:multiply">
+    <div class="beam" id="beam"></div>
+    <img id="temi" src="../assets/img/temi-cutout.png" style="left:330px;top:470px;width:420px">
+    <img src="../assets/img/owner-confused.png" style="left:40px;top:930px;height:700px">
+    <div class="sign teal" style="top:236px;font-size:76px;line-height:1.15">KENALAN<br>SAMA TEMI!</div>
+    <div class="cap t">Catat <em>dulu</em> dong!</div>
+  </div>
+  <div class="grain" id="grainEl"></div>
+  <div class="tag">B · Diorama Senja</div>
+</div>
+<script>
+const W=1080,H=1920,DURATION=4;
+/* rising dust motes — deterministic positions, driven by timeline */
+const box=document.getElementById('motes');const motes=[];
+for(let i=0;i<34;i++){const d=document.createElement('div');d.className='mote';const s=6+(i*7)%14;d.style.width=d.style.height=s+'px';
+  d.style.left=((i*137)%1040)+'px';d.style.top=(300+(i*263)%1500)+'px';d.style.opacity=.35+((i*29)%50)/100;box.appendChild(d);motes.push(d);}
+const tl=gsap.timeline({paused:true});
+motes.forEach((m,i)=>tl.to(m,{y:-(180+(i*41)%220),x:((i%2)?1:-1)*(20+(i*13)%40),duration:DURATION,ease:'none'},0));
+const g=document.getElementById('grainEl');
+tl.eventCallback('onUpdate',()=>{const k=Math.floor(tl.time()*12);g.style.transform=`translate(${k*37%60-30}px,${k*61%60-30}px)`});
+/* moment 1: camera dollies toward room; Bayu bursts out of it toward lens */
+tl.fromTo('#room',{scale:.86,y:40},{scale:1,y:0,duration:2,ease:'power2.out'},0)
+  .fromTo('#bayu',{scale:.55,y:220,transformOrigin:'50% 100%'},{scale:1,y:-20,duration:1,ease:'back.out(1.4)'},0.1)
+  .fromTo('#money',{scale:.3,opacity:0},{scale:1,opacity:1,duration:1,ease:'power2.out'},.3)
+  .fromTo('#gaj',{y:-40,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out'},.4)
+  .fromTo('#notif',{x:300,opacity:0},{x:0,opacity:1,duration:.6,ease:'power3.out'},.2)
+/* moment 2: dusk turns to teal night (light change = trigger) */
+  .set('#A',{opacity:0},2).set('#B',{opacity:1},2)
+  .set('#sky',{background:'linear-gradient(180deg,#14284F 0%,#1D4C7A 45%,#2C8DA2 85%,#5CC8C8 100%)'},2)
+  .set('#sun',{background:'radial-gradient(circle,rgba(108,239,231,.55),rgba(66,197,217,.18) 45%,transparent 70%)',left:540,top:700},2)
+  .set('#warung',{mixBlendMode:'normal',filter:'hue-rotate(-12deg) saturate(.9) brightness(.82)'},2)
+  .fromTo('#beam',{scaleX:.1,opacity:0},{scaleX:1,opacity:1,duration:.4,ease:'power2.out'},2)
+  .fromTo('#temi',{y:-400,scaleY:1.2,scaleX:.85},{y:0,scaleY:1,scaleX:1,duration:.9,ease:'bounce.out'},2.15);
+window.OPENER={W,H,DURATION,tl,ready:true,seek:t=>tl.seek(t,false)};
+tl.seek(1.2);
+</script></body></html>

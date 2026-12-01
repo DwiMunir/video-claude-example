@@ -13,7 +13,7 @@
     "research": "approved",
     "hook": "approved",
     "script": "approved",
-    "style": "pending",
+    "style": "approved",
     "storyboard": "pending",
     "assets": "pending",
     "scenes": "pending",
@@ -76,6 +76,11 @@
       "date": "2026-12-01",
       "gate": "voice",
       "decision": "User: all VO in Temi V2 (single voice); narrator Maya dropped."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "style",
+      "decision": "Style C \"Dunia Chat\" (user chose over ★B). Characters Bayu & Bu Sari approved. Caps only for GAJIANNN!; 💸 → 3D money-burst prop. Image model flux-2-klein-4b (schnell has no seed)."
     }
   ],
   "goal": "Brand awareness & product introduction for Temi (Sigap.ai) — campaign GAJIAN KE MANA?",
@@ -96,5 +101,7 @@
     ],
     "logo": "assets/img/sigap-logo.png",
     "approvedByUser": true
-  }
+  },
+  "style": "C Dunia Chat",
+  "imageModel": "@cf/black-forest-labs/flux-2-klein-4b"
 }

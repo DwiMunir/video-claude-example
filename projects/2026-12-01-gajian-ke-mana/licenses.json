@@ -13,7 +13,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 11,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:50:46.922Z"
   },
@@ -22,7 +22,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 21,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:50:47.530Z"
   },
@@ -31,7 +31,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 12,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:07.448Z"
   },
@@ -40,7 +40,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 13,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:07.736Z"
   },
@@ -49,7 +49,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 22,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:09.984Z"
   },
@@ -58,7 +58,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 23,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:10.835Z"
   },
@@ -67,7 +67,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 12,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:51.893Z"
   },
@@ -76,7 +76,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 22,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:51:52.573Z"
   },
@@ -85,7 +85,7 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 12,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:52:15.241Z"
   },
@@ -94,8 +94,53 @@
     "kind": "image",
     "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
     "seed": 22,
-    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
     "commercialUse": true,
     "createdAt": "2026-12-01T17:52:17.160Z"
+  },
+  {
+    "file": "assets/img/youth-jump.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 12,
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T17:53:30.658691Z"
+  },
+  {
+    "file": "assets/img/owner-confused.png",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b (reference-image edit)",
+    "seed": 22,
+    "license": "FLUX.2 [klein] 4B is Apache-2.0 (outputs usable commercially).",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T17:53:30.658704Z"
+  },
+  {
+    "file": "assets/img/raw/prop-money-burst.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 31,
+    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T17:54:34.387Z"
+  },
+  {
+    "file": "assets/img/raw/env-room-diorama.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 41,
+    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T17:54:38.496Z"
+  },
+  {
+    "file": "assets/img/raw/env-warung-diorama.jpg",
+    "kind": "image",
+    "source": "Cloudflare Workers AI @cf/black-forest-labs/flux-2-klein-4b",
+    "seed": 42,
+    "license": "FLUX.1 [schnell] is Apache-2.0 (outputs usable commercially). Check model card for other models.",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T17:56:51.808Z"
   }
 ]
