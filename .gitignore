@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# heavy per-project outputs (keep briefs, scripts, storyboards, manifests)
+projects/*/out/
+projects/*/frames/
+projects/*/snaps/
+projects/*/assets/img/raw/
+
+remotion/public/_jobs/
+remotion/out/
+.DS_Store

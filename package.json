@@ -1,0 +1,30 @@
+{
+  "name": "video-claude-example",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Motion-graphic video production engine: multi-agent pipeline (research → hook → script → art direction → storyboard → assets → bang-motion scenes → Remotion assembly).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "new": "node engine/new-project.mjs",
+    "tts": "node engine/tts.mjs",
+    "voices": "node engine/voices.mjs",
+    "music": "node engine/music.mjs",
+    "flux": "node engine/flux.mjs",
+    "cutout": "python3 engine/cutout.py",
+    "scene:render": "node engine/render-scene.mjs",
+    "scene:snap": "node engine/snap.mjs",
+    "assemble": "node engine/assemble.mjs",
+    "qa": "node engine/qa.mjs",
+    "doctor": "node engine/doctor.mjs",
+    "postinstall": "cd remotion && npm install --no-audit --no-fund"
+  },
+  "dependencies": {
+    "gsap": "3.12.5"
+  },
+  "optionalDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

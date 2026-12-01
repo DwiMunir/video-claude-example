@@ -1,0 +1,1 @@
+vendored from https://github.com/bangtutorial/bang-motion @ c1aa65e921c970d858705fcb4a53a8294d1a4131 (v1.19.0, MIT)
