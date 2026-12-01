@@ -29,3 +29,6 @@ Contact sheets `snaps/9x16/contact.png` (auto + beat/transition times). Fixed af
 - s01 push frames the reels at fy 790 so digit bottoms stay ≤ y ~1200 during the 1.22 push.
 - Flip s06→s07: stat card slaps during the flip (FM-.06) + purple ring around the beat disc + camera settle 1.06→.96, so the back face is never a lone disc. In s07 the card sits top-right (as the approved preview) so it never covers "Tenang,".
 - All cues re-anchored to the new word timings (see key cue list in the hand-back).
+
+## Revision 3 (final music + SFX sync, 35.0 s)
+Visual freeze 8.44–8.92 (inside the music stop 7.73–8.92, after "kok") · S-mask pop 8.92 · idle freeze on break 15.77–16.75 · lens leap 16.75 (whoosh 16.90) → cut to s05 on re-drop 17.063 · log check 13.70 · parade 20.62 (whoosh 20.684) · flip edge 25.82 (SFX 25.81) · "Deg-degan boleh." 26.20 · ripple 28.62 (whoosh 28.70) · s07 bubble 29.314 · fields 30.75 / 31.147 / 31.347 · logo pop 31.84 · beat-stop hold 33.12–33.27 · final hit/logo pulse 33.27 · end card to 35.0.

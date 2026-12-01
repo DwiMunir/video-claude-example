@@ -16,7 +16,7 @@
     "style": "approved",
     "storyboard": "approved",
     "assets": "approved",
-    "scenes": "pending",
+    "scenes": "approved",
     "assembly": "pending",
     "qa": "pending",
     "voice": "approved"
@@ -46,9 +46,9 @@
       "breakStart": 15.77,
       "reDrop": 17.063,
       "finalHit": 33.27,
-      "bpm": 140.0,
+      "bpm": 140,
       "beatSec": 0.4285,
-      "end": 35.0
+      "end": 35
     }
   },
   "captions": {
@@ -64,14 +64,14 @@
     "colorOverrides": [
       {
         "from": 0,
-        "to": 6.6,
+        "to": 8.9,
         "color": "#FFFFFF",
         "stroke": "#102A56",
         "highlight": "#5DE9DE"
       },
       {
-        "from": 21.9,
-        "to": 24,
+        "from": 25.7,
+        "to": 29,
         "color": "#FFFFFF",
         "stroke": "#102A56",
         "highlight": "#5DE9DE"

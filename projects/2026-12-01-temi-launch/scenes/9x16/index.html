@@ -288,7 +288,7 @@ const W=(word,n=0)=>{let k=0;for(const w of VO.words){if(norm(w[0])===word){if(k
 const SC=id=>VO.scenes.find(s=>s[0]===id);
 /* music landmarks (from the music edit report) */
 /* music landmarks (asset producer syncs music/SFX to these): pop = "Tenang" start, energy break before s05, final hit = last word end + .15 */
-const POP=W('tenang'), STOP0=16.45, STOP1=16.80, REDROP=16.80, HIT=+(VO.words[VO.words.length-1][2]+.15).toFixed(2);
+const POP=W('tenang'), STOP0=15.77, STOP1=16.75, REDROP=17.063, HIT=+(VO.words[VO.words.length-1][2]+.15).toFixed(2);
 const DURATION=35.0;   // project target 35.0 s: VO 33.07 + music tail / end-card hold
 
 /* =================== utils =================== */
@@ -329,7 +329,7 @@ const CAM={fx:540,fy:790,z:1.10,r:0,sh:0};
 const cam=(at,dur,p,ease='power2.inOut')=>tl.to(CAM,{...p,duration:dur,ease},at);
 const camSet=(at,p)=>tl.set(CAM,p,at);
 /* frozen windows for idle motion: the visual freeze before the S-mask turn + the music stop in s04 */
-const FREEZES=[[8.55,8.92],[STOP0,STOP1]];
+const FREEZES=[[8.44,8.92],[STOP0,STOP1],[33.12,HIT]];   // music stop before the pop (after "kok"), break 15.77, beat stop before the final hit
 const idleT=t=>{let o=t;for(const [a,b] of FREEZES){if(t>b)o-=(b-a);else if(t>a)o-=(t-a);}return o;};
 
 /* =================== build: reels =================== */
@@ -533,7 +533,7 @@ cam(W('bahasa')-.25,.6,{fx:470,fy:960,z:1.26},'power2.inOut');
 slap('#r1',W('bahasa'),{origin:'0% 100%',spin:-8});
 tl.fromTo(TM,{talk:0},{talk:1,duration:.15,immediateRender:false},W('bahasa')).to(TM,{talk:0,duration:.25},W('sehari-hari')+.5);
 tl.fromTo(TM,{hop:0},{hop:1,duration:.14,ease:'power2.out',immediateRender:false},W('bahasa')).to(TM,{hop:0,duration:.3,ease:'bounce.out'},W('bahasa')+.14);
-const LG=W('sehari-hari')+.16;   // log entry = "otomatis dicatat"
+const LG=W('sehari-hari')+.41;   // check-pop SFX 13.70   // log entry = "otomatis dicatat"
 cam(LG-.05,.45,{fx:640,fy:1020,z:1.18},'power2.inOut');
 /* log entry pops OUT of the reply bubble and lands (check-pop LG+.25) */
 tl.set('#log',{autoAlpha:1},LG);
@@ -546,15 +546,14 @@ blurTween('#chip',W('langsung'),36,0,.35,{...V});
 const pop=(el,at,s=1.35)=>tl.fromTo(el,{scale:1},{scale:s,duration:.1,ease:'power2.out',immediateRender:false},at).to(el,{scale:1,duration:.3,ease:'back.out(3)'},at+.1);
 pop('#gWA',W('whatsapp'));pop('#gTG',W('telegram'));
 tl.to('#tdl',{keyframes:[{rotation:-6,scale:1.12,duration:.1},{rotation:5,duration:.1},{rotation:-3,duration:.1},{rotation:0,scale:1,duration:.12}]},W('tanpa'));
-/* music energy break 16.45–16.80 (idle frozen); re-drop 16.80: kick + sticker-to-lens into s05 */
+/* music break 15.77 (idle frozen) → lens leap 16.75 (whoosh 16.90) → re-drop 17.063 = cut to s05 */
 cam(STOP0,.48,{z:.985},'sine.out');
-cam(STOP1,.5,{z:1.0},'power2.out');
 exitTo('#chip',16.56,{y:-300,dur:.3});
-cam(REDROP,.14,{z:1.06},'power4.out');
-const LZ=REDROP;   // log card leaps to the lens
-tl.to('#log',{x:-240,y:-25,scale:19,rotation:9,duration:.32,ease:'power3.in'},LZ+.02);
-tl.fromTo('#log',{filter:'blur(0px)'},{filter:'blur(10px)',duration:.32,ease:'power2.in',immediateRender:false},LZ+.02);
-const CUT=LZ+.34;   // 17.14: frame covered → s05 field under it ("Penasaran" 17.142)
+cam(STOP1,.14,{z:1.06},'power4.out');
+const LZ=STOP1;   // log card leaps to the lens
+tl.to('#log',{x:-240,y:-25,scale:19,rotation:9,duration:REDROP-LZ-.02,ease:'power3.in'},LZ+.02);
+tl.fromTo('#log',{filter:'blur(0px)'},{filter:'blur(10px)',duration:REDROP-LZ-.02,ease:'power2.in',immediateRender:false},LZ+.02);
+const CUT=REDROP;   // 17.063: frame covered on the re-drop → s05 field under it ("Penasaran" 17.142)
 tl.set(['#panel','#u1','#vn','#r1','#ghostWrap'],{autoAlpha:0},CUT);
 tl.set(['#f-blue','#train'],{autoAlpha:1},CUT);
 camSet(CUT,{fx:540,fy:960,z:1.0});
@@ -616,7 +615,7 @@ slap('#glabel',GL,{rot:-2,spin:-10});
 tl.fromTo(TM,{thumb:0},{thumb:1,duration:.12,immediateRender:false},GL).to(TM,{thumb:0,duration:.3},GL+.35);
 cam(GL,.45,{fx:540,fy:960,z:1.0},'power2.inOut');
 /* thin colour-card spin: mint card → its back face is the navy disc world */
-const F0=25.55,FM=25.75;   // s06 ends 25.20, "Deg-degan" 26.00
+const F0=25.62,FM=25.82;   // edge-on on the card-flip SFX 25.81   // s06 ends 25.20, "Deg-degan" 26.00
 tl.fromTo(FLIP,{a:0},{a:90,duration:FM-F0,ease:'power2.in',immediateRender:false},F0);
 tl.set(FLIP,{a:-90},FM);
 tl.to(FLIP,{a:0,duration:.26,ease:'power3.out'},FM);
@@ -628,7 +627,7 @@ camSet(FM,{fx:540,fy:960,z:1.06});cam(FM,1.2,{z:.96},'power2.out');
 /* ---------- s07 · "Deg-degan boleh… panik jangan. Tenang, cukup chat Temi." ---------- */
 thump(W('deg-degan')+.01);thump(W('deg-degan')+.47,.8);thump(W('deg-degan')+.97,.45);
 slap('#stat',FM-.06,{rot:-4,spin:-12,x:-24,y:-4});   // top-right (as approved preview) so it never covers "Tenang,"
-const DG=W('deg-degan')+.04;
+const DG=W('deg-degan')+.2;   // slap SFX 26.20
 tl.set('#deg',{autoAlpha:1},DG);
 tl.fromTo('#deg',{x:-700},{x:0,duration:.4,ease:'power4.out',immediateRender:false},DG);
 blurTween('#deg',DG,50,0,.4,{ease:'power4.out',...H});
@@ -637,23 +636,23 @@ tl.set('#panik',{autoAlpha:1},PK);
 tl.fromTo('#panik',{scale:2.2,rotation:-8},{scale:1,rotation:-2,duration:.16,ease:'power4.out',immediateRender:false},PK);
 [0,1,2].forEach(k=>{const a=PK+.12+k*.1;tl.set('#panik',{x:(k%2?-18:22)},a).set('#panik',{x:(k%2?14:-16)},a+.033).set('#panik',{x:0},a+.066);});   // record stutter (3-frame jitter ×3)
 /* heartbeat becomes a ripple: mint rings flood out from the centre */
-const RP=W('jangan')+.28;   // 28.20
-exitTo('#deg',RP-.05,{y:-260,dur:.32});
-['#rp1','#rp2','#rp3'].forEach((s,i)=>{tl.fromTo(s,{scale:0},{scale:14,duration:.62,ease:'power2.in',immediateRender:false},RP+i*.1);});
-tl.set('#f-calm',{autoAlpha:1},RP+.75);tl.set('#ghostWrap',{autoAlpha:0},RP+.75);
+const RP=28.62;   // ripple whoosh 28.70
+exitTo('#deg',W('jangan')+.3,{y:-260,dur:.32});
+['#rp1','#rp2','#rp3'].forEach((s,i)=>{tl.fromTo(s,{scale:0},{scale:14,duration:.5,ease:'power2.in',immediateRender:false},RP+i*.08);});
+tl.set('#f-calm',{autoAlpha:1},RP+.68);tl.set('#ghostWrap',{autoAlpha:0},RP+.68);
 exitTo('#panik',W('jangan',0)+.62,{y:-300,dur:.32});
 const T7=W('tenang',1);
 tl.set(temi,{autoAlpha:1},T7);
 tl.fromTo(TM,{y:2500},{y:1195,duration:.55,ease:'back.out(1.7)',immediateRender:false},T7);
 tl.fromTo(TM,{wave:0},{wave:1,duration:.2,immediateRender:false},T7+.2).to(TM,{wave:0,duration:.3},T7+1.6);   // 3 waves
 tl.set(bw,{autoAlpha:0},T7);tl.set('#dots',{autoAlpha:0},T7);
-slap('#bubble',T7+.21,{rot:-4,origin:'40% 100%'});
-rise(bw,[T7+.23,T7+.23,W('chat',1),W('temi',2)]);
+slap('#bubble',29.314,{rot:-4,origin:'40% 100%'});   // slap SFX 29.314
+rise(bw,[29.33,29.33,W('chat',1),W('temi',2)]);
 cam(T7+.02,1.3,{fy:1000,z:1.08},'power2.inOut');                          // push to Temi
 
 /* ---------- s08 · CTA "Coba gratis di sigap dot a i." — fields snap teal → blue → white, logo locked ---------- */
 const WE=(w,n=0)=>{let k=0;for(const x of VO.words){if(norm(x[0])===w){if(k===n)return x[2];k++;}}};
-const E1=WE('temi',2)+.03,E2=E1+.22,E3=E1+.44;   // 30.75 / 30.97 / 31.19 ("Temi." ends 30.72, "Coba" 30.947)
+const E1=30.75,E2=31.147,E3=31.347;   // field-snap SFX ("Temi." ends 30.72, "Coba" 30.947)
 tl.set('#f-end',{autoAlpha:1,backgroundColor:'#5DE9DE'},E1);
 tl.set(['#bubble','#stat'],{autoAlpha:0},E1);
 camSet(E1,{fx:540,fy:960,z:1.0});
