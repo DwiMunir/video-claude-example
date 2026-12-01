@@ -40,7 +40,7 @@ const project = {
     assembly: 'pending',
     qa: 'pending',
   },
-  voice: { voiceId: null, voiceName: null, model: 'eleven_multilingual_v2', settings: { stability: 0.45, similarity_boost: 0.8, style: 0.25, use_speaker_boost: true }, speed: 1.0 },
+  voice: { voiceId: null, voiceName: null, model: null, // null → .env ELEVENLABS_TTS_MODEL (fallback eleven_multilingual_v2) settings: { stability: 0.45, similarity_boost: 0.8, style: 0.25, use_speaker_boost: true }, speed: 1.0 },
   music: { source: null, file: null, volume: 0.22, duckTo: 0.08 },
   captions: { enabled: true, maxWords: 4, position: 'lower', fontFamily: null, color: '#FFFFFF', highlight: null, stroke: '#000000' },
   decisions: [],

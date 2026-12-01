@@ -22,6 +22,8 @@ const script = readJSON(path.join(dir, 'script.json'));
 const lang = script.language || project.language || 'id';
 const voiceId = args.voice || project.voice?.voiceId || env(`ELEVENLABS_VOICE_ID_${lang.toUpperCase()}`);
 const model = args.model || project.voice?.model || env('ELEVENLABS_TTS_MODEL', 'eleven_multilingual_v2');
+// v3/v4 understand inline audio tags like [excited] / [whispers]; they are spoken direction, not words.
+const expressive = /v3|v4/.test(model);
 if (!voiceId) { console.error('✖ No voice id. Set project.voice.voiceId, --voice, or ELEVENLABS_VOICE_ID_<LANG>.'); process.exit(2); }
 
 const scenes = script.scenes.filter((s) => s.vo && s.vo.trim());
@@ -60,11 +62,11 @@ for (let ci = 0; ci < chunks.length; ci++) {
     text,
     model_id: model,
     voice_settings: project.voice?.settings,
-    previous_text: ci > 0 ? chunks[ci - 1].map((s) => s.vo).join(' ').slice(-600) : undefined,
-    next_text: ci < chunks.length - 1 ? chunks[ci + 1].map((s) => s.vo).join(' ').slice(0, 600) : undefined,
+    previous_text: !expressive && ci > 0 ? chunks[ci - 1].map((s) => s.vo).join(' ').slice(-600) : undefined,
+    next_text: !expressive && ci < chunks.length - 1 ? chunks[ci + 1].map((s) => s.vo).join(' ').slice(0, 600) : undefined,
   };
   if (project.voice?.speed && project.voice.speed !== 1) body.voice_settings = { ...body.voice_settings, speed: project.voice.speed };
-  if (lang && /turbo|flash|v3/.test(model)) body.language_code = lang;
+  if (lang && /turbo|flash|v3|v4/.test(model)) body.language_code = lang;
 
   const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}/with-timestamps?output_format=mp3_44100_128`, {
     method: 'POST',
@@ -86,15 +88,22 @@ for (let ci = 0; ci < chunks.length; ci++) {
   let pos = 0;
   const bounds = chunk.map((s) => { const a = pos; pos += s.vo.trim().length + SEP.length; return { id: s.id, a, b: a + s.vo.trim().length }; });
   for (const b of bounds) {
-    let i0 = b.a; while (i0 < b.b && /\s/.test(chars[i0] || '')) i0++;
+    let i0 = b.a;
+    for (;;) { // skip leading whitespace and [audio tags]
+      while (i0 < b.b && /\s/.test(chars[i0] || '')) i0++;
+      if (chars[i0] === '[') { while (i0 < b.b && chars[i0] !== ']') i0++; i0++; } else break;
+    }
     let i1 = Math.min(b.b, chars.length) - 1; while (i1 > i0 && /\s/.test(chars[i1] || '')) i1--;
     sceneTimes.push({ id: b.id, start: +(offset + st[i0]).toFixed(3), end: +(offset + en[i1]).toFixed(3) });
   }
 
   // characters → words
   let w = null;
+  let inTag = false;
   for (let i = 0; i < chars.length; i++) {
     const c = chars[i];
+    if (c === '[') { inTag = true; if (w) { words.push(w); w = null; } continue; }
+    if (inTag) { if (c === ']') inTag = false; continue; }
     if (/\s/.test(c)) { if (w) { words.push(w); w = null; } continue; }
     if (!w) w = { text: '', start: +(offset + st[i]).toFixed(3), end: 0 };
     w.text += c; w.end = +(offset + en[i]).toFixed(3);

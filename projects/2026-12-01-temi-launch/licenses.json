@@ -4,9 +4,9 @@
     "kind": "voice-over",
     "source": "ElevenLabs TTS",
     "voiceId": "j0oas5XKKWRAofEDSB4S",
-    "model": "eleven_multilingual_v2",
-    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
-    "createdAt": "2026-12-01T15:32:04.377Z",
+    "model": "eleven_v4",
+    "license": "ElevenLabs paid plan — commercial use permitted per ElevenLabs Terms (verify voice-library voice terms if a shared voice is used)",
+    "createdAt": "2026-12-01T16:08:38.766Z",
     "commercialUse": true,
     "notes": "Voice \"Temi V2\" (user-approved at the voice gate). Post-processed: +0.22 s pause after \"Tenang…\" (s03) and pitch-preserving tempo 1.035; vo.timing.json transformed with the same math."
   },

@@ -6,7 +6,7 @@
   "formats": [
     "9x16"
   ],
-  "targetDurationSec": 30,
+  "targetDurationSec": 35,
   "fps": 30,
   "gates": {
     "brief": "approved",
@@ -24,12 +24,10 @@
   "voice": {
     "voiceId": "j0oas5XKKWRAofEDSB4S",
     "voiceName": "Temi V2",
-    "model": "eleven_multilingual_v2",
+    "model": "eleven_v4",
     "settings": {
-      "stability": 0.45,
-      "similarity_boost": 0.8,
-      "style": 0.25,
-      "use_speaker_boost": true
+      "stability": 0.3,
+      "similarity_boost": 0.8
     },
     "speed": 1
   },
@@ -118,6 +116,11 @@
       "date": "2026-12-01",
       "gate": "assets",
       "decision": "Assets done: VO 28.34s (1.035x + 0.22s pause in s03, timings transformed), Eleven Music v1 edited (pop at 6.51 on Tenang, final hit 28.45), 17 SFX/47 cues, Temi layers, WA/Telegram glyphs (Simple Icons CC0 shapes, official colours)."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "voice",
+      "decision": "User: VO flat → switch to eleven_v4 with emotion audio tags (bug: project.json default multilingual_v2 overrode .env eleven_v4; fixed). Accept video length ~35s (+17%). Previous v2 VO kept in scratchpad."
     }
   ],
   "goal": "Launch marketing video for Temi (teman kelola keuangan) — unique & engaging; CTA sigap.ai",
