@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="id">
+<!-- Made with the Bang Motion skill (Bang Tutorial, MIT — https://github.com/bangtutorial/bang-motion).
+     Temi Launch · 9:16 · style C "Sinyal Pop" (poster color-block + flat pop).
+     Architecture from assets/starter-opener.html (stage + #world camera rig + timeline helpers),
+     re-skinned per style-brief.md. WebGL layer removed (style direction = colour-block, not nebula).
+     Deterministic: every pixel is a function of tl.time() — window.OPENER.seek(t).
+     Timing: anchored to assets/vo/vo.timing.json (embedded below as VO). Audio is mixed in Remotion. -->
+<head>
+<meta charset="utf-8">
+<title>Temi · Sinyal Pop · 9:16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@500;600;700&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--navy:#102A56;--purple:#8E3CE8;--mint:#D9FDD3;--green:#079C78;--teal:#5DE9DE;--blue:#1B64D0;--coin:#FFD45A;--ink2:#A9C4E0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#07152F;overflow:hidden}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+#stage{position:fixed;left:50%;top:50%;width:1080px;height:1920px;transform:translate(-50%,-50%);overflow:hidden;
+  background:#07152F;perspective:1500px;font-family:'Big Shoulders Display',sans-serif;color:#fff}
+#flip{position:absolute;inset:0;transform-style:preserve-3d;backface-visibility:hidden}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;will-change:transform}
+.abs{position:absolute}
+.h{opacity:0;visibility:hidden}
+.field{position:absolute;left:-1300px;top:-1300px;width:3680px;height:4520px;overflow:hidden}
+.far{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+.sym{position:absolute;background:url(../../assets/img/sigap-s.png) no-repeat center/contain;pointer-events:none}
+
+/* ---------- tense navy world (s01, s02, s07) ---------- */
+#f-tense{background:radial-gradient(60% 40% at 50% 46%,#16336B,#102A56 70%),#102A56}
+.disc{position:absolute;border-radius:50%;left:0;top:0}
+#ripple .disc{background:var(--mint)}
+/* ---------- s01 poster ---------- */
+#poster{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#thump{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 680px}
+#reels{position:absolute;left:30px;top:370px;width:1020px;height:620px}
+.reel{position:absolute;top:0;width:340px;height:620px;overflow:hidden}
+.strip{position:absolute;left:0;top:0;width:340px}
+.strip b{display:block;height:620px;line-height:620px;text-align:center;font:900 700px/620px 'Big Shoulders Display';
+  font-variant-numeric:tabular-nums;color:#fff;letter-spacing:-6px;text-shadow:16px 16px 0 rgba(7,21,48,.6)}
+#rp{left:58px;top:330px;padding:8px 32px 14px;border-radius:999px;background:#fff;color:var(--navy);font:800 96px/1 'Big Shoulders Display';
+  box-shadow:9px 9px 0 var(--purple)}
+#ribu{left:0;width:1080px;top:990px;text-align:center;font:800 150px/120px 'Big Shoulders Display';color:var(--teal);letter-spacing:1px;
+  text-shadow:8px 8px 0 rgba(7,21,48,.55)}
+/* ---------- s02 avatars ---------- */
+.av{position:absolute}
+.av svg{width:100%;height:100%;overflow:visible;display:block}
+#kamu{left:0;width:1080px;top:948px;text-align:center;font:800 116px/112px 'Big Shoulders Display';color:#fff;letter-spacing:.5px;
+  text-shadow:7px 7px 0 rgba(7,21,48,.6)}
+#kamu em{font-style:normal;color:var(--purple);-webkit-text-stroke:4px #fff;paint-order:stroke fill;text-shadow:7px 7px 0 rgba(7,21,48,.6)}
+
+/* ---------- calm mint world (s03, s04, s06) ---------- */
+#f-calm{background:radial-gradient(34% 26% at 50% 50%,#ECFFE8,var(--mint) 80%),var(--mint)}
+#ghost{left:-60px;width:1200px;top:772px;text-align:center;font:900 480px/400px 'Big Shoulders Display';color:var(--green);letter-spacing:-10px;white-space:nowrap}
+
+/* ---------- sticker family: 7px navy outline + 14px solid offset ---------- */
+.bub{position:absolute;background:#fff;border:7px solid var(--navy);border-radius:44px;box-shadow:14px 14px 0 var(--navy)}
+.tail{position:absolute;width:64px;height:64px;background:inherit;border-right:7px solid var(--navy);border-bottom:7px solid var(--navy)}
+#bubble{left:80px;top:384px;width:920px;height:300px;padding:36px 52px;font:800 116px/104px 'Big Shoulders Display';color:var(--navy);letter-spacing:-.5px}
+#bubble .tail{left:380px;bottom:-38px;transform:rotate(45deg)}
+#bubble em{font-style:normal;color:var(--purple)}
+#bubble .w{display:inline-block}
+#dots{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:34px}
+#dots i{width:42px;height:42px;border-radius:50%;background:var(--navy);display:block}
+
+/* ---------- s04 chat (brand-styled; NOT WhatsApp UI) ---------- */
+#panel{left:60px;top:360px;width:960px;height:830px;background:#fff;border:7px solid var(--navy);border-radius:52px;box-shadow:14px 14px 0 var(--navy)}
+.cb{position:absolute;font:600 46px/1.2 Inter,sans-serif;color:var(--navy);border:5px solid var(--navy);padding:22px 32px;white-space:nowrap}
+.cb.me{background:var(--mint);border-radius:36px 36px 8px 36px}
+.cb.temi{background:#fff;border-radius:36px 36px 36px 8px;box-shadow:8px 8px 0 var(--purple)}
+#u1{right:40px;top:56px}
+#vn{right:40px;top:200px;width:560px;height:112px;padding:0 28px;display:flex;align-items:center;gap:16px}
+#vn .play{width:62px;height:62px;border-radius:50%;background:var(--navy);flex:none;position:relative}
+#vn .play:after{content:"";position:absolute;left:24px;top:18px;border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent}
+#vn .wave{display:flex;align-items:center;gap:7px;height:80px}
+#vn .wave i{display:block;width:10px;border-radius:5px;background:var(--navy)}
+#r1{left:40px;top:370px}
+#log{left:560px;top:920px;width:450px;height:136px;background:#fff;border:7px solid var(--navy);border-radius:30px;box-shadow:12px 12px 0 var(--navy);
+  display:flex;align-items:center;gap:18px;padding:0 26px;font:600 40px/1 Inter,sans-serif;color:var(--navy);white-space:nowrap}
+#log .chk{width:58px;height:58px;border-radius:50%;background:var(--green);border:5px solid var(--navy);flex:none;position:relative}
+#log .chk:after{content:"";position:absolute;left:14px;top:7px;width:13px;height:25px;border-right:7px solid #fff;border-bottom:7px solid #fff;transform:rotate(40deg)}
+
+/* ---------- s05 blue field ---------- */
+#f-blue{background:radial-gradient(50% 36% at 50% 42%,#2474E0,var(--blue) 75%),var(--blue)}
+.qb{position:absolute;left:540px;top:256px;height:144px;padding:0 46px;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  font:700 54px/1 Inter,sans-serif;color:var(--navy);border-radius:40px}
+.qb .tail{left:110px;bottom:-34px;width:56px;height:56px;transform:rotate(45deg)}
+.coin{position:absolute;width:76px;height:92px;scale:1.55}
+.coin svg{width:100%;height:100%;overflow:visible;display:block}
+.bar{position:absolute;left:-60px;opacity:0;visibility:hidden;height:110px;width:0;border:7px solid var(--navy);border-left:none;border-radius:0 34px 34px 0;
+  box-shadow:14px 14px 0 var(--navy);display:flex;align-items:center;padding-left:96px;gap:18px;overflow:hidden;
+  font:700 44px/1 Inter,sans-serif;white-space:nowrap}
+.bar svg{width:64px;height:64px;flex:none}
+#bMakan{top:480px;background:var(--purple);color:#fff}
+#bJajan{top:630px;background:var(--teal);color:var(--navy)}
+#bTrans{top:780px;background:var(--mint);color:var(--navy)}
+.star{position:absolute;width:44px;height:44px}
+
+/* ---------- s06 ---------- */
+#boba{left:390px;top:370px;width:300px;height:440px}
+#boba svg{width:100%;height:100%;overflow:visible;display:block}
+#u2{left:auto;right:70px;top:256px}
+#r2{left:60px;top:396px;white-space:normal;width:700px;font-size:44px;line-height:1.22}
+#gauge{left:120px;top:626px;width:680px;height:380px}
+#gauge svg{width:100%;height:100%;overflow:visible;display:block}
+#glabel{left:120px;width:680px;top:1012px;text-align:center;font:800 76px/80px 'Big Shoulders Display';color:var(--green);letter-spacing:.5px}
+
+/* ---------- s07 ---------- */
+#deg{left:0;width:1080px;top:466px;text-align:center;font:800 112px/120px 'Big Shoulders Display';color:#fff;text-shadow:7px 7px 0 rgba(7,21,48,.6)}
+#panik{left:50%;top:616px;padding:6px 44px 14px;background:var(--purple);border:7px solid #fff;border-radius:18px;box-shadow:14px 14px 0 #07152F;
+  font:900 132px/132px 'Big Shoulders Display';color:#fff;white-space:nowrap;letter-spacing:1px}
+
+/* ---------- s08 end fields ---------- */
+#f-end{background:var(--teal)}
+#f-end .wash{position:absolute;inset:0;background:radial-gradient(40% 26% at 50% 50%,#E3FBF0,#FFFFFF 62%,#F2FFF0)}
+
+/* ---------- Temi rig (official layers, same 554x668 canvas) ---------- */
+#temi{position:absolute;left:0;top:0;width:554px;height:668px;transform-origin:0 0}
+#temi img{position:absolute;left:0;top:0;width:554px;height:668px;display:block}
+#temi .bodyw{position:absolute;left:0;top:0;width:554px;height:668px;filter:drop-shadow(12px 14px 0 rgba(16,42,86,.22))}
+#tHL{transform-origin:82px 458px}
+#tHR{transform-origin:463px 463px}
+
+/* ---------- screen layer (outside the camera rig) ---------- */
+#hud{position:absolute;inset:0;pointer-events:none}
+#stat{left:560px;top:236px;padding:16px 30px 16px;background:var(--navy);border:5px solid #fff;border-radius:24px;box-shadow:9px 9px 0 var(--purple);white-space:nowrap}
+#stat .v{font:800 72px/1 'Big Shoulders Display';color:#fff;letter-spacing:.5px}
+#stat .s{font:500 30px/1.2 Inter,sans-serif;color:var(--ink2);opacity:.95;margin-top:6px}
+#src{left:0;width:1080px;top:1140px;text-align:center;font:600 34px/40px Inter,sans-serif;color:var(--ink2);opacity:.92}
+#chip{left:540px;top:240px;height:92px;padding:0 30px;background:#fff;border:6px solid var(--navy);border-radius:999px;box-shadow:8px 8px 0 var(--navy);
+  display:flex;align-items:center;gap:12px;font:600 34px/1 Inter,sans-serif;color:var(--navy);white-space:nowrap}
+#chip img{width:56px;height:56px;display:block;margin:0 2px}
+#chip .dot{opacity:.6;margin:0 6px}
+#chip em{font-style:normal;color:var(--purple);display:inline-block}
+#coba{left:0;width:1080px;top:384px;text-align:center;font:800 112px/116px 'Big Shoulders Display';color:var(--navy);letter-spacing:.5px}
+#coba em{font-style:normal}
+#logo{left:80px;top:556px;width:920px;height:269px}
+#logo img{width:920px;height:269px;display:block}
+#uline{left:800px;top:832px;width:176px;height:18px;background:var(--purple);border:4px solid var(--navy);border-radius:9px;transform-origin:0 50%}
+.shard{position:absolute;width:76px;height:96px;background:url(../../assets/img/sigap-s.png) no-repeat center/contain}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:overlay}
+
+#ui{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:none;gap:10px;align-items:center;padding:8px 14px;border-radius:12px;
+  background:rgba(10,16,30,.9);color:#cfd6e4;font:13px Inter,sans-serif;z-index:99}
+#ui.on{display:flex}
+#ui input{width:320px}
+#clock{font-variant-numeric:tabular-nums;min-width:5.2ch;text-align:right}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+
+<div id="stage">
+ <div id="flip">
+  <div id="world">
+    <!-- ===== tense navy world: discs + S symbol far layer ===== -->
+    <div class="field" id="f-tense">
+      <div class="far" data-k=".45" id="farTense">
+        <div class="sym" id="symT" style="opacity:.08"></div>
+        <div class="disc" id="d0" style="width:2200px;height:2200px;background:#13306A;opacity:.95"></div>
+        <div class="disc" id="d1" style="width:1520px;height:1520px;background:#1B3B78"></div>
+        <div class="disc" id="d2" style="width:1080px;height:1080px;background:#1E4285"></div>
+        <div class="disc" id="beat" style="width:700px;height:700px;background:var(--purple)"></div>
+        <div class="disc h" id="ring" style="width:700px;height:700px;border:22px solid var(--purple)"></div>
+        <div id="ripple">
+          <div class="disc" id="rp1" style="width:400px;height:400px"></div>
+          <div class="disc" id="rp2" style="width:400px;height:400px;background:#C9F5C6"></div>
+          <div class="disc" id="rp3" style="width:400px;height:400px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- s01 poster: odometer 9 4 0 -->
+    <div id="poster"><div id="thump">
+      <div id="reels">
+        <div class="reel" style="left:0"><div class="strip" id="st0"></div></div>
+        <div class="reel" style="left:340px"><div class="strip" id="st1"></div></div>
+        <div class="reel" style="left:680px"><div class="strip" id="st2"></div></div>
+      </div>
+      <div class="abs h" id="rp">Rp</div>
+      <div class="abs h" id="ribu">ribu / akun</div>
+    </div></div>
+
+    <!-- s02 avatar sticker wall (generic, fictional, adults) -->
+    <div id="avatars"></div>
+    <div class="abs h" id="kamu">Kamu nggak<br><em>sendirian</em></div>
+
+    <!-- ===== calm mint world (revealed through the sigap S) ===== -->
+    <div class="field" id="f-calm">
+      <div class="far" data-k=".3" id="farCalm">
+        <div class="sym" id="symC1" style="opacity:.16"></div>
+        <div class="sym" id="symC2" style="opacity:.09"></div>
+      </div>
+      <div class="abs h" id="ghostWrap" style="left:1300px;top:1300px;width:1080px;height:1920px"><div class="abs" id="ghost">tenang</div></div>
+    </div>
+
+    <!-- s04 chat panel (brand bubbles, Inter = product UI font) -->
+    <div class="abs h" id="panel">
+      <div class="cb me h" id="u1">tadi makan siang 25rb</div>
+      <div class="cb me h" id="vn"><div class="play"></div><div class="wave" id="wave"></div></div>
+      <div class="cb temi h" id="r1">Siap, udah aku catat ya!</div>
+    </div>
+
+    <!-- ===== s05 blue field ===== -->
+    <div class="field h" id="f-blue">
+      <div class="far" data-k=".3"><div class="sym" id="symB" style="opacity:.14;filter:brightness(.35)"></div></div>
+    </div>
+    <div class="abs h" id="train" style="left:0;top:0;width:1080px;height:1920px">
+      <div class="bar" id="bMakan"><svg viewBox="0 0 64 64"><path d="M6 30h52c0 15-11 26-26 26S6 45 6 30z" fill="#fff" stroke="#102A56" stroke-width="5" stroke-linejoin="round"/><path d="M20 22c0-6 6-6 6-12M32 22c0-6 6-6 6-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span>Makan</span></div>
+      <div class="bar" id="bJajan"><svg viewBox="0 0 64 64"><path d="M20 28l12 32 12-32z" fill="#FFD45A" stroke="#102A56" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="22" r="14" fill="#fff" stroke="#102A56" stroke-width="5"/><circle cx="32" cy="22" r="14" fill="#F59ACB" stroke="#102A56" stroke-width="5" clip-path="inset(0 0 40% 0)"/></svg><span>Jajan</span></div>
+      <div class="bar" id="bTrans"><svg viewBox="0 0 64 64"><circle cx="15" cy="46" r="9" fill="#fff" stroke="#102A56" stroke-width="5"/><circle cx="50" cy="46" r="9" fill="#fff" stroke="#102A56" stroke-width="5"/><path d="M15 46h20l8-20h8M43 26l-4-8h-8" fill="none" stroke="#102A56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 38h18" stroke="#8E3CE8" stroke-width="7" stroke-linecap="round"/></svg><span>Transport</span></div>
+      <div id="stars"></div>
+      <div id="coins"></div>
+      <div class="bub qb h" id="qb1"><span>Uangku ke mana aja?</span><i class="tail"></i></div>
+      <div class="bub qb h" id="qb2"><span>Paling banyak ke makan, nih</span><i class="tail"></i></div>
+    </div>
+
+    <!-- s06 boba, chat, gauge -->
+    <div class="abs h" id="boba"></div>
+    <div class="cb me h" id="u2">masih aman jajan nggak?</div>
+    <div class="cb temi h" id="r2">Aku hitungin yang aman dipakai sampai gajian, ya</div>
+    <div class="abs h" id="gauge"></div>
+    <div class="abs h" id="glabel">aman sampai gajian</div>
+
+    <!-- s07 lines -->
+    <div class="abs h" id="deg">Deg-degan boleh.</div>
+    <div class="abs h" id="panik">PANIK JANGAN.</div>
+
+    <!-- speech-bubble sticker: mandatory line (s03 + s07) -->
+    <div class="bub h" id="bubble"><i class="tail"></i>
+      <div id="btext"><span class="w">Tenang,</span><br><span class="w">cukup</span> <span class="w">chat</span> <span class="w"><em>Temi</em></span></div>
+      <div id="dots"><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- ===== s08 colour fields ===== -->
+    <div class="field h" id="f-end">
+      <div class="wash h" id="wash"></div>
+      <div class="far" data-k=".3"><div class="sym" id="symE" style="opacity:.12"></div></div>
+    </div>
+
+    <!-- Temi (official mascot, 3 layers) -->
+    <div id="temi" class="h">
+      <div class="bodyw"><img src="../../assets/img/temi-body.png" alt=""></div>
+      <img id="tHL" src="../../assets/img/temi-hand-l.png" alt="">
+      <img id="tHR" src="../../assets/img/temi-hand-r.png" alt="">
+    </div>
+
+    <!-- log entry sticker (top of world: it flies into the lens) -->
+    <div class="abs h" id="log"><svg width="54" height="54" viewBox="0 0 54 54"><path d="M14 4v18M8 4v12c0 4 3 6 6 6s6-2 6-6V4M14 22v28M40 4c-6 2-8 10-8 18h8v28" fill="none" stroke="#102A56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Makan siang</span><i class="chk"></i></div>
+  </div>
+ </div>
+
+ <!-- ===== screen layer: labels, chip, end card (never cropped by the camera) ===== -->
+ <div id="hud">
+   <div class="abs h" id="src">Sumber: OJK · paylater perbankan · Juni 2026</div>
+   <div class="abs h" id="stat"><div class="v">Rp940 ribu / akun</div><div class="s">Sumber: OJK · Juni 2026</div></div>
+   <div class="abs h" id="chip"><img id="gWA" src="../../assets/img/whatsapp-glyph.svg" alt="WhatsApp"><span>WhatsApp</span><span class="dot">·</span><img id="gTG" src="../../assets/img/telegram-glyph.svg" alt="Telegram"><span>Telegram</span><span class="dot">·</span><em id="tdl">tanpa download</em></div>
+   <div class="abs h" id="coba">Coba <em id="gratis">gratis</em> di</div>
+   <div class="abs h" id="logo"><img id="logoImg" src="../../assets/img/sigap-logo.png" alt="sigap.ai"></div>
+   <div class="abs h" id="uline"></div>
+   <div class="shard h" id="sh1" style="left:110px;top:270px"></div>
+   <div class="shard h" id="sh2" style="left:900px;top:300px"></div>
+   <div class="shard h" id="sh3" style="left:96px;top:960px"></div>
+ </div>
+ <div id="grain"></div>
+</div>
+
+<div id="ui"><button id="bp">Pause</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00s</span></div>
+
+<script>
+/* =================== VO timing (from assets/vo/vo.timing.json, real ElevenLabs alignment) =================== */
+const VO={duration:28.343,
+ scenes:[["s01",0,3.545],["s02",3.612,6.45],["s03",6.506,8.513],["s04",8.659,13.864],["s05",14.01,17.341],["s06",17.431,21.816],["s07",21.986,25.933],["s08",26.079,28.3]],
+ words:[["Hampir",0,.392],["sejuta.",.471,1.133],["Itu",1.279,1.503],["rata-rata",1.548,1.986],["utang",2.053,2.288],["paylater",2.344,2.748],["per",2.815,2.917],["akun.",2.984,3.545],
+ ["Kalau",3.612,3.893],["kamu",3.926,4.139],["salah",4.185,4.409],["satunya…",4.431,5.025],["kamu",5.104,5.339],["nggak",5.362,5.53],["sendirian,",5.575,6.181],["kok.",6.203,6.45],
+ ["Tenang…",6.506,7.146],["cukup",7.437,7.729],["chat",7.795,7.986],["Temi.",8.031,8.513],
+ ["Ketik",8.659,8.962],["atau",9.029,9.22],["voice",9.265,9.489],["note,",9.523,9.714],["pakai",9.781,10.016],["bahasa",10.072,10.409],["sehari-hari.",10.466,11.172],["Langsung",11.284,11.61],["di",11.643,11.688],["WhatsApp",11.732,12.058],["atau",12.114,12.305],["Telegram,",12.35,12.922],["tanpa",12.989,13.326],["download.",13.37,13.864],
+ ["Penasaran",14.01,14.526],["uangmu",14.604,14.907],["paling",14.952,15.187],["banyak",15.221,15.479],["lari",15.557,15.737],["ke",15.782,15.861],["mana?",15.905,16.287],["Temi",16.354,16.668],["tunjukin.",16.713,17.341],
+ ["Pengin",17.431,17.879],["jajan?",17.947,18.451],["Tinggal",18.497,18.889],["tanya,",18.945,19.338],["berapa",19.394,19.775],["yang",19.82,19.955],["aman",20.033,20.269],["dipakai",20.314,20.684],["sampai",20.729,21.043],["gajian.",21.099,21.816],
+ ["Deg-degan",21.986,22.624],["boleh…",22.692,23.208],["panik",23.32,23.735],["jangan.",23.814,24.296],["Tenang,",24.386,24.823],["cukup",24.857,25.149],["chat",25.227,25.417],["Temi.",25.473,25.933],
+ ["Coba",26.079,26.415],["gratis",26.461,26.853],["di",26.909,26.977],["sigap",27.044,27.347],["dot",27.403,27.571],["a",27.683,27.796],["i.",27.874,28.3]]};
+const norm=s=>s.toLowerCase().replace(/[^a-z\-]/g,'');
+/* W('tenang',1) = start of the 2nd "Tenang" */
+const W=(word,n=0)=>{let k=0;for(const w of VO.words){if(norm(w[0])===word){if(k===n)return w[1];k++;}}throw new Error('word '+word);};
+const SC=id=>VO.scenes.find(s=>s[0]===id);
+/* music landmarks (from the music edit report) */
+const POP=6.51, STOP0=12.10, STOP1=12.58, REDROP=13.58, HIT=28.45;
+const DURATION=30.0;   // project target 30.0 s: VO 28.34 + music tail / end-card hold
+
+/* =================== utils =================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const tl=gsap.timeline({paused:true});
+const NAVY='#102A56';
+/* seeded PRNG (deterministic — no Math.random) */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+/* directional motion blur (feGaussianBlur with separate x/y) */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-60%');f.setAttribute('y','-60%');f.setAttribute('width','220%');f.setAttribute('height','220%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return{url:`url(#${id})`,node:g};}
+function blurTween(el,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};
+  tl.set(el,{filter:b.url},at);
+  tl.fromTo(o,{v:from},{v:to,duration:dur,ease,immediateRender:false,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
+  tl.set(el,{filter:'none'},at+dur+.005);}
+const H={ax:1,ay:.08}, V={ax:.08,ay:1};
+/* motion signature: "sticker slap" — scale .4 → 1, ±14° spin to resting tilt, back.out(2), 2-cycle wobble */
+function slap(el,at,{rot=0,spin=14,dur=.42,from=.4,x=0,y=0,origin='50% 50%',blur=true}={}){
+  tl.set(el,{autoAlpha:1,x,y,transformOrigin:origin},at);
+  tl.fromTo(el,{scale:from,rotation:rot+spin},{scale:1,rotation:rot,duration:dur,ease:'back.out(2)',immediateRender:false},at);
+  tl.to(el,{keyframes:[{rotation:rot+2,duration:.09},{rotation:rot-2,duration:.09},{rotation:rot+1,duration:.08},{rotation:rot,duration:.09}],ease:'sine.inOut'},at+dur);
+  if(blur){tl.fromTo(el,{filter:'blur(9px)'},{filter:'blur(0px)',duration:.16,ease:'power2.out',immediateRender:false},at);tl.set(el,{filter:'none'},at+.17);}
+}
+/* fast exit with directional blur (.35–.45 s, power2.in) */
+function exitTo(el,at,{x=0,y=-320,rot=null,dur=.38,scale=null}={}){
+  const vert=Math.abs(y)>=Math.abs(x);blurTween(el,at,0,38,dur,{ease:'power2.in',...(vert?V:H)});
+  const p={x:`+=${x}`,y:`+=${y}`,autoAlpha:0,duration:dur,ease:'power2.in'};if(rot!==null)p.rotation=rot;if(scale!==null)p.scale=scale;
+  tl.to(el,p,at);}
+/* word-by-word rise */
+function rise(words,at,{st=.0}={}){words.forEach((w,i)=>{const a=Array.isArray(at)?at[i]:at+i*st;
+  tl.fromTo(w,{autoAlpha:0,yPercent:55},{autoAlpha:1,yPercent:0,duration:.42,ease:'power4.out',immediateRender:false},a);
+  blurTween(w,a,22,0,.42,{ease:'power4.out',...V});});}
+
+/* =================== camera rig (state → #world transform; shake = deterministic sine) =================== */
+const CAM={fx:540,fy:665,z:1.10,r:0,sh:0};
+const cam=(at,dur,p,ease='power2.inOut')=>tl.to(CAM,{...p,duration:dur,ease},at);
+const camSet=(at,p)=>tl.set(CAM,p,at);
+/* frozen windows for idle motion: the visual freeze before the S-mask turn + the music stop in s04 */
+const FREEZES=[[6.30,6.50],[STOP0,STOP1]];
+const idleT=t=>{let o=t;for(const [a,b] of FREEZES){if(t>b)o-=(b-a);else if(t>a)o-=(t-a);}return o;};
+
+/* =================== build: reels =================== */
+const CELL=620;
+['st0','st1','st2'].forEach(id=>{const s=$('#'+id);let h='';for(let i=0;i<40;i++)h+=`<b>${i%10}</b>`;s.innerHTML=h;});
+const REELS=[{el:$('#st0'),d:9,L:.55,K:3},{el:$('#st1'),d:4,L:.75,K:4},{el:$('#st2'),d:0,L:.95,K:5}];
+REELS.forEach(r=>{r.b=makeBlur();r.el.parentNode.style.filter=r.b.url;});
+function reelVal(r,t){ if(t<r.L){const u=t/r.L;return{v:r.d-10*r.K*Math.pow(1-u,1.6),vel:10*r.K*1.6*Math.pow(1-u,.6)/r.L};}
+  const e=t-r.L;return{v:r.d+0.10*Math.sin(e*42)*Math.exp(-e*11),vel:0};}
+
+/* =================== build: discs (centre of tense world) =================== */
+const DC={x:540,y:700};   // disc centre in world px
+function placeDisc(el){const w=parseFloat(el.style.width);gsap.set(el,{x:DC.x+1300-w/2,y:DC.y+1300-w/2});}
+['#d0','#d1','#d2','#beat','#ring','#rp1','#rp2','#rp3'].forEach(s=>placeDisc($(s)));gsap.set(['#rp1','#rp2','#rp3'],{scale:0});
+
+/* =================== build: S symbol layers =================== */
+const SYMS=[{el:$('#symT'),w:1500,cx:540,cy:760,dir:1,off:-8},{el:$('#symC1'),w:1500,cx:540,cy:1000,dir:1,off:6},{el:$('#symC2'),w:820,cx:880,cy:420,dir:-1.6,off:30},
+  {el:$('#symB'),w:1500,cx:560,cy:900,dir:-1,off:12},{el:$('#symE'),w:1500,cx:540,cy:900,dir:1,off:-14}];
+SYMS.forEach(s=>{s.h=s.w*277/218;Object.assign(s.el.style,{width:s.w+'px',height:s.h+'px'});});
+let symDir6=1;   // s06: the calm S rotates the other way (identity change from s03/s04)
+
+/* =================== build: avatars (svg-code, generic adults, no real people) =================== */
+const AVS=[
+ {x:540,y:700,s:300,skin:'#E8B48A',hair:'#2B1B14',style:'short',shirt:'#8E3CE8',mood:'worried',extra:'phone'},
+ {x:178,y:500,s:230,skin:'#8D5A3B',hair:'#1E140F',style:'curly',shirt:'#5DE9DE',mood:'smile',extra:''},
+ {x:905,y:530,s:230,skin:'#F1C7A1',hair:'#102A56',style:'hijab',shirt:'#1B64D0',mood:'smile',extra:''},
+ {x:185,y:850,s:205,skin:'#C98E62',hair:'#3A2416',style:'long',shirt:'#079C78',mood:'smile',extra:'wave'},
+ {x:900,y:860,s:205,skin:'#A86B45',hair:'#241812',style:'bun',shirt:'#FF8A65',mood:'smile',extra:'heart'}];
+function avatarSVG(a,i){
+  const hair={short:`<path d="M54 88 Q54 36 100 36 Q146 36 146 88 Q134 62 100 62 Q70 62 54 88Z" fill="${a.hair}" stroke="${NAVY}" stroke-width="5"/>`,
+    curly:`<g fill="${a.hair}" stroke="${NAVY}" stroke-width="5"><circle cx="66" cy="62" r="18"/><circle cx="88" cy="46" r="20"/><circle cx="114" cy="46" r="20"/><circle cx="136" cy="64" r="18"/></g>`,
+    long:`<path d="M52 140 Q44 40 100 36 Q156 40 148 140 L132 140 Q140 76 100 64 Q60 76 68 140Z" fill="${a.hair}" stroke="${NAVY}" stroke-width="5"/>`,
+    bun:`<circle cx="100" cy="30" r="17" fill="${a.hair}" stroke="${NAVY}" stroke-width="5"/><path d="M56 86 Q56 42 100 42 Q144 42 144 86 Q128 64 100 64 Q72 64 56 86Z" fill="${a.hair}" stroke="${NAVY}" stroke-width="5"/>`,
+    hijab:''}[a.style];
+  const hij=a.style==='hijab'?`<path d="M46 96 Q46 30 100 30 Q154 30 154 96 L158 150 Q100 170 42 150Z" fill="${a.hair}" stroke="${NAVY}" stroke-width="5"/>`:'';
+  const face=a.style==='hijab'?`<ellipse cx="100" cy="92" rx="38" ry="42" fill="${a.skin}" stroke="${NAVY}" stroke-width="5"/>`:`<circle cx="100" cy="90" r="44" fill="${a.skin}" stroke="${NAVY}" stroke-width="5"/>`;
+  const brows=a.mood==='worried'?`<path d="M74 72 L92 66 M108 66 L126 72" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/>`:`<path d="M76 70 Q84 65 92 70 M108 70 Q116 65 124 70" fill="none" stroke="${NAVY}" stroke-width="4" stroke-linecap="round"/>`;
+  const mouth=a.mood==='worried'?`<path d="M86 114 Q93 108 100 113 Q107 118 114 112" fill="none" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/>`:`<path d="M84 106 Q100 122 116 106" fill="none" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/>`;
+  const ex={phone:`<g><rect x="126" y="128" width="40" height="64" rx="9" fill="${NAVY}" stroke="${NAVY}" stroke-width="4"/><rect x="132" y="136" width="28" height="44" rx="4" fill="#5DE9DE"/><circle cx="140" cy="186" r="13" fill="${a.skin}" stroke="${NAVY}" stroke-width="4"/></g><path d="M158 40 Q170 58 158 66 Q146 58 158 40Z" fill="#9BE3FF" stroke="${NAVY}" stroke-width="4"/>`,
+    wave:`<g class="wv"><circle cx="176" cy="112" r="16" fill="${a.skin}" stroke="${NAVY}" stroke-width="5"/><path d="M196 92 Q204 104 198 116 M204 82 Q216 102 206 124" fill="none" stroke="${NAVY}" stroke-width="4" stroke-linecap="round"/></g>`,
+    heart:`<g class="hb"><circle cx="176" cy="28" r="28" fill="#fff" stroke="${NAVY}" stroke-width="5"/><path d="M176 42 L162 28 Q156 18 166 15 Q172 14 176 21 Q180 14 186 15 Q196 18 190 28Z" fill="#8E3CE8"/></g>`}[a.extra]||'';
+  return `<svg viewBox="0 0 200 200"><circle cx="110" cy="110" r="96" fill="${NAVY}"/>
+   <clipPath id="avc${i}"><circle cx="100" cy="100" r="93"/></clipPath>
+   <circle cx="100" cy="100" r="96" fill="#fff"/>
+   <g clip-path="url(#avc${i})"><path d="M22 214 Q24 150 100 146 Q176 150 178 214Z" fill="${a.shirt}" stroke="${NAVY}" stroke-width="6"/>
+     <g class="head">${hij}<rect x="88" y="120" width="24" height="26" fill="${a.skin}" stroke="${NAVY}" stroke-width="5"/>${face}${hair}
+     <circle cx="84" cy="92" r="5.5" fill="${NAVY}"/><circle cx="116" cy="92" r="5.5" fill="${NAVY}"/>${brows}${mouth}</g></g>
+   <circle cx="100" cy="100" r="96" fill="none" stroke="${NAVY}" stroke-width="7"/>${ex}</svg>`;}
+const avWrap=$('#avatars');
+AVS.forEach((a,i)=>{const d=document.createElement('div');d.className='av h';Object.assign(d.style,{left:(a.x-a.s/2)+'px',top:(a.y-a.s/2)+'px',width:a.s+'px',height:a.s+'px'});
+  d.innerHTML=`<div class="bobw" style="width:100%;height:100%">${avatarSVG(a,i)}</div>`;avWrap.appendChild(d);a.el=d;a.bob=d.firstChild;a.head=d.querySelector('.head');});
+
+/* =================== build: voice-note waveform =================== */
+const wave=$('#wave');for(let i=0;i<24;i++){const b=document.createElement('i');wave.appendChild(b);}const waveBars=$$('#wave i');
+
+/* =================== build: coins + notes (svg-code, no currency figures) =================== */
+const COINS=[];{const rnd=mulberry32(940);const cw=$('#coins');
+ for(let i=0;i<11;i++){const note=i>=8;const ang=i/11*Math.PI*2+.3,rad=110+rnd()*120;
+  const c={x:540+Math.cos(ang)*rad*1.25,y:700+Math.sin(ang)*rad*.95,note,ph:rnd()*6.28,side:(Math.cos(ang)<0?-1:1)};
+  const d=document.createElement('div');d.className='coin h';Object.assign(d.style,{left:(c.x-38)+'px',top:(c.y-46)+'px'});
+  d.innerHTML=`<svg viewBox="0 0 76 92"><g class="lg"><path d="M30 64 L26 86" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/></g><g class="rg"><path d="M46 64 L50 86" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/></g>`+
+   (note?`<rect x="6" y="20" width="64" height="44" rx="6" fill="#FFD45A" stroke="${NAVY}" stroke-width="5"/><circle cx="38" cy="42" r="10" fill="none" stroke="${NAVY}" stroke-width="4"/>`
+        :`<circle cx="38" cy="38" r="28" fill="#FFD45A" stroke="${NAVY}" stroke-width="5"/><circle cx="38" cy="38" r="17" fill="none" stroke="${NAVY}" stroke-width="4" opacity=".55"/>`)+
+   `<circle cx="31" cy="34" r="3.4" fill="${NAVY}"/><circle cx="45" cy="34" r="3.4" fill="${NAVY}"/></svg>`;
+  cw.appendChild(d);c.el=d;c.lg=d.querySelector('.lg');c.rg=d.querySelector('.rg');COINS.push(c);} }
+const RUN={a:0};
+
+/* =================== build: star ticks (Makan highlight) =================== */
+const STARS=[];{const sw=$('#stars');for(let i=0;i<6;i++){const d=document.createElement('div');d.className='star h';const a=-Math.PI/2+(i-2.5)*.55;
+  Object.assign(d.style,{left:(1000-22)+'px',top:(535-22)+'px'});d.innerHTML=`<svg viewBox="0 0 44 44"><path d="M22 2 Q24 20 42 22 Q24 24 22 42 Q20 24 2 22 Q20 20 22 2Z" fill="#fff" stroke="${NAVY}" stroke-width="3"/></svg>`;
+  sw.appendChild(d);STARS.push({el:d,dx:Math.cos(a)*120,dy:Math.sin(a)*120});}}
+
+/* =================== build: boba sticker =================== */
+$('#boba').innerHTML=`<svg viewBox="0 0 300 440"><g transform="translate(14 14)" opacity="1"><path d="M48 150 L82 420 L218 420 L252 150Z" fill="${NAVY}"/></g>
+ <g class="straw"><rect x="160" y="10" width="34" height="200" rx="14" fill="#8E3CE8" stroke="${NAVY}" stroke-width="7" transform="rotate(14 177 160)"/></g>
+ <path d="M48 150 L82 420 L218 420 L252 150Z" fill="#F2C9A0" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M58 230 L242 230 L232 300 L68 300Z" fill="#E7B183" opacity=".6"/>
+ <g fill="${NAVY}"><circle cx="105" cy="385" r="15"/><circle cx="145" cy="395" r="15"/><circle cx="186" cy="384" r="15"/><circle cx="124" cy="355" r="15"/><circle cx="168" cy="356" r="15"/><circle cx="98" cy="340" r="13"/><circle cx="200" cy="345" r="13"/></g>
+ <path d="M30 150 Q30 96 150 96 Q270 96 270 150Z" fill="#fff" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/>
+ <rect x="22" y="140" width="256" height="26" rx="12" fill="#fff" stroke="${NAVY}" stroke-width="7"/>
+ <path d="M96 250 Q150 222 204 250" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".7"/></svg>`;
+const straw=$('#boba .straw');
+
+/* =================== build: gauge (no numbers, no value ticks) =================== */
+(function(){const cx=340,cy=350,R=318,r=222;
+ const pt=(a,rad)=>[cx+Math.cos(a*Math.PI/180)*rad,cy-Math.sin(a*Math.PI/180)*rad];
+ const seg=(a0,a1,fill)=>{const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,r),[x3,y3]=pt(a0,r);
+   return `<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="${fill}"/>`;};
+ $('#gauge').innerHTML=`<svg viewBox="0 0 680 380"><g transform="translate(14 14)">${seg(180,0,NAVY)}</g>${seg(180,62,'#1B3B78')}${seg(62,40,'#5DE9DE')}${seg(40,0,'#079C78')}
+  <path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy} L${cx+r} ${cy} A${r} ${r} 0 0 0 ${cx-r} ${cy}Z" fill="none" stroke="${NAVY}" stroke-width="7" stroke-linejoin="round"/>
+  <g id="needle"><path d="M${cx} ${cy-16} L${cx+270} ${cy} L${cx} ${cy+16}Z" fill="${NAVY}" stroke="${NAVY}" stroke-width="4" stroke-linejoin="round"/></g>
+  <circle cx="${cx}" cy="${cy}" r="34" fill="#8E3CE8" stroke="${NAVY}" stroke-width="7"/></svg>`;})();
+const needle=$('#needle');const GA={a:-180};
+
+/* =================== Temi rig =================== */
+const temi=$('#temi'),tHL=$('#tHL'),tHR=$('#tHR');
+/* anchor = bottom-centre of the canvas (277,660) in world px; s = scale */
+const TM={x:540,y:1900,s:.66,hop:0,wave:0,waveR:0,talk:0,px:0,py:0,pr:0,thumb:0};
+
+/* =================== grain (seeded canvas tile, offset per frame) =================== */
+(function(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const im=g.createImageData(256,256);const rnd=mulberry32(28);
+ for(let i=0;i<im.data.length;i+=4){const v=rnd()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}g.putImageData(im,0,0);
+ $('#grain').style.backgroundImage=`url(${c.toDataURL()})`;})();
+const grain=$('#grain');
+
+/* =================== masks & procedural state =================== */
+const fCalm=$('#f-calm'),fBlue=$('#f-blue'),train=$('#train');
+const MASK={w:0,on:0};            // S-mask reveal width (px), on=1 while masking
+const PAR={dx:0};                 // parade push distance
+const FLIP={a:0};
+const BEAT={b:0};                 // disc colour drift amount (s02)
+const VN={a:0};
+
+/* ============================================================================================
+   TIMELINE — every cue anchored to a VO word (W) or a music landmark
+   ============================================================================================ */
+gsap.set('#rp',{rotation:-8});gsap.set('#chip',{xPercent:-50});gsap.set('#panik',{xPercent:-50,rotation:-2});
+gsap.set('#panel',{rotation:-3});gsap.set('.qb',{xPercent:-50});gsap.set('#log',{rotation:4});gsap.set('#stat',{rotation:-4});
+
+/* ---------- s01 · hook "Hampir sejuta. Itu rata-rata utang paylater per akun." ---------- */
+camSet(0,{fx:540,fy:665,z:1.10});
+cam(0,1.0,{z:1.22},'power1.inOut');                       // push on the spinning reels
+cam(1.0,.35,{z:1.0,fy:960},'power3.out');                 // hard settle: whole "940" reads
+cam(1.35,2.0,{z:1.06},'sine.inOut');                      // creep
+const thump=(at,amp=1)=>{tl.fromTo('#beat',{scale:1},{scale:1+.12*amp,duration:.08,ease:'power4.out',immediateRender:false},at).to('#beat',{scale:1,duration:.24,ease:'power2.out'},at+.08);
+  tl.fromTo('#d2',{scale:1},{scale:1+.04*amp,duration:.1,ease:'power4.out',immediateRender:false},at+.02).to('#d2',{scale:1,duration:.3},at+.12);};
+const numThump=(at,amp=1)=>tl.fromTo('#thump',{scale:1},{scale:1+.05*amp,duration:.08,ease:'power4.out',immediateRender:false},at).to('#thump',{scale:1,duration:.2,ease:'power2.out'},at+.08);
+thump(1.0);numThump(1.0);
+slap('#rp',1.08,{rot:-8,spin:-14});
+tl.set('#ribu',{autoAlpha:1},W('rata-rata'));
+tl.fromTo('#ribu',{y:140,scale:.6},{y:0,scale:1,duration:.45,ease:'back.out(2)',immediateRender:false},W('rata-rata'));
+blurTween('#ribu',W('rata-rata'),30,0,.4,{...V});
+tl.set('#src',{autoAlpha:1},W('paylater'));
+tl.fromTo('#src',{x:-80},{x:0,duration:.5,ease:'power4.out',immediateRender:false},W('paylater'));
+tl.fromTo('#src',{opacity:0},{opacity:.92,duration:.3,immediateRender:false},W('paylater'));
+blurTween('#src',W('paylater'),40,0,.5,{...H});
+thump(W('akun'));numThump(W('akun'));thump(3.08,.7);numThump(3.08,.6);
+/* object-carried: the whole poster collapses into the stat card (value identical) and flies top-right */
+const C0=3.30;
+tl.to('#poster',{scale:.28,x:250,y:-430,autoAlpha:0,duration:.32,ease:'power3.in',transformOrigin:'540px 700px'},C0);
+blurTween('#poster',C0,0,20,.3,{ease:'power2.in',ax:.6,ay:.6});
+tl.to('#src',{scale:.4,x:250,y:-860,autoAlpha:0,duration:.3,ease:'power3.in'},C0);
+tl.set('#stat',{autoAlpha:1},C0+.12);
+tl.fromTo('#stat',{x:-260,y:420,scale:2.1,rotation:0,opacity:0},{x:0,y:0,scale:1,rotation:-4,opacity:1,duration:.42,ease:'power3.out',immediateRender:false},C0+.12);
+tl.to('#stat',{keyframes:[{rotation:-2,duration:.09},{rotation:-6,duration:.09},{rotation:-4,duration:.1}]},C0+.54);
+
+/* ---------- s02 · "Kalau kamu salah satunya… kamu nggak sendirian, kok." ---------- */
+cam(3.45,1.25,{z:.92,fy:960,fx:540},'power2.out');          // pull-back reveal: sticker wall
+tl.to(BEAT,{b:1,duration:2.4,ease:'sine.inOut'},3.6);         // discs drift warmer (colour drift, not a snap)
+tl.to('#beat',{opacity:0,duration:.6},3.7);tl.set('#ring',{autoAlpha:1},3.7);tl.fromTo('#ring',{opacity:0},{opacity:.85,duration:.6,immediateRender:false},3.7);
+slap(AVS[0].el,W('salah'),{rot:-3});
+tl.fromTo('#ring',{scale:1},{scale:1.07,duration:.35,ease:'sine.out',yoyo:true,repeat:1,immediateRender:false},4.75);   // the "…" breath
+[[1,5.36,5],[2,5.48,-6],[3,5.60,4],[4,5.72,-5]].forEach(([i,at,r])=>slap(AVS[i].el,at,{rot:r,spin:r>0?14:-14}));
+cam(5.30,.5,{fx:600},'power2.inOut');                          // look right onto the cluster
+cam(5.85,.45,{fx:540,z:.96},'power2.inOut');                   // settle home (done by 6.30 → freeze)
+tl.set('#kamu',{autoAlpha:1},W('sendirian'));
+tl.fromTo('#kamu',{scale:.4,rotation:-6},{scale:1,rotation:0,duration:.42,ease:'back.out(2)',immediateRender:false},W('sendirian'));
+blurTween('#kamu',W('sendirian'),26,0,.3,{...V});
+const NOD={a:0};tl.fromTo(NOD,{a:0},{a:1,duration:.12,ease:'power2.out',immediateRender:false},W('kok')-.04);   // synced nod on "kok" (held by the freeze)
+
+/* ---------- s03 · TURN "Tenang… cukup chat Temi." — S-logo mask reveal on the music pop ---------- */
+const T3=W('tenang');                                               // 6.506 ≈ music pop 6.51
+tl.set(MASK,{on:1,w:0},0);
+tl.fromTo(MASK,{w:30},{w:460,duration:.16,ease:'back.out(2.2)',immediateRender:false},T3);
+tl.to(MASK,{w:9000,duration:.82,ease:'power3.in'},T3+.16);
+tl.set(MASK,{on:0},T3+.99);
+camSet(T3,{fx:540,fy:960,z:.96});
+cam(T3,.24,{fy:1150,z:1.25},'power2.out');                         // camera born low
+cam(T3+.26,.84,{fy:960,z:1.0},'power3.out');                       // tilt up with Temi, settle home ~7.6
+cam(7.62,.78,{z:1.035},'sine.inOut');
+tl.set(['#avatars','#kamu','#poster'],{autoAlpha:0},T3+1.0);        // carried away on the outgoing navy layer
+tl.set('#ghostWrap',{autoAlpha:1},T3+.08);
+tl.fromTo('#ghost',{x:-260},{x:0,duration:.9,ease:'power4.out',immediateRender:false},T3+.08);
+blurTween('#ghost',T3+.08,40,0,.7,{ease:'power4.out',...H});
+tl.set(temi,{autoAlpha:1},T3+.1);
+tl.fromTo(TM,{x:540,y:1900,s:.66},{y:1195,duration:.8,ease:'back.out(1.6)',immediateRender:false},T3+.1);
+tl.fromTo(TM,{wave:0},{wave:.6,duration:.2,immediateRender:false},T3+.3).to(TM,{wave:0,duration:.4},T3+.95);   // hello flutter
+/* typing bubble in the pause, resolves on "cukup" */
+tl.set($$('#btext .w'),{autoAlpha:0},0);
+slap('#bubble',7.12,{rot:-4,origin:'40% 100%'});
+tl.to('#dots i',{scale:0,duration:.16,ease:'back.in(2)',stagger:.03},W('cukup')-.06);
+tl.set('#dots',{autoAlpha:0},W('cukup')+.12);
+const bw=$$('#btext .w');
+rise(bw,[W('cukup'),W('cukup'),W('chat'),W('temi')]);
+/* Temi carries the cut into the chat */
+const X3=8.40;
+exitTo('#bubble',X3,{y:-420,dur:.36});
+exitTo('#stat',X3,{x:520,y:-120,rot:12,dur:.4});
+tl.to('#ghost',{y:260,opacity:0,duration:.42,ease:'power2.in'},X3);
+tl.to(TM,{x:190,y:1195,s:.42,duration:.55,ease:'power3.inOut'},X3);
+
+/* ---------- s04 · "Ketik atau voice note, pakai bahasa sehari-hari. Langsung di WhatsApp atau Telegram, tanpa download." ---------- */
+slap('#panel',8.56,{rot:-3,spin:-10,dur:.45});
+cam(8.50,.5,{fx:690,fy:680,z:1.3},'power2.inOut');                 // inside-the-chat MCU
+slap('#u1',W('ketik'),{origin:'100% 100%',spin:8});
+cam(W('voice')-.15,.6,{fy:820},'power2.inOut');
+slap('#vn',W('voice'),{origin:'100% 100%',spin:8});
+tl.fromTo(VN,{a:0},{a:1,duration:.2,immediateRender:false},W('voice')+.1).to(VN,{a:0,duration:.3},10.5);
+cam(W('bahasa')-.25,.6,{fx:470,fy:960,z:1.26},'power2.inOut');
+slap('#r1',W('bahasa'),{origin:'0% 100%',spin:-8});
+tl.fromTo(TM,{talk:0},{talk:1,duration:.15,immediateRender:false},W('bahasa')).to(TM,{talk:0,duration:.25},11.0);
+tl.fromTo(TM,{hop:0},{hop:1,duration:.14,ease:'power2.out',immediateRender:false},W('bahasa')).to(TM,{hop:0,duration:.3,ease:'bounce.out'},W('bahasa')+.14);
+cam(10.65,.45,{fx:640,fy:1020,z:1.18},'power2.inOut');
+/* log entry pops OUT of the reply bubble and lands (check-pop 10.95) */
+tl.set('#log',{autoAlpha:1},10.70);
+tl.fromTo('#log',{x:-300,y:-170,scale:.3,rotation:-20},{x:0,y:0,scale:1,rotation:4,duration:.3,ease:'back.out(1.8)',immediateRender:false},10.70);
+tl.fromTo('#log .chk',{scale:0},{scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},10.95);
+cam(W('langsung'),.8,{fx:540,fy:960,z:1.0},'power2.inOut');          // pull out: chip + whole chat read together
+tl.set('#chip',{autoAlpha:1},W('langsung'));
+tl.fromTo('#chip',{y:-260,scale:.6,rotation:-8},{y:0,scale:1,rotation:0,duration:.45,ease:'back.out(2)',immediateRender:false},W('langsung'));
+blurTween('#chip',W('langsung'),36,0,.35,{...V});
+const pop=(el,at,s=1.35)=>tl.fromTo(el,{scale:1},{scale:s,duration:.1,ease:'power2.out',immediateRender:false},at).to(el,{scale:1,duration:.3,ease:'back.out(3)'},at+.1);
+pop('#gWA',W('whatsapp'));pop('#gTG',W('telegram'));
+tl.to('#tdl',{keyframes:[{rotation:-6,scale:1.12,duration:.1},{rotation:5,duration:.1},{rotation:-3,duration:.1},{rotation:0,scale:1,duration:.12}]},W('tanpa'));
+/* music stop 12.10–12.58: hold (idle frozen); re-drop 13.58: kick + sticker-to-lens */
+cam(STOP0,.48,{z:.985},'sine.out');
+cam(STOP1,.5,{z:1.0},'power2.out');
+exitTo('#chip',13.40,{y:-300,dur:.3});
+cam(REDROP,.14,{z:1.06},'power4.out');
+const LZ=REDROP;   // log card leaps to the lens (whoosh 13.82)
+tl.to('#log',{x:-240,y:-25,scale:19,rotation:9,duration:.32,ease:'power3.in'},LZ+.02);
+tl.fromTo('#log',{filter:'blur(0px)'},{filter:'blur(10px)',duration:.32,ease:'power2.in',immediateRender:false},LZ+.02);
+const CUT=LZ+.34;   // 13.92: frame covered → s05 field under it
+tl.set(['#panel','#u1','#vn','#r1','#ghostWrap'],{autoAlpha:0},CUT);
+tl.set(['#f-blue','#train'],{autoAlpha:1},CUT);
+camSet(CUT,{fx:540,fy:960,z:1.0});
+tl.to('#log',{scale:26,opacity:0,duration:.16,ease:'power1.out'},CUT);
+
+/* ---------- s05 · "Penasaran uangmu paling banyak lari ke mana? Temi tunjukin." ---------- */
+cam(CUT+.1,2.3,{z:1.035},'sine.inOut');
+slap('#qb1',W('penasaran'),{rot:3,origin:'20% 100%'});
+COINS.forEach((c,i)=>slap(c.el,W('uangmu')+i*.035,{rot:(i%2?8:-8),spin:i%2?20:-20,dur:.35,blur:false}));
+tl.fromTo(RUN,{a:0},{a:1,duration:.12,immediateRender:false},W('lari')).to(RUN,{a:0,duration:.1},16.15);
+COINS.forEach((c,i)=>{tl.to(c.el,{x:c.side*(760+i*12),duration:.55,ease:'power2.in'},W('lari')+i*.02);});
+/* bars grow on "Temi"; coins zip back in and get eaten */
+const TB=W('temi',1);
+tl.set('.bar',{autoAlpha:1},TB);
+tl.fromTo('#bMakan',{width:0},{width:1240,duration:.44,ease:'power2.in',immediateRender:false},TB);
+tl.to('#bMakan',{width:1110,duration:.5,ease:'elastic.out(1,.45)'},TB+.44);
+tl.fromTo('#bJajan',{width:0},{width:760,duration:.42,ease:'power3.out',immediateRender:false},TB+.07);
+tl.fromTo('#bTrans',{width:0},{width:520,duration:.42,ease:'power3.out',immediateRender:false},TB+.14);
+const TIPS=[[960,535],[640,685],[400,835]];
+COINS.forEach((c,i)=>{const [tx,ty]=TIPS[i%3];tl.fromTo(c.el,{x:c.side*900,y:ty-c.y-60,scale:1},{x:tx-c.x,y:ty-c.y,scale:.15,autoAlpha:0,duration:.34,ease:'power2.in',immediateRender:false},TB+.05+i*.025);});
+cam(TB,.44,{fx:690,fy:760,z:1.08},'power2.in');                     // dolly with the bars
+tl.fromTo(CAM,{sh:9},{sh:0,duration:.28,ease:'power2.out',immediateRender:false},TB+.44);   // crash bump
+cam(TB+.56,.4,{fx:540,fy:960,z:1.0},'power2.inOut');
+slap('#qb2',TB+.22,{rot:-2,origin:'20% 100%'});
+exitTo('#qb1',TB+.18,{x:700,y:0,rot:20,dur:.3});
+/* Temi points on "tunjukin" — Makan lights up */
+const TP=W('tunjukin');
+tl.fromTo(TM,{px:0,py:0,pr:0},{px:70,py:-150,pr:-25,duration:.3,ease:'back.out(2)',immediateRender:false},TP);
+tl.to(TM,{px:0,py:0,pr:0,duration:.3},TP+.62);
+tl.fromTo('#bMakan',{boxShadow:'14px 14px 0 #102A56, inset 0 0 0 0 #fff'},{boxShadow:'14px 14px 0 #102A56, inset 0 0 0 10px #fff',duration:.15,immediateRender:false},TP+.18);
+tl.fromTo('#bMakan',{scale:1},{scale:1.04,duration:.1,yoyo:true,repeat:1,transformOrigin:'0% 50%',immediateRender:false},TP+.18);
+STARS.forEach((s,i)=>{tl.set(s.el,{autoAlpha:1},TP+.18);tl.fromTo(s.el,{x:0,y:0,scale:.2,rotation:0},{x:s.dx,y:s.dy,scale:1,rotation:90,duration:.4,ease:'power3.out',immediateRender:false},TP+.18);
+  tl.to(s.el,{autoAlpha:0,scale:.4,duration:.2},TP+.5);});
+/* parade push: the bars become a train and shove everything right; mint revealed behind the tail */
+const PA=17.22;
+tl.fromTo(PAR,{dx:0},{dx:1700,duration:.46,ease:'power2.in',immediateRender:false},PA);
+blurTween('#train',PA+.05,0,30,.4,{ease:'power2.in',...H});
+tl.to(TM,{x:900,duration:.5,ease:'power3.inOut'},PA+.06);
+tl.set(['#f-blue','#train'],{autoAlpha:0},PA+.5);
+
+/* ---------- s06 · "Pengin jajan? Tinggal tanya, berapa yang aman dipakai sampai gajian." ---------- */
+const P6=W('pengin');
+slap('#boba',P6,{rot:-6,spin:-16,dur:.5});
+cam(PA+.3,.5,{fx:540,fy:620,z:1.3},'power3.out');                    // close-up on the boba
+cam(W('tinggal')-.1,.55,{fy:700,z:1.1},'power2.inOut');
+slap('#u2',W('tinggal'),{origin:'100% 100%',spin:8});
+const B6=W('berapa');
+tl.to('#boba',{x:375,y:160,scale:.5,rotation:8,duration:.5,ease:'power3.inOut'},B6);   // becomes an accessory right of the gauge
+exitTo('#u2',B6,{y:-200,dur:.36});                                         // chat scroll
+slap('#r2',B6+.05,{origin:'100% 100%',spin:-8});
+cam(20.0,.6,{fx:540,fy:840,z:1.15},'power2.inOut');                      // look down to the gauge
+slap('#gauge',20.0,{rot:0,spin:-8,dur:.45});
+tl.set(GA,{a:-180},0);
+tl.to(GA,{a:-12,duration:W('gajian')-20.55,ease:'power2.inOut'},20.55);    // sweep into the green zone on "gajian"
+tl.to(GA,{keyframes:[{a:-30,duration:.16},{a:-18,duration:.14},{a:-24,duration:.14},{a:-22,duration:.12}],ease:'sine.inOut'},W('gajian'));
+slap('#glabel',21.2,{rot:-2,spin:-10});
+tl.fromTo(TM,{thumb:0},{thumb:1,duration:.12,immediateRender:false},21.2).to(TM,{thumb:0,duration:.3},21.55);
+cam(21.2,.45,{fx:540,fy:960,z:1.0},'power2.inOut');
+/* thin colour-card spin: mint card → its back face is the navy disc world */
+const F0=21.70,FM=21.90;
+tl.fromTo(FLIP,{a:0},{a:90,duration:FM-F0,ease:'power2.in',immediateRender:false},F0);
+tl.set(FLIP,{a:-90},FM);
+tl.to(FLIP,{a:0,duration:.26,ease:'power3.out'},FM);
+tl.set(['#f-calm','#boba','#r2','#gauge','#glabel'],{autoAlpha:0},FM);
+tl.set(TM,{y:2500,x:540,s:.66},FM);
+tl.set(BEAT,{b:0},FM);tl.set('#beat',{opacity:1},FM);tl.set('#ring',{autoAlpha:0},FM);
+camSet(FM,{fx:540,fy:960,z:.96});
+
+/* ---------- s07 · "Deg-degan boleh… panik jangan. Tenang, cukup chat Temi." ---------- */
+thump(W('deg-degan')+.01);thump(22.45,.8);thump(22.95,.45);
+slap('#stat',22.05,{rot:3,spin:12,x:-260,y:4});
+tl.set('#deg',{autoAlpha:1},22.2);
+tl.fromTo('#deg',{x:-700},{x:0,duration:.45,ease:'power4.out',immediateRender:false},22.2);
+blurTween('#deg',22.2,50,0,.45,{ease:'power4.out',...H});
+const PK=W('panik');
+tl.set('#panik',{autoAlpha:1},PK);
+tl.fromTo('#panik',{scale:2.2,rotation:-8},{scale:1,rotation:-2,duration:.16,ease:'power4.out',immediateRender:false},PK);
+[0,1,2].forEach(k=>{const a=PK+.12+k*.1;tl.set('#panik',{x:(k%2?-18:22)},a).set('#panik',{x:(k%2?14:-16)},a+.033).set('#panik',{x:0},a+.066);});   // record stutter (3-frame jitter ×3)
+/* heartbeat becomes a ripple: mint rings flood out from the centre */
+const RP=23.95;
+exitTo('#deg',RP-.05,{y:-260,dur:.32});
+['#rp1','#rp2','#rp3'].forEach((s,i)=>{tl.fromTo(s,{scale:0},{scale:14,duration:.62,ease:'power2.in',immediateRender:false},RP+i*.1);});
+tl.set('#f-calm',{autoAlpha:1},RP+.75);tl.set('#ghostWrap',{autoAlpha:0},RP+.75);
+exitTo('#panik',W('jangan',0)+.42,{y:-300,dur:.32});
+const T7=W('tenang',1);
+tl.set(temi,{autoAlpha:1},T7);
+tl.fromTo(TM,{y:2500},{y:1195,duration:.55,ease:'back.out(1.7)',immediateRender:false},T7);
+tl.fromTo(TM,{wave:0},{wave:1,duration:.2,immediateRender:false},T7+.2).to(TM,{wave:0,duration:.3},T7+1.6);   // 3 waves
+tl.set(bw,{autoAlpha:0},T7);tl.set('#dots',{autoAlpha:0},T7);
+slap('#bubble',24.60,{rot:-4,origin:'40% 100%'});
+rise(bw,[24.62,24.62,W('chat',1),W('temi',2)]);
+cam(24.4,1.3,{fy:1000,z:1.08},'power2.inOut');                          // push to Temi
+
+/* ---------- s08 · CTA "Coba gratis di sigap dot a i." — fields snap teal → blue → white, logo locked ---------- */
+const E1=25.96,E2=26.16,E3=26.36;
+tl.set('#f-end',{autoAlpha:1,backgroundColor:'#5DE9DE'},E1);
+tl.set(['#bubble','#stat'],{autoAlpha:0},E1);
+camSet(E1,{fx:540,fy:960,z:1.0});
+tl.set('#logo',{autoAlpha:1},E1);tl.set('#logoImg',{filter:'brightness(0) invert(1)'},E1);
+tl.fromTo('#logo',{scale:.86},{scale:1,duration:.3,ease:'back.out(2)',immediateRender:false},E1);
+tl.to(TM,{x:820,s:.5,duration:.55,ease:'power3.inOut'},E1);
+tl.set('#coba',{autoAlpha:1,color:NAVY},W('coba'));
+tl.fromTo('#coba',{scale:.4,rotation:-10},{scale:1,rotation:0,duration:.4,ease:'back.out(2)',immediateRender:false},W('coba'));
+blurTween('#coba',W('coba'),24,0,.25,{...V});
+tl.set('#f-end',{backgroundColor:'#1B64D0'},E2);tl.set('#coba',{color:'#fff'},E2);
+tl.fromTo('#logo',{scale:1.05},{scale:1,duration:.18,immediateRender:false},E2);
+tl.set('#wash',{autoAlpha:1},E3);tl.set('#coba',{color:NAVY},E3);tl.set('#gratis',{color:'#8E3CE8'},E3);
+tl.set('#logoImg',{filter:'none'},E3);                                 // real logo colours on the white field
+tl.fromTo('#logo',{scale:1.06},{scale:1,duration:.22,ease:'power2.out',immediateRender:false},E3);
+tl.fromTo('#logo',{scale:1},{scale:1.08,duration:.1,ease:'power2.out',immediateRender:false},W('sigap')).to('#logo',{scale:1,duration:.35,ease:'back.out(3)'},W('sigap')+.1);
+tl.set('#uline',{autoAlpha:1},W('a'));
+tl.fromTo('#uline',{scaleX:0},{scaleX:1,duration:.32,ease:'power3.out',immediateRender:false},W('a'));
+tl.fromTo(TM,{waveR:0},{waveR:1,duration:.3,immediateRender:false},26.6);
+/* final hit 28.45 */
+tl.fromTo(['#logo'],{scale:1},{scale:1.06,duration:.08,ease:'power4.out',immediateRender:false},HIT).to('#logo',{scale:1,duration:.4,ease:'back.out(2)'},HIT+.08);
+tl.fromTo(TM,{hop:0},{hop:1,duration:.1,immediateRender:false},HIT).to(TM,{hop:0,duration:.4,ease:'bounce.out'},HIT+.1);
+[['#sh1',-24],['#sh2',28],['#sh3',-12]].forEach(([s,r],i)=>{tl.set(s,{autoAlpha:1},HIT);
+  const el=$(s);const ox=540-(parseFloat(el.style.left)+38),oy=690-(parseFloat(el.style.top)+48);
+  tl.fromTo(s,{x:ox,y:oy,scale:.2,rotation:r*4},{x:0,y:0,scale:1,rotation:r,duration:.55,ease:'back.out(1.6)',immediateRender:false},HIT+i*.04);});
+cam(27.0,3.0,{z:1.04},'sine.inOut');
+tl.to({},{duration:.01},DURATION-.01);
+
+/* ============================================================================================
+   RENDER — procedural layer, pure function of t (called after every seek)
+   ============================================================================================ */
+const world=$('#world'),flip=$('#flip');
+const lerp=(a,b,k)=>a+(b-a)*k;
+const mixHex=(a,b,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(lerp(v,B[i],k)).toString(16).padStart(2,'0')).join('');};
+const fars=$$('.far');
+function render(t){
+  const it=idleT(t);
+  /* camera */
+  const z=CAM.z*(1+.006*Math.sin(it*.9));
+  const sx=CAM.sh*Math.sin(t*97),sy=CAM.sh*Math.cos(t*83);
+  world.style.transform=`translate(${540+sx}px,${960+sy}px) scale(${z}) rotate(${CAM.r}deg) translate(${-CAM.fx}px,${-CAM.fy}px)`;
+  /* parallax far layers (fields are offset by 1300 px) */
+  for(const f of fars){const k=+f.dataset.k,zk=1+(z-1)*k,fkx=540+(CAM.fx-540)*k,fky=960+(CAM.fy-960)*k;
+    const ox=CAM.fx+1300,oy=CAM.fy+1300;
+    f.style.transform=`translate(${ox}px,${oy}px) scale(${zk/z}) translate(${-(fkx+1300)}px,${-(fky+1300)}px)`;}
+  /* card flip */
+  flip.style.transform=FLIP.a?`rotateY(${FLIP.a}deg)`:'none';
+  /* rotating S symbols (~5°/s) */
+  for(const s of SYMS){let dir=s.dir;if(s.el.id.startsWith('symC')&&t>17.2)dir=-dir;
+    s.el.style.transform=`translate(${s.cx+1300-s.w/2}px,${s.cy+1300-s.h/2}px) rotate(${s.off+dir*5*it}deg)`;}
+  /* discs: breathing + colour drift */
+  const br=1+.012*Math.sin(it*2.1);
+  $('#d1').style.background=mixHex('#1B3B78','#1F4E9E',BEAT.b);$('#d2').style.background=mixHex('#1E4285','#1B64D0',BEAT.b*.85);
+  $('#d0').style.scale=$('#d1').style.scale=br;
+  /* reels */
+  for(const r of REELS){const {v,vel}=reelVal(r,t);const m=((v%10)+10)%10;r.el.style.transform=`translateY(${-(10+m)*CELL}px)`;
+    const px=vel*CELL/30;r.b.node.setAttribute('stdDeviation',`0 ${Math.min(36,px*.05).toFixed(2)}`);}
+  /* avatars: idle bob + synced nod */
+  AVS.forEach((a,i)=>{const b=Math.sin(it*2.4+i*1.3)*5;a.bob.style.transform=`translateY(${b}px) rotate(${Math.sin(it*1.7+i)*1.5}deg)`;
+    const nod=NOD.a*Math.sin(Math.min(it,6.30)*28+i*.3)*9+Math.sin(it*3+i)*2;a.head.setAttribute('transform',`rotate(${nod} 100 140)`);});
+  /* mask reveal through the sigap S */
+  if(MASK.on&&t>=T3-.001){const w=Math.max(1,MASK.w),h=w*277/218,cx=540+1300,cy=900+1300;
+    const v='url(../../assets/img/sigap-s.png)';fCalm.style.webkitMaskImage=fCalm.style.maskImage=v;
+    fCalm.style.webkitMaskRepeat=fCalm.style.maskRepeat='no-repeat';
+    fCalm.style.webkitMaskSize=fCalm.style.maskSize=`${w}px ${h}px`;
+    fCalm.style.webkitMaskPosition=fCalm.style.maskPosition=`${cx-w/2}px ${cy-h/2}px`;
+    fCalm.style.visibility='visible';}
+  else{fCalm.style.webkitMaskImage=fCalm.style.maskImage='none';if(t<T3)fCalm.style.visibility='hidden';else fCalm.style.visibility='';}
+  /* typing dots bounce */
+  $$('#dots i').forEach((d,i)=>{d.style.translate=`0 ${-16*Math.max(0,Math.sin(it*11-i*.9))}px`;});
+  /* voice-note waveform (deterministic sine) */
+  waveBars.forEach((b,i)=>{const base=14+16*Math.abs(Math.sin(i*1.7)),live=VN.a*44*Math.abs(Math.sin(it*9+i*.7))*Math.abs(Math.sin(i*1.31+it*2.3));b.style.height=(base+live).toFixed(1)+'px';});
+  /* coins: legs + hop while running */
+  for(const c of COINS){const run=RUN.a,ph=it*26+c.ph;c.lg.setAttribute('transform',`rotate(${Math.sin(ph)*28*run+Math.sin(it*4+c.ph)*4} 30 64)`);
+    c.rg.setAttribute('transform',`rotate(${-Math.sin(ph)*28*run-Math.sin(it*4+c.ph)*4} 46 64)`);
+    c.el.style.translate=`0 ${(-Math.abs(Math.sin(ph*.5))*22*run-Math.abs(Math.sin(it*3+c.ph))*5).toFixed(1)}px`;}
+  /* parade: train pushes right, blue field clipped behind its tail */
+  train.style.translate=`${PAR.dx}px 0`;
+  fBlue.style.clipPath=PAR.dx>0?`inset(0 0 0 ${1300-60+PAR.dx}px)`:'none';
+  /* boba straw wiggle */
+  straw.setAttribute('transform',`rotate(${Math.sin(it*5.5)*5} 177 200)`);
+  /* gauge needle */
+  needle.setAttribute('transform',`rotate(${GA.a} 340 350)`);
+  /* Temi rig: idle bob ±, hands float with phase offset, wave / talk / point / thumbs */
+  const bob=-(10+10*Math.sin(it*Math.PI*2/1.6))*(TM.s/.66)-TM.hop*40*TM.s;
+  const rot=Math.sin(it*Math.PI*2/1.6+1)*1.5;
+  temi.style.transform=`translate(${TM.x-277*TM.s}px,${TM.y-660*TM.s+bob}px) scale(${TM.s}) rotate(${rot}deg)`;
+  const wl=TM.wave*20*Math.sin(t*Math.PI*2*2.1)+TM.talk*12*Math.sin(t*15);
+  tHL.style.transform=`translate(${Math.sin(it*3.1+.6)*5}px,${Math.sin(it*3.9+.6)*7}px) rotate(${wl}deg)`;
+  const wr=TM.waveR*(18*Math.max(0,Math.sin((it-26.6)*Math.PI*2/1.6))**2)-TM.thumb*18;
+  tHR.style.transform=`translate(${TM.px+Math.sin(it*3.4+2.2)*5}px,${TM.py+Math.sin(it*3.7+2)*7-TM.thumb*26}px) rotate(${TM.pr-wr}deg)`;
+  /* grain: per-frame offset from a hash of the frame index */
+  const fr=Math.round(t*30);grain.style.backgroundPosition=`${(fr*137)%256}px ${(fr*71)%256}px`;
+}
+
+/* =================== glue: seek, autoplay, loop, ?debug=1 =================== */
+const Q=new URLSearchParams(location.search);
+const seek=t=>{tl.pause();tl.time(t,false);render(t);};
+window.OPENER={W:1080,H:1920,DURATION,tl,seek,ready:false,VO};
+const stage=$('#stage');
+const fit=()=>{const s=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform=`translate(-50%,-50%) scale(${s})`;};
+addEventListener('resize',fit);fit();
+const clock=$('#clock'),scrub=$('#scrub'),bp=$('#bp');let scrubbing=false;
+(function frame(){if(!tl.paused())render(tl.time());clock.textContent=tl.time().toFixed(2)+'s';if(!scrubbing)scrub.value=String(tl.time()/DURATION*1000);requestAnimationFrame(frame);})();
+const toggle=()=>{if(tl.paused()){tl.play();bp.textContent='Pause';}else{tl.pause();bp.textContent='Play';}};
+bp.onclick=toggle;
+scrub.addEventListener('pointerdown',()=>{scrubbing=true;tl.pause();});addEventListener('pointerup',()=>scrubbing=false);
+scrub.addEventListener('input',()=>seek(scrub.value/1000*DURATION));
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle();}if(/^[rR]$/.test(e.key)){tl.pause(0);tl.play();}});
+if(Q.has('debug'))$('#ui').classList.add('on');
+tl.eventCallback('onComplete',()=>tl.play(0));
+seek(0);
+Promise.all([document.fonts.load('900 100px "Big Shoulders Display"'),document.fonts.load('800 100px "Big Shoulders Display"'),
+  document.fonts.load('600 40px Inter'),document.fonts.load('700 40px Inter'),document.fonts.load('500 30px Inter'),document.fonts.ready,
+  ...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{seek(0);window.OPENER.ready=true;if(!Q.has('clean'))tl.play(0);});
+</script>
+</body>
+</html>

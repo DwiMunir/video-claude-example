@@ -53,15 +53,17 @@
     "colorOverrides": [
       {
         "from": 0,
-        "to": 6.5,
+        "to": 6.6,
         "color": "#FFFFFF",
-        "stroke": "#102A56"
+        "stroke": "#102A56",
+        "highlight": "#5DE9DE"
       },
       {
-        "from": 22.1,
+        "from": 21.9,
         "to": 24,
         "color": "#FFFFFF",
-        "stroke": "#102A56"
+        "stroke": "#102A56",
+        "highlight": "#5DE9DE"
       }
     ],
     "replace": [

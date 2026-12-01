@@ -54,8 +54,8 @@ for (const ratio of ratios) {
     for (let i = 0; i < words.length; i++) {
       if (pat.every((p, k) => words[i + k] && norm(words[i + k].text) === p)) {
         const last = words[i + pat.length - 1];
-        const tail = (last.text.match(/[.,!?…;:]+$/) || [''])[0];
-        outW.push({ text: r.to + tail, start: words[i].start, end: last.end });
+        const tail = r.keepPunctuation ? (last.text.match(/[.,!?…;:]+$/) || [''])[0] : '';
+        outW.push({ text: r.to + tail, start: words[i].start, end: last.end, ...(r.keepCase !== false ? { keepCase: true } : {}) });
         i += pat.length - 1;
       } else outW.push(words[i]);
     }

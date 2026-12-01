@@ -1,4 +1,4 @@
-export type Word = { text: string; start: number; end: number };
+export type Word = { text: string; start: number; end: number; keepCase?: boolean };
 
 export type CaptionStyle = {
   enabled: boolean;

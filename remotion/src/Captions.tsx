@@ -84,6 +84,7 @@ export const Captions: React.FC<{ words: Word[]; offset: number; style: CaptionS
                 textShadow: style2.stroke ? `0 ${base * 0.05}px ${base * 0.12}px rgba(0,0,0,.45)` : undefined,
                 transform: active && style2.highlight ? 'scale(1.06)' : 'none',
                 display: 'inline-block',
+                textTransform: w.keepCase ? 'none' : undefined,
               }}
             >
               {w.text}
