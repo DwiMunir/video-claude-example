@@ -77,7 +77,7 @@ for (const ratio of ratios) {
 
   const out = path.join(dir, 'out', `${project.slug}-${ratio}${args.draft ? '-draft' : ''}.mp4`);
   mkdirSync(path.dirname(out), { recursive: true });
-  const cli = ['remotion', 'render', 'src/index.ts', 'Final', out, `--props=${propsFile}`, '--codec=h264', '--audio-codec=aac', '--log=warn'];
+  const cli = ['remotion', 'render', 'src/index.ts', 'Final', out, `--props=${propsFile}`, '--codec=h264', '--audio-codec=aac', '--pixel-format=yuv420p', '--log=warn'];
   if (args.draft) cli.push('--scale=0.5', '--crf=28');
   else cli.push('--crf=18');
   if (browser) cli.push(`--browser-executable=${browser}`);
@@ -86,7 +86,7 @@ for (const ratio of ratios) {
 
   // loudness normalise to -14 LUFS (YouTube/TikTok/IG target), video stream copied
   const tmp = out.replace(/\.mp4$/, '.tmp.mp4');
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp]);
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp]);
   execFileSync('mv', [tmp, out]);
   console.log(`✔ ${out}`);
 }

@@ -70,11 +70,25 @@
         "highlight": "#5DE9DE"
       },
       {
+        "from": 17,
+        "to": 20.7,
+        "color": "#FFFFFF",
+        "stroke": "#102A56",
+        "highlight": "#5DE9DE"
+      },
+      {
         "from": 25.7,
         "to": 29,
         "color": "#FFFFFF",
         "stroke": "#102A56",
         "highlight": "#5DE9DE"
+      },
+      {
+        "from": 30.7,
+        "to": 31.4,
+        "color": "#102A56",
+        "stroke": "#FFFFFF",
+        "highlight": null
       }
     ],
     "replace": [
@@ -134,6 +148,11 @@
       "date": "2026-12-01",
       "gate": "voice",
       "decision": "User: VO flat → switch to eleven_v4 with emotion audio tags (bug: project.json default multilingual_v2 overrode .env eleven_v4; fixed). Accept video length ~35s (+17%). Previous v2 VO kept in scratchpad."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "qa",
+      "decision": "QA FIX: caption colour override added for blue s05 (17.0–20.7) and teal s08 field; Temi/bars/corner card layout fixes sent to motion-builder; encode switched to yuv420p + 48 kHz."
     }
   ],
   "goal": "Launch marketing video for Temi (teman kelola keuangan) — unique & engaging; CTA sigap.ai",
