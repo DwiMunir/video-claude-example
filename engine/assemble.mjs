@@ -44,14 +44,31 @@ for (const ratio of ratios) {
 
   const fps = project.fps || 30;
   const cap = project.captions || {};
+  // captions.replace: [{ from: "sigap dot a i", to: "sigap.ai" }] — merges the matching
+  // consecutive VO words into one caption word (spoken form ≠ written form).
+  const norm = (x) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  let words = timing.words || [];
+  for (const r of cap.replace || []) {
+    const pat = r.from.split(/\s+/).map(norm);
+    const outW = [];
+    for (let i = 0; i < words.length; i++) {
+      if (pat.every((p, k) => words[i + k] && norm(words[i + k].text) === p)) {
+        const last = words[i + pat.length - 1];
+        const tail = (last.text.match(/[.,!?…;:]+$/) || [''])[0];
+        outW.push({ text: r.to + tail, start: words[i].start, end: last.end });
+        i += pat.length - 1;
+      } else outW.push(words[i]);
+    }
+    words = outW;
+  }
   const props = {
     width: dims.width, height: dims.height, fps,
     durationInFrames: Math.ceil(length * fps),
     visual, vo, voOffset, music,
     musicVolume: project.music?.volume ?? 0.22,
     duckTo: project.music?.duckTo ?? 0.08,
-    words: timing.words || [],
-    captions: { enabled: !args['no-captions'] && cap.enabled !== false, maxWords: cap.maxWords ?? 4, position: cap.position ?? 'lower', fontFamily: cap.fontFamily ?? null, fontWeight: cap.fontWeight ?? 800, color: cap.color ?? '#FFFFFF', highlight: cap.highlight ?? null, stroke: cap.stroke ?? '#000000', sizeScale: cap.sizeScale ?? 1, uppercase: !!cap.uppercase },
+    words,
+    captions: { enabled: !args['no-captions'] && cap.enabled !== false, maxWords: cap.maxWords ?? 4, position: cap.position ?? 'lower', fontFamily: cap.fontFamily ?? null, fontWeight: cap.fontWeight ?? 800, color: cap.color ?? '#FFFFFF', highlight: cap.highlight ?? null, stroke: cap.stroke ?? '#000000', sizeScale: cap.sizeScale ?? 1, uppercase: !!cap.uppercase, colorOverrides: cap.colorOverrides || [] },
     sfx: sfxList.map(({ src, at, volume }) => ({ src, at, volume })),
     background: project.background || '#000000',
   };

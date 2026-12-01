@@ -14,7 +14,7 @@
     "hook": "approved",
     "script": "approved",
     "style": "approved",
-    "storyboard": "pending",
+    "storyboard": "approved",
     "assets": "pending",
     "scenes": "pending",
     "assembly": "pending",
@@ -35,9 +35,10 @@
   },
   "music": {
     "source": "eleven-music",
-    "file": null,
+    "file": "assets/music/music.mp3",
     "volume": 0.22,
-    "duckTo": 0.08
+    "duckTo": 0.08,
+    "prompt": "30-second instrumental for a Gen Z fintech ad on TikTok. 0–6s: punchy heartbeat 808 double-kick, stuttering tension, short risers. At 6.5s a cartoonish 'pop' then a bright bouncy jersey-club-inspired pop beat at 140 bpm, glossy synth stabs, playful vocal-chop textures without words, energetic but friendly. Final 3s: big hit and short tail. No lyrics."
   },
   "captions": {
     "enabled": true,
@@ -47,7 +48,28 @@
     "color": "#102A56",
     "highlight": "#8E3CE8",
     "stroke": "#FFFFFF",
-    "uppercase": true
+    "uppercase": true,
+    "sizeScale": 1.2,
+    "colorOverrides": [
+      {
+        "from": 0,
+        "to": 6.5,
+        "color": "#FFFFFF",
+        "stroke": "#102A56"
+      },
+      {
+        "from": 22.1,
+        "to": 24,
+        "color": "#FFFFFF",
+        "stroke": "#102A56"
+      }
+    ],
+    "replace": [
+      {
+        "from": "sigap dot a i",
+        "to": "sigap.ai"
+      }
+    ]
   },
   "decisions": [
     {
@@ -84,6 +106,11 @@
       "date": "2026-12-01",
       "gate": "style",
       "decision": "Style C \"Sinyal Pop\" (user chose over ★B). Music: Eleven Music. Official WhatsApp & Telegram logos approved for channel chip (no WA UI copy)."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "storyboard",
+      "decision": "Storyboard approved. SFX: ElevenLabs Sound Effects. End card: logo wordmark serves as URL. Producer: captions white/navy-stroke on navy sections, sizeScale 1.2."
     }
   ],
   "goal": "Launch marketing video for Temi (teman kelola keuangan) — unique & engaging; CTA sigap.ai",
@@ -109,5 +136,6 @@
     "onScreen": "Rp940 ribu / akun",
     "source": "Sumber: OJK · paylater perbankan · Juni 2026"
   },
-  "style": "C Sinyal Pop"
+  "style": "C Sinyal Pop",
+  "sfxSource": "elevenlabs-sound-effects"
 }

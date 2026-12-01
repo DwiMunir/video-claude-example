@@ -11,6 +11,7 @@ export type CaptionStyle = {
   stroke: string | null;
   sizeScale?: number; // 1 = default size
   uppercase?: boolean;
+  colorOverrides?: { from: number; to: number; color?: string; stroke?: string | null; highlight?: string | null }[]; // VO-time ranges (s)
 };
 
 export type Sfx = { src: string; at: number; volume?: number };

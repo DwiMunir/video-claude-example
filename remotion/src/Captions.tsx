@@ -49,6 +49,11 @@ export const Captions: React.FC<{ words: Word[]; offset: number; style: CaptionS
   const page = pages.find((p) => t >= p.start - 0.05 && t < p.end);
   if (!page) return null;
 
+  const ov = (style.colorOverrides || []).find((o) => page.start >= o.from && page.start < o.to);
+  const color = ov?.color ?? style.color;
+  const stroke = ov && 'stroke' in ov ? ov.stroke ?? null : style.stroke;
+  const highlight = ov && 'highlight' in ov ? ov.highlight ?? null : style.highlight;
+
   const portrait = height > width;
   const base = (portrait ? width * 0.072 : height * 0.075) * (style.sizeScale ?? 1);
   const top = style.position === 'upper' ? '14%' : style.position === 'center' ? '50%' : portrait ? '68%' : '80%';
@@ -68,15 +73,16 @@ export const Captions: React.FC<{ words: Word[]; offset: number; style: CaptionS
       >
         {page.words.map((w, i) => {
           const active = t >= w.start && t < (page.words[i + 1]?.start ?? page.end);
+          const style2 = { color, stroke, highlight };
           return (
             <span
               key={i}
               style={{
-                color: active && style.highlight ? style.highlight : style.color,
-                WebkitTextStroke: style.stroke ? `${Math.max(2, base * 0.06)}px ${style.stroke}` : undefined,
+                color: active && style2.highlight ? style2.highlight : style2.color,
+                WebkitTextStroke: style2.stroke ? `${Math.max(2, base * 0.06)}px ${style2.stroke}` : undefined,
                 paintOrder: 'stroke fill',
-                textShadow: style.stroke ? `0 ${base * 0.05}px ${base * 0.12}px rgba(0,0,0,.45)` : undefined,
-                transform: active && style.highlight ? 'scale(1.06)' : 'none',
+                textShadow: style2.stroke ? `0 ${base * 0.05}px ${base * 0.12}px rgba(0,0,0,.45)` : undefined,
+                transform: active && style2.highlight ? 'scale(1.06)' : 'none',
                 display: 'inline-block',
               }}
             >

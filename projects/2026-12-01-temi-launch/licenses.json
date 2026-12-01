@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "file": "assets/vo/vo.mp3",
+    "kind": "voice-over",
+    "source": "ElevenLabs TTS",
+    "voiceId": "j0oas5XKKWRAofEDSB4S",
+    "model": "eleven_multilingual_v2",
+    "license": "ElevenLabs paid plan — commercial use permitted per ElevenLabs Terms (verify voice-library voice terms if a shared voice is used)",
+    "createdAt": "2026-12-01T15:32:04.377Z"
+  },
+  {
+    "file": "assets/music/music.mp3",
+    "kind": "music",
+    "source": "ElevenLabs Eleven Music",
+    "prompt": "30-second instrumental for a Gen Z fintech ad on TikTok. 0–6s: punchy heartbeat 808 double-kick, stuttering tension, short risers. At 6.5s a cartoonish 'pop' then a bright bouncy jersey-club-inspired pop beat at 140 bpm, glossy synth stabs, playful vocal-chop textures without words, energetic but friendly. Final 3s: big hit and short tail. No lyrics.",
+    "license": "Eleven Music on a paid plan — commercial use permitted per ElevenLabs Music Terms (verify current terms for your plan/platform)",
+    "commercialUse": true,
+    "createdAt": "2026-12-01T15:33:15.351Z"
+  }
+]

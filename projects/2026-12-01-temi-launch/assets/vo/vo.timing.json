@@ -1,0 +1,405 @@
+{
+  "source": "elevenlabs-tts-with-timestamps",
+  "voiceId": "j0oas5XKKWRAofEDSB4S",
+  "model": "eleven_multilingual_v2",
+  "language": "id",
+  "duration": 28.343,
+  "scenes": [
+    {
+      "id": "s01",
+      "start": 0,
+      "end": 3.545,
+      "text": "Hampir sejuta. Itu rata-rata utang paylater per akun."
+    },
+    {
+      "id": "s02",
+      "start": 3.612,
+      "end": 6.45,
+      "text": "Kalau kamu salah satunya… kamu nggak sendirian, kok."
+    },
+    {
+      "id": "s03",
+      "start": 6.506,
+      "end": 8.513,
+      "text": "Tenang… cukup chat Temi."
+    },
+    {
+      "id": "s04",
+      "start": 8.659,
+      "end": 13.864,
+      "text": "Ketik atau voice note, pakai bahasa sehari-hari. Langsung di WhatsApp atau Telegram, tanpa download."
+    },
+    {
+      "id": "s05",
+      "start": 14.01,
+      "end": 17.341,
+      "text": "Penasaran uangmu paling banyak lari ke mana? Temi tunjukin."
+    },
+    {
+      "id": "s06",
+      "start": 17.431,
+      "end": 21.816,
+      "text": "Pengin jajan? Tinggal tanya, berapa yang aman dipakai sampai gajian."
+    },
+    {
+      "id": "s07",
+      "start": 21.986,
+      "end": 25.933,
+      "text": "Deg-degan boleh… panik jangan. Tenang, cukup chat Temi."
+    },
+    {
+      "id": "s08",
+      "start": 26.079,
+      "end": 28.3,
+      "text": "Coba gratis di sigap dot a i."
+    }
+  ],
+  "words": [
+    {
+      "text": "Hampir",
+      "start": 0,
+      "end": 0.392
+    },
+    {
+      "text": "sejuta.",
+      "start": 0.471,
+      "end": 1.133
+    },
+    {
+      "text": "Itu",
+      "start": 1.279,
+      "end": 1.503
+    },
+    {
+      "text": "rata-rata",
+      "start": 1.548,
+      "end": 1.986
+    },
+    {
+      "text": "utang",
+      "start": 2.053,
+      "end": 2.288
+    },
+    {
+      "text": "paylater",
+      "start": 2.344,
+      "end": 2.748
+    },
+    {
+      "text": "per",
+      "start": 2.815,
+      "end": 2.917
+    },
+    {
+      "text": "akun.",
+      "start": 2.984,
+      "end": 3.545
+    },
+    {
+      "text": "Kalau",
+      "start": 3.612,
+      "end": 3.893
+    },
+    {
+      "text": "kamu",
+      "start": 3.926,
+      "end": 4.139
+    },
+    {
+      "text": "salah",
+      "start": 4.185,
+      "end": 4.409
+    },
+    {
+      "text": "satunya…",
+      "start": 4.431,
+      "end": 5.025
+    },
+    {
+      "text": "kamu",
+      "start": 5.104,
+      "end": 5.339
+    },
+    {
+      "text": "nggak",
+      "start": 5.362,
+      "end": 5.53
+    },
+    {
+      "text": "sendirian,",
+      "start": 5.575,
+      "end": 6.181
+    },
+    {
+      "text": "kok.",
+      "start": 6.203,
+      "end": 6.45
+    },
+    {
+      "text": "Tenang…",
+      "start": 6.506,
+      "end": 7.146
+    },
+    {
+      "text": "cukup",
+      "start": 7.437,
+      "end": 7.729
+    },
+    {
+      "text": "chat",
+      "start": 7.795,
+      "end": 7.986
+    },
+    {
+      "text": "Temi.",
+      "start": 8.031,
+      "end": 8.513
+    },
+    {
+      "text": "Ketik",
+      "start": 8.659,
+      "end": 8.962
+    },
+    {
+      "text": "atau",
+      "start": 9.029,
+      "end": 9.22
+    },
+    {
+      "text": "voice",
+      "start": 9.265,
+      "end": 9.489
+    },
+    {
+      "text": "note,",
+      "start": 9.523,
+      "end": 9.714
+    },
+    {
+      "text": "pakai",
+      "start": 9.781,
+      "end": 10.016
+    },
+    {
+      "text": "bahasa",
+      "start": 10.072,
+      "end": 10.409
+    },
+    {
+      "text": "sehari-hari.",
+      "start": 10.466,
+      "end": 11.172
+    },
+    {
+      "text": "Langsung",
+      "start": 11.284,
+      "end": 11.61
+    },
+    {
+      "text": "di",
+      "start": 11.643,
+      "end": 11.688
+    },
+    {
+      "text": "WhatsApp",
+      "start": 11.732,
+      "end": 12.058
+    },
+    {
+      "text": "atau",
+      "start": 12.114,
+      "end": 12.305
+    },
+    {
+      "text": "Telegram,",
+      "start": 12.35,
+      "end": 12.922
+    },
+    {
+      "text": "tanpa",
+      "start": 12.989,
+      "end": 13.326
+    },
+    {
+      "text": "download.",
+      "start": 13.37,
+      "end": 13.864
+    },
+    {
+      "text": "Penasaran",
+      "start": 14.01,
+      "end": 14.526
+    },
+    {
+      "text": "uangmu",
+      "start": 14.604,
+      "end": 14.907
+    },
+    {
+      "text": "paling",
+      "start": 14.952,
+      "end": 15.187
+    },
+    {
+      "text": "banyak",
+      "start": 15.221,
+      "end": 15.479
+    },
+    {
+      "text": "lari",
+      "start": 15.557,
+      "end": 15.737
+    },
+    {
+      "text": "ke",
+      "start": 15.782,
+      "end": 15.861
+    },
+    {
+      "text": "mana?",
+      "start": 15.905,
+      "end": 16.287
+    },
+    {
+      "text": "Temi",
+      "start": 16.354,
+      "end": 16.668
+    },
+    {
+      "text": "tunjukin.",
+      "start": 16.713,
+      "end": 17.341
+    },
+    {
+      "text": "Pengin",
+      "start": 17.431,
+      "end": 17.879
+    },
+    {
+      "text": "jajan?",
+      "start": 17.947,
+      "end": 18.451
+    },
+    {
+      "text": "Tinggal",
+      "start": 18.497,
+      "end": 18.889
+    },
+    {
+      "text": "tanya,",
+      "start": 18.945,
+      "end": 19.338
+    },
+    {
+      "text": "berapa",
+      "start": 19.394,
+      "end": 19.775
+    },
+    {
+      "text": "yang",
+      "start": 19.82,
+      "end": 19.955
+    },
+    {
+      "text": "aman",
+      "start": 20.033,
+      "end": 20.269
+    },
+    {
+      "text": "dipakai",
+      "start": 20.314,
+      "end": 20.684
+    },
+    {
+      "text": "sampai",
+      "start": 20.729,
+      "end": 21.043
+    },
+    {
+      "text": "gajian.",
+      "start": 21.099,
+      "end": 21.816
+    },
+    {
+      "text": "Deg-degan",
+      "start": 21.986,
+      "end": 22.624
+    },
+    {
+      "text": "boleh…",
+      "start": 22.692,
+      "end": 23.208
+    },
+    {
+      "text": "panik",
+      "start": 23.32,
+      "end": 23.735
+    },
+    {
+      "text": "jangan.",
+      "start": 23.814,
+      "end": 24.296
+    },
+    {
+      "text": "Tenang,",
+      "start": 24.386,
+      "end": 24.823
+    },
+    {
+      "text": "cukup",
+      "start": 24.857,
+      "end": 25.149
+    },
+    {
+      "text": "chat",
+      "start": 25.227,
+      "end": 25.417
+    },
+    {
+      "text": "Temi.",
+      "start": 25.473,
+      "end": 25.933
+    },
+    {
+      "text": "Coba",
+      "start": 26.079,
+      "end": 26.415
+    },
+    {
+      "text": "gratis",
+      "start": 26.461,
+      "end": 26.853
+    },
+    {
+      "text": "di",
+      "start": 26.909,
+      "end": 26.977
+    },
+    {
+      "text": "sigap",
+      "start": 27.044,
+      "end": 27.347
+    },
+    {
+      "text": "dot",
+      "start": 27.403,
+      "end": 27.571
+    },
+    {
+      "text": "a",
+      "start": 27.683,
+      "end": 27.796
+    },
+    {
+      "text": "i.",
+      "start": 27.874,
+      "end": 28.3
+    }
+  ],
+  "postProcess": {
+    "note": "Raw ElevenLabs alignment transformed exactly: 0.22 s silence inserted at raw 7.43 s (clean gap after \"Tenang…\" in s03), then pitch-preserving atempo 1.035. t_new = (t_raw + (t_raw >= 7.43 ? 0.22 : 0)) / 1.035",
+    "insertAtRawSec": 7.43,
+    "insertSec": 0.22,
+    "tempo": 1.035
+  }
+}
