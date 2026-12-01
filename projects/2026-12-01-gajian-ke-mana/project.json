@@ -14,7 +14,7 @@
     "hook": "approved",
     "script": "approved",
     "style": "approved",
-    "storyboard": "pending",
+    "storyboard": "approved",
     "assets": "pending",
     "scenes": "pending",
     "assembly": "pending",
@@ -81,6 +81,11 @@
       "date": "2026-12-01",
       "gate": "style",
       "decision": "Style C \"Dunia Chat\" (user chose over ★B). Characters Bayu & Bu Sari approved. Caps only for GAJIANNN!; 💸 → 3D money-burst prop. Image model flux-2-klein-4b (schnell has no seed)."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "storyboard",
+      "decision": "Storyboard approved. 2.0 s silence inserted in VO at 18.20 (after \"foto nota.\") so the s05 demo runs ~7 s; later timings +2.0 s. Demo amounts & mixed personal+business chat approved. December calendar/report. Temi reply uses verified phrase \"Siap, sudah tercatat ✓\" + Rp35.000 chip."
     }
   ],
   "goal": "Brand awareness & product introduction for Temi (Sigap.ai) — campaign GAJIAN KE MANA?",

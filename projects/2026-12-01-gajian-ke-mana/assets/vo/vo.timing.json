@@ -3,7 +3,7 @@
   "voiceId": "j0oas5XKKWRAofEDSB4S",
   "model": "eleven_v4",
   "language": "id",
-  "duration": 24.921,
+  "duration": 26.906122,
   "scenes": [
     {
       "id": "s01",
@@ -37,14 +37,14 @@
       "id": "s05",
       "voice": "default",
       "start": 15.314,
-      "end": 20.04,
+      "end": 22.04,
       "text": "[upbeat] Tinggal chat, kirim suara, atau foto nota. [confident] Temi bantu catat semuanya!"
     },
     {
       "id": "s06",
       "voice": "default",
-      "start": 20.24,
-      "end": 24.96,
+      "start": 22.24,
+      "end": 26.96,
       "text": "[warm] Biar uangmu nggak misterius lagi. [proud, smiling] Temi, teman kelola keuanganmu!"
     }
   ],
@@ -236,68 +236,76 @@
     },
     {
       "text": "Temi",
-      "start": 18.307,
-      "end": 18.56
+      "start": 20.307,
+      "end": 20.56
     },
     {
       "text": "bantu",
-      "start": 18.72,
-      "end": 19.04
+      "start": 20.72,
+      "end": 21.04
     },
     {
       "text": "catat",
-      "start": 19.12,
-      "end": 19.36
+      "start": 21.12,
+      "end": 21.36
     },
     {
       "text": "semuanya!",
-      "start": 19.44,
-      "end": 20.04
+      "start": 21.44,
+      "end": 22.04
     },
     {
       "text": "Biar",
-      "start": 20.24,
-      "end": 20.48
+      "start": 22.24,
+      "end": 22.48
     },
     {
       "text": "uangmu",
-      "start": 20.56,
-      "end": 20.96
+      "start": 22.56,
+      "end": 22.96
     },
     {
       "text": "nggak",
-      "start": 21,
-      "end": 21.12
+      "start": 23,
+      "end": 23.12
     },
     {
       "text": "misterius",
-      "start": 21.2,
-      "end": 21.6
+      "start": 23.2,
+      "end": 23.6
     },
     {
       "text": "lagi.",
-      "start": 21.68,
-      "end": 22.28
+      "start": 23.68,
+      "end": 24.28
     },
     {
       "text": "Temi,",
-      "start": 22.471,
-      "end": 23
+      "start": 24.471,
+      "end": 25
     },
     {
       "text": "teman",
-      "start": 23.12,
-      "end": 23.36
+      "start": 25.12,
+      "end": 25.36
     },
     {
       "text": "kelola",
-      "start": 23.44,
-      "end": 23.84
+      "start": 25.44,
+      "end": 25.84
     },
     {
       "text": "keuanganmu!",
-      "start": 23.92,
-      "end": 24.96
+      "start": 25.92,
+      "end": 26.96
+    }
+  ],
+  "postProcess": [
+    {
+      "op": "insert-silence",
+      "at": 18.2,
+      "durationSec": 2,
+      "reason": "user: lengthen s05 product demo"
     }
   ]
 }
