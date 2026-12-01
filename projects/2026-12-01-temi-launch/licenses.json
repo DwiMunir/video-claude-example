@@ -5,16 +5,259 @@
     "source": "ElevenLabs TTS",
     "voiceId": "j0oas5XKKWRAofEDSB4S",
     "model": "eleven_multilingual_v2",
-    "license": "ElevenLabs paid plan — commercial use permitted per ElevenLabs Terms (verify voice-library voice terms if a shared voice is used)",
-    "createdAt": "2026-12-01T15:32:04.377Z"
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "createdAt": "2026-12-01T15:32:04.377Z",
+    "commercialUse": true,
+    "notes": "Voice \"Temi V2\" (user-approved at the voice gate). Post-processed: +0.22 s pause after \"Tenang…\" (s03) and pitch-preserving tempo 1.035; vo.timing.json transformed with the same math."
+  },
+  {
+    "file": "assets/voice-samples/maya.mp3",
+    "kind": "voice-sample",
+    "source": "ElevenLabs TTS",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Voice-gate audition sample only; not used in the video."
+  },
+  {
+    "file": "assets/voice-samples/senandika.mp3",
+    "kind": "voice-sample",
+    "source": "ElevenLabs TTS",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Voice-gate audition sample only; not used in the video."
+  },
+  {
+    "file": "assets/voice-samples/temi-v1.mp3",
+    "kind": "voice-sample",
+    "source": "ElevenLabs TTS",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Voice-gate audition sample only; not used in the video."
+  },
+  {
+    "file": "assets/voice-samples/temi-v2.mp3",
+    "kind": "voice-sample",
+    "source": "ElevenLabs TTS",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Voice-gate audition sample only; not used in the video."
   },
   {
     "file": "assets/music/music.mp3",
     "kind": "music",
     "source": "ElevenLabs Eleven Music",
     "prompt": "30-second instrumental for a Gen Z fintech ad on TikTok. 0–6s: punchy heartbeat 808 double-kick, stuttering tension, short risers. At 6.5s a cartoonish 'pop' then a bright bouncy jersey-club-inspired pop beat at 140 bpm, glossy synth stabs, playful vocal-chop textures without words, energetic but friendly. Final 3s: big hit and short tail. No lyrics.",
-    "license": "Eleven Music on a paid plan — commercial use permitted per ElevenLabs Music Terms (verify current terms for your plan/platform)",
+    "license": "Eleven Music, ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Music Terms",
     "commercialUse": true,
-    "createdAt": "2026-12-01T15:33:15.351Z"
+    "createdAt": "2026-12-01T15:33:15.351Z",
+    "notes": "Generated with the exact style-brief prompt. Edited: head trimmed 0.16 s (pop now on \"Tenang\" 6.51 s), one bar (orig 24.01-25.72 s) repeated so the groove runs under the CTA; final hit 28.45 s; trimmed to 30.0 s."
+  },
+  {
+    "file": "assets/sfx/sfx-card-flip.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-check-pop.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-coin-scurry.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-crash-bump.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-field-snap.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-final-hit.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-heartbeat-thump.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-needle-sweep.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-odometer-tick.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-record-stutter.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-turn-pop.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-typing-ticks.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-voicenote-blip.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-whoosh-lens.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-whoosh-parade.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/sfx/sfx-whoosh-small.mp3",
+    "kind": "sfx",
+    "source": "ElevenLabs Sound Effects (API /v1/sound-generation)",
+    "license": "ElevenLabs Creator plan (paid) — commercial use permitted per ElevenLabs Terms of Service",
+    "commercialUse": true,
+    "notes": "Trimmed to onset and peak-normalised to -1 dBFS."
+  },
+  {
+    "file": "assets/img/temi-cutout.png",
+    "kind": "image",
+    "source": "input/brand/temi.webp (official Temi mascot), background removed",
+    "license": "Client-owned official brand asset (sigap.ai), supplied by the client; use approved by the user",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/img/temi-body.png",
+    "kind": "image",
+    "source": "split (alpha components, no redraw) from assets/img/temi-cutout.png",
+    "license": "Client-owned official brand asset (sigap.ai), supplied by the client; use approved by the user",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/img/temi-hand-l.png",
+    "kind": "image",
+    "source": "split (alpha components, no redraw) from assets/img/temi-cutout.png",
+    "license": "Client-owned official brand asset (sigap.ai), supplied by the client; use approved by the user",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/img/temi-hand-r.png",
+    "kind": "image",
+    "source": "split (alpha components, no redraw) from assets/img/temi-cutout.png",
+    "license": "Client-owned official brand asset (sigap.ai), supplied by the client; use approved by the user",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/img/sigap-logo.png",
+    "kind": "image",
+    "source": "input/brand/logo.png (unmodified copy)",
+    "license": "Client-owned official brand asset (sigap.ai), supplied by the client; use approved by the user",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/img/sigap-s.png",
+    "kind": "image",
+    "source": "bbox crop of input/brand/logo.png (S symbol), no redraw",
+    "license": "Client-owned official brand asset (sigap.ai), supplied by the client; use approved by the user",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/img/whatsapp-glyph.svg",
+    "kind": "logo-thirdparty",
+    "source": "WhatsApp glyph — Simple Icons v16.39.0 path (simple-icons npm), brand colour #25D366 per https://about.meta.com/brand/resources/whatsapp/whatsapp-brand",
+    "owner": "WhatsApp LLC / Meta Platforms",
+    "license": "Third-party trademark, used unmodified as a channel indicator (sigap.ai works on this channel) with client/user approval; nominative use, no endorsement implied. SVG path data: Simple Icons (CC0 1.0).",
+    "commercialUse": true
+  },
+  {
+    "file": "assets/img/telegram-glyph.svg",
+    "kind": "logo-thirdparty",
+    "source": "Telegram logo — Simple Icons v16.39.0 path (simple-icons npm), official gradient #2AABEE→#229ED9 with white plane",
+    "owner": "Telegram FZ-LLC",
+    "license": "Third-party trademark, used unmodified as a channel indicator (sigap.ai works on this channel) with client/user approval; nominative use, no endorsement implied. SVG path data: Simple Icons (CC0 1.0).",
+    "commercialUse": true
+  },
+  {
+    "file": "font:Big Shoulders Display",
+    "kind": "font",
+    "source": "Google Fonts",
+    "license": "SIL Open Font License 1.1",
+    "commercialUse": true
+  },
+  {
+    "file": "font:Inter",
+    "kind": "font",
+    "source": "Google Fonts",
+    "license": "SIL Open Font License 1.1",
+    "commercialUse": true
   }
 ]

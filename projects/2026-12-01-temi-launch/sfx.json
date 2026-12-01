@@ -1,0 +1,284 @@
+[
+  {
+    "file": "assets/sfx/sfx-odometer-tick.mp3",
+    "at": 0.55,
+    "volume": 0.5,
+    "note": "s01 reel 9 locks (sejuta 0.471-1.133)"
+  },
+  {
+    "file": "assets/sfx/sfx-odometer-tick.mp3",
+    "at": 0.75,
+    "volume": 0.5,
+    "note": "s01 reel 4 locks"
+  },
+  {
+    "file": "assets/sfx/sfx-odometer-tick.mp3",
+    "at": 0.95,
+    "volume": 0.5,
+    "note": "s01 reel 0 locks"
+  },
+  {
+    "file": "assets/sfx/sfx-heartbeat-thump.mp3",
+    "at": 1,
+    "volume": 0.5,
+    "note": "s01 beat disc thump after final lock"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 1.08,
+    "volume": 0.3,
+    "note": "s01 Rp sticker"
+  },
+  {
+    "file": "assets/sfx/sfx-heartbeat-thump.mp3",
+    "at": 2.98,
+    "volume": 0.5,
+    "note": "s01 double thump on akun (2.984)"
+  },
+  {
+    "file": "assets/sfx/sfx-heartbeat-thump.mp3",
+    "at": 3.08,
+    "volume": 0.4,
+    "note": "s01 double thump 2nd"
+  },
+  {
+    "file": "assets/sfx/sfx-whoosh-small.mp3",
+    "at": 3.5,
+    "volume": 0.3,
+    "note": "s01->s02 card flies to corner (s01 VO ends 3.545)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 4.18,
+    "volume": 0.25,
+    "note": "s02 avatar 1 on salah satunya (4.185)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 5.36,
+    "volume": 0.22,
+    "note": "s02 avatars on nggak (5.362)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 5.48,
+    "volume": 0.22,
+    "note": "s02 avatar stagger"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 5.6,
+    "volume": 0.22,
+    "note": "s02 avatar stagger / text"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 5.72,
+    "volume": 0.22,
+    "note": "s02 avatar stagger"
+  },
+  {
+    "file": "assets/sfx/sfx-turn-pop.mp3",
+    "at": 6.5,
+    "volume": 0.45,
+    "note": "s03 turn: layered on music pop 6.51, Tenang 6.506; groove downbeat 6.72"
+  },
+  {
+    "file": "assets/sfx/sfx-typing-ticks.mp3",
+    "at": 7.15,
+    "volume": 0.25,
+    "note": "s03 typing dots in the Tenang... pause (7.146-7.437)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 7.44,
+    "volume": 0.3,
+    "note": "s03 bubble resolves on cukup (7.437)"
+  },
+  {
+    "file": "assets/sfx/sfx-typing-ticks.mp3",
+    "at": 8.62,
+    "volume": 0.25,
+    "note": "s04 user text bubble on Ketik (8.659)"
+  },
+  {
+    "file": "assets/sfx/sfx-voicenote-blip.mp3",
+    "at": 9.26,
+    "volume": 0.3,
+    "note": "s04 voice-note bubble on voice (9.265)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 10.07,
+    "volume": 0.28,
+    "note": "s04 Temi reply on bahasa (10.072)"
+  },
+  {
+    "file": "assets/sfx/sfx-check-pop.mp3",
+    "at": 10.95,
+    "volume": 0.3,
+    "note": "s04 log entry lands (end of sehari-hari 11.172)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 11.28,
+    "volume": 0.28,
+    "note": "s04 channel chip on Langsung (11.284)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 11.73,
+    "volume": 0.2,
+    "note": "s04 WhatsApp glyph pop (11.732)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 12.35,
+    "volume": 0.2,
+    "note": "s04 Telegram glyph pop (12.35)"
+  },
+  {
+    "file": "assets/sfx/sfx-whoosh-lens.mp3",
+    "at": 13.82,
+    "volume": 0.45,
+    "note": "s04->s05 sticker-to-lens (download ends 13.864, music re-drop 13.58, Penasaran 14.01)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 14.01,
+    "volume": 0.28,
+    "note": "s05 question bubble on Penasaran (14.01)"
+  },
+  {
+    "file": "assets/sfx/sfx-coin-scurry.mp3",
+    "at": 15.55,
+    "volume": 0.3,
+    "note": "s05 coins run on lari ke mana (15.557)"
+  },
+  {
+    "file": "assets/sfx/sfx-crash-bump.mp3",
+    "at": 16.3,
+    "volume": 0.35,
+    "note": "s05 bars grow on Temi (16.354); bump lands ~16.80"
+  },
+  {
+    "file": "assets/sfx/sfx-whoosh-parade.mp3",
+    "at": 17.28,
+    "volume": 0.3,
+    "note": "s05->s06 parade push (s05 ends 17.341, Pengin 17.431)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 17.43,
+    "volume": 0.28,
+    "note": "s06 boba on Pengin (17.431)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 18.5,
+    "volume": 0.28,
+    "note": "s06 user bubble on Tinggal (18.497)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 19.39,
+    "volume": 0.28,
+    "note": "s06 Temi reply on berapa (19.394)"
+  },
+  {
+    "file": "assets/sfx/sfx-needle-sweep.mp3",
+    "at": 20.55,
+    "volume": 0.28,
+    "note": "s06 needle sweeps into green zone by gajian (21.099)"
+  },
+  {
+    "file": "assets/sfx/sfx-check-pop.mp3",
+    "at": 21.22,
+    "volume": 0.32,
+    "note": "s06 gauge label aman sampai gajian"
+  },
+  {
+    "file": "assets/sfx/sfx-card-flip.mp3",
+    "at": 21.8,
+    "volume": 0.38,
+    "note": "s06->s07 card flip (s06 ends 21.816, Deg-degan 21.986)"
+  },
+  {
+    "file": "assets/sfx/sfx-heartbeat-thump.mp3",
+    "at": 22,
+    "volume": 0.5,
+    "note": "s07 thump 1 on Deg-degan (21.986)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 22.2,
+    "volume": 0.28,
+    "note": "s07 Deg-degan boleh. text"
+  },
+  {
+    "file": "assets/sfx/sfx-heartbeat-thump.mp3",
+    "at": 22.45,
+    "volume": 0.4,
+    "note": "s07 thump 2"
+  },
+  {
+    "file": "assets/sfx/sfx-heartbeat-thump.mp3",
+    "at": 22.95,
+    "volume": 0.25,
+    "note": "s07 soft single, slowing"
+  },
+  {
+    "file": "assets/sfx/sfx-record-stutter.mp3",
+    "at": 23.3,
+    "volume": 0.4,
+    "note": "s07 PANIK JANGAN on panik (23.32)"
+  },
+  {
+    "file": "assets/sfx/sfx-whoosh-small.mp3",
+    "at": 23.95,
+    "volume": 0.28,
+    "note": "s07 disc ripple to mint"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 24.62,
+    "volume": 0.28,
+    "note": "s07 bubble Tenang, cukup chat Temi (Tenang 24.386, cukup 24.857)"
+  },
+  {
+    "file": "assets/sfx/sfx-field-snap.mp3",
+    "at": 25.96,
+    "volume": 0.28,
+    "note": "s08 field snap 1 (s07 ends 25.933)"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 26.08,
+    "volume": 0.28,
+    "note": "s08 Coba gratis di on Coba (26.079)"
+  },
+  {
+    "file": "assets/sfx/sfx-field-snap.mp3",
+    "at": 26.16,
+    "volume": 0.24,
+    "note": "s08 field snap 2"
+  },
+  {
+    "file": "assets/sfx/sfx-field-snap.mp3",
+    "at": 26.36,
+    "volume": 0.24,
+    "note": "s08 field snap 3 -> real logo colours"
+  },
+  {
+    "file": "assets/sfx/sfx-sticker-slap.mp3",
+    "at": 27.04,
+    "volume": 0.3,
+    "note": "s08 logo pop on sigap (27.044)"
+  },
+  {
+    "file": "assets/sfx/sfx-final-hit.mp3",
+    "at": 28.45,
+    "volume": 0.5,
+    "note": "s08 final hit layered on music final hit 28.45 (VO ends 28.30)"
+  }
+]

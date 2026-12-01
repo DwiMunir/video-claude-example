@@ -15,7 +15,7 @@
     "script": "approved",
     "style": "approved",
     "storyboard": "approved",
-    "assets": "pending",
+    "assets": "approved",
     "scenes": "pending",
     "assembly": "pending",
     "qa": "pending",
@@ -111,6 +111,11 @@
       "date": "2026-12-01",
       "gate": "storyboard",
       "decision": "Storyboard approved. SFX: ElevenLabs Sound Effects. End card: logo wordmark serves as URL. Producer: captions white/navy-stroke on navy sections, sizeScale 1.2."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "assets",
+      "decision": "Assets done: VO 28.34s (1.035x + 0.22s pause in s03, timings transformed), Eleven Music v1 edited (pop at 6.51 on Tenang, final hit 28.45), 17 SFX/47 cues, Temi layers, WA/Telegram glyphs (Simple Icons CC0 shapes, official colours)."
     }
   ],
   "goal": "Launch marketing video for Temi (teman kelola keuangan) — unique & engaging; CTA sigap.ai",

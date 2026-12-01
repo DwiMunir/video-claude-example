@@ -1,0 +1,84 @@
+{
+  "temi-body": {
+    "file": "assets/img/temi-body.png",
+    "canvas": [
+      554,
+      668
+    ],
+    "bbox": [
+      68,
+      7,
+      532,
+      660
+    ],
+    "note": "Rig root. All 3 Temi layers share the same 554x668 canvas: stack them at identical position/size and they recompose the original cutout exactly. Suggested body pivot (centre of mass) ~[300,360]."
+  },
+  "temi-hand-l": {
+    "file": "assets/img/temi-hand-l.png",
+    "canvas": [
+      554,
+      668
+    ],
+    "bbox": [
+      7,
+      390,
+      88,
+      527
+    ],
+    "pivot": [
+      82,
+      458
+    ],
+    "note": "Viewer-left hand. Pivot = inner (body-facing) edge, mid-height = wrist equivalent (canvas px). Use as transform-origin for the +/-20 deg wave."
+  },
+  "temi-hand-r": {
+    "file": "assets/img/temi-hand-r.png",
+    "canvas": [
+      554,
+      668
+    ],
+    "bbox": [
+      457,
+      393,
+      546,
+      534
+    ],
+    "pivot": [
+      463,
+      463
+    ],
+    "note": "Viewer-right hand. Pivot = inner edge mid-height. Point = translate toward target + tilt -25 deg."
+  },
+  "temi-cutout": {
+    "file": "assets/img/temi-cutout.png",
+    "canvas": [
+      554,
+      668
+    ],
+    "note": "Whole official mascot (non-rigged instances)."
+  },
+  "sigap-logo": {
+    "file": "assets/img/sigap-logo.png",
+    "size": [
+      1019,
+      298
+    ],
+    "note": "Unmodified copy of input/brand/logo.png (full lockup). Silhouette via CSS filter only."
+  },
+  "sigap-s-symbol": {
+    "file": "assets/img/sigap-s.png",
+    "size": [
+      218,
+      277
+    ],
+    "note": "Bbox crop of the S symbol from logo.png (x17-235, y10-287), no redraw. Low-res source: at 1500 px it will be soft; fine at 8-16 % opacity, avoid using it sharp/large at full opacity."
+  },
+  "whatsapp-glyph": {
+    "file": "assets/img/whatsapp-glyph.svg",
+    "note": "Official WhatsApp glyph, #25D366, interior transparent: place on white/light chip only."
+  },
+  "telegram-glyph": {
+    "file": "assets/img/telegram-glyph.svg",
+    "note": "Official Telegram logo: blue gradient circle #2AABEE->#229ED9, white plane."
+  }
+}
