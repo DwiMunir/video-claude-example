@@ -1,0 +1,67 @@
+{
+  "slug": "2026-12-01-temi-launch",
+  "title": "Temi Launch",
+  "createdAt": "2026-12-01",
+  "language": "id",
+  "formats": [
+    "9x16"
+  ],
+  "targetDurationSec": 30,
+  "fps": 30,
+  "gates": {
+    "brief": "approved",
+    "research": "pending",
+    "hook": "pending",
+    "script": "pending",
+    "style": "pending",
+    "storyboard": "pending",
+    "assets": "pending",
+    "scenes": "pending",
+    "assembly": "pending",
+    "qa": "pending"
+  },
+  "voice": {
+    "voiceId": null,
+    "voiceName": null,
+    "model": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.45,
+      "similarity_boost": 0.8,
+      "style": 0.25,
+      "use_speaker_boost": true
+    },
+    "speed": 1
+  },
+  "music": {
+    "source": null,
+    "file": null,
+    "volume": 0.22,
+    "duckTo": 0.08
+  },
+  "captions": {
+    "enabled": true,
+    "maxWords": 4,
+    "position": "lower",
+    "fontFamily": null,
+    "color": "#FFFFFF",
+    "highlight": null,
+    "stroke": "#000000"
+  },
+  "decisions": [
+    {
+      "date": "2026-12-01",
+      "gate": "brief",
+      "decision": "Bahasa Indonesia; 9:16 only; 30s; audience Gen Z & milenial muda; captions on; mandatory line \"Tenang, cukup chat Temi\"; CTA sigap.ai"
+    }
+  ],
+  "goal": "Launch marketing video for Temi (teman kelola keuangan) — unique & engaging; CTA sigap.ai",
+  "platform": [
+    "Instagram Reels",
+    "TikTok",
+    "YouTube Shorts"
+  ],
+  "audience": "Gen Z & milenial muda Indonesia",
+  "mandatoryLines": [
+    "Tenang, cukup chat Temi"
+  ]
+}
