@@ -10,8 +10,8 @@
   "fps": 30,
   "gates": {
     "brief": "approved",
-    "research": "pending",
-    "hook": "pending",
+    "research": "approved",
+    "hook": "approved",
     "script": "pending",
     "style": "pending",
     "storyboard": "pending",
@@ -52,6 +52,21 @@
       "date": "2026-12-01",
       "gate": "brief",
       "decision": "Bahasa Indonesia; 9:16 only; 30s; audience Gen Z & milenial muda; captions on; mandatory line \"Tenang, cukup chat Temi\"; CTA sigap.ai"
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "research",
+      "decision": "sigap.ai added to environment allowed hosts; landing page verified and facts appended to research.md; brand refs saved to input/brand/"
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "research",
+      "decision": "Angle: \"Angka yang bikin deg-degan\" (open with one OJK number + source, avoid preachy tone). Use official Temi mascot & sigap.ai logo. Max 1 market number on screen with source label. CTA: \"Coba gratis di sigap.ai\". Temi voice uses aku–kamu."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "hook",
+      "decision": "Hook #1 \"Hampir sejuta\" (31/35); hook #3 line used as follow-up; mandatory line at ~6–8s"
     }
   ],
   "goal": "Launch marketing video for Temi (teman kelola keuangan) — unique & engaging; CTA sigap.ai",
@@ -63,5 +78,18 @@
   "audience": "Gen Z & milenial muda Indonesia",
   "mandatoryLines": [
     "Tenang, cukup chat Temi"
-  ]
+  ],
+  "angle": "Angka yang bikin deg-degan",
+  "cta": "Coba gratis di sigap.ai",
+  "brandAssets": {
+    "mascot": "input/brand/temi.webp",
+    "logo": "input/brand/logo.png",
+    "approvedByUser": true
+  },
+  "hook": {
+    "rank": 1,
+    "vo": "Hampir sejuta. Itu rata-rata utang paylater per akun.",
+    "onScreen": "Rp940 ribu / akun",
+    "source": "Sumber: OJK · paylater perbankan · Juni 2026"
+  }
 }

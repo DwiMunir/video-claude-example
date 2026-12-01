@@ -123,3 +123,53 @@ Catatan untuk video launch 30 detik: maksimal 1 angka di layar. Angka ★: **"Ra
 18. Bisnis.com — OJK resmi atur finfluencer, takedown (Jun 2026): https://finansial.bisnis.com/read/20260624/55/1982990/ojk-resmi-atur-finfluencer-konten-keuangan-menyesatkan-kini-bisa-kena-takedown
 19. Katadata — 10 aturan baru OJK untuk influencer keuangan: https://katadata.co.id/finansial/keuangan/6a67f6261fa66/daftar-10-aturan-baru-ojk-yang-wajib-dipatuhi-influencer-investasi-dan-keuangan
 20. Kontan MomsMoney — cara AI membantu keuangan pribadi (peringatan data pribadi): https://momsmoney.kontan.co.id/news/lagi-ramai-dipakai-begini-cara-ai-membantu-mengatur-keuangan-pribadi
+
+---
+
+## ✅ UPDATE 2026-12-01 — Landing page sigap.ai TERVERIFIKASI (dibaca langsung oleh producer)
+
+Sumber: https://sigap.ai (diperbarui 2026-10-27), dirender via Playwright. Bagian "TIDAK TERVERIFIKASI" di atas tentang produk kini digantikan oleh fakta berikut.
+
+**Identitas**
+- Brand produk: **sigap.ai** · persona/asisten: **Temi** ("Halo! Aku Temi, teman kelola keuangan dan bisnis kamu di chat.")
+- Perusahaan: PT Kerja Lebih Pintar · "Meta Tech Provider — Official Business Partner"
+- Tagline situs: "Teman Kelola Keuangan" · headline: "Kini, mengelola keuangan semudah Anda mengirim pesan!"
+- CTA utama: **"Coba Gratis"**
+- Sosmed: @sigapai_official (Instagram, TikTok, Threads)
+
+**Channel**: "Tanpa Download — Langsung via WhatsApp/Telegram". "100% Aman & Rahasia".
+
+**Cara kerja (3 langkah)**: 1) Kirim Chat — "Ketik, kirim pesan suara, atau lampirkan file seperti chat biasa" 2) Otomatis Dicatat — "hitung modal, pengeluaran, pemasukan, dan untung" 3) Terima Laporan — "Laporan lengkap dikirim kembali ke WhatsApp/Telegram".
+
+**Fitur personal (segmen Personal/Karyawan)** — kutipan:
+- "Pencatatan transaksi keuangan via chat menggunakan bahasa sehari-hari, termasuk koreksi & pembatalan."
+- "Foto nota/resi otomatis terbaca, foto mutasi e-wallet/bank, foto faktur."
+- "Tanya saldo & rekap angka instan … estimasi dana 'aman dipakai sampai gajian'."
+- "Rincian per kategori … pengeluaran terbesar" → "Melihat ke mana saja uang paling banyak terpakai setiap bulannya."
+- "Pengaturan anggaran (Budgets) + peringatan otomatis saat mendekati/melewati batas."
+- "Target Tabungan (Goals), tabungan pembulatan (round-up)…"
+- "Pencatatan transaksi berulang & tagihan rutin dengan pengingat."
+- "Pencatatan transaksi secara instan cukup dengan mengirimkan pesan suara."
+- Deskripsi segmen: "Temi mencatat pemasukan dan pengeluaran lewat chat, menunjukkan ke mana uangmu paling banyak terpakai, dan mengingatkan sebelum budget terlewati".
+
+**Segmen**: Personal, Karyawan, Pengusaha FnB, Retail, Court Padel (juga fitur bisnis: stok, laporan penjualan, laba rugi).
+
+**Harga**: "Mulai coba gratis." Books Personal Rp49.000/bln (Rp490.000/thn); Books Solo Rp189.000/bln; Books Business Rp289.000/bln.
+
+**Ketersediaan (FAQ)**: "Kami membuka akses secara bertahap dan terbatas. Anggota daftar tunggu adalah yang pertama kami undang." → status: **waitlist / akses bertahap**.
+
+**Keamanan (FAQ)**: "Data Anda dikelola sesuai Undang-Undang Pelindungan Data Pribadi (UU PDP) Indonesia … sepenuhnya tetap menjadi milik Anda."
+
+**Gaya bahasa situs**: campuran "Anda" (marketing) dan "aku–kamu" (suara Temi di chat).
+
+**Visual identity** (computed styles)
+- Font: Inter
+- Navy utama #102A56 (teks), hijau brand #079C78, mint bg #E3F6EF / #D9FDD3 (bubble chat ala WA), biru #1B64D0, ungu aksen #8E3CE8, abu #5B6772
+- Logo sigap.ai: gradien teal → biru → ungu (input/brand/logo.png)
+- **Maskot Temi**: makhluk 3D glossy biru→ungu berbentuk petir/tetes, wajah layar gelap dengan mata & senyum cyan, tangan mengambang (input/brand/temi.webp, senggang.webp). Hak milik sigap.ai — perlu izin user untuk dipakai di video.
+
+**Implikasi untuk video**
+- Fitur hero yang terverifikasi & relevan Gen Z: catat via chat/voice note, foto struk, "aman dipakai sampai gajian", peringatan budget, "ke mana uangmu paling banyak terpakai".
+- Tidak boleh klaim: "AI pertama", "pasti hemat", "bebas utang". Boleh: "Tanpa download", "via WhatsApp/Telegram", "Coba gratis".
+- CTA logis: "Daftar waitlist / Coba gratis di sigap.ai".
+- Logo WhatsApp/Telegram: Temi resmi berjalan di sana (Meta Tech Provider), tapi tetap hindari meniru UI WA persis; pakai bubble chat generik bergaya brand.

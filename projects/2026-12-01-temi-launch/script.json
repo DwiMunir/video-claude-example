@@ -1,0 +1,82 @@
+{
+  "language": "id",
+  "estimatedDurationSec": 30,
+  "estimatedVoDurationSec": 28.3,
+  "wordCount": 67,
+  "scenes": [
+    {
+      "id": "s01",
+      "beat": "hook",
+      "estStartSec": 0.0,
+      "estEndSec": 3.2,
+      "vo": "Hampir sejuta. Itu rata-rata utang paylater per akun.",
+      "onScreen": "Rp940 ribu / akun",
+      "sourceLabel": "Sumber: OJK · paylater perbankan · Juni 2026",
+      "visualIntent": "Checkout-style total spins like an odometer Rp0 → Rp940.000 with a cashier click per digit; camera push-in; the number pulses once like a heartbeat. Navy #102A56 background. No mascot yet."
+    },
+    {
+      "id": "s02",
+      "beat": "context",
+      "estStartSec": 3.2,
+      "estEndSec": 6.4,
+      "vo": "Kalau kamu salah satunya… kamu nggak sendirian, kok.",
+      "onScreen": "Kamu nggak sendirian.",
+      "visualIntent": "Number card shrinks to a corner with its value unchanged; a few generic avatar/chat bubbles pop in around it, nodding or waving. Rhythm slows and colours warm up. No second market number."
+    },
+    {
+      "id": "s03",
+      "beat": "insight",
+      "estStartSec": 6.6,
+      "estEndSec": 8.8,
+      "vo": "Tenang… cukup chat Temi.",
+      "onScreen": "Tenang, cukup chat Temi",
+      "visualIntent": "Turning point: everything freezes, a breath, then the official Temi mascot floats up from the bottom smiling. Palette shifts to mint #E3F6EF / green #079C78. A typing bubble '…' resolves into the mandatory line."
+    },
+    {
+      "id": "s04",
+      "beat": "proof",
+      "estStartSec": 9.0,
+      "estEndSec": 14.6,
+      "vo": "Ketik atau voice note, pakai bahasa sehari-hari. Langsung di WhatsApp atau Telegram, tanpa download.",
+      "onScreen": "tadi makan siang 25rb · Siap, udah aku catat ya! · WhatsApp · Telegram · tanpa download",
+      "visualIntent": "Generic brand-styled chat mockup (bubbles #D9FDD3, not a WhatsApp UI copy): a text message arrives, then a voice note with an animated waveform; Temi replies in aku–kamu and the entry pops into a log. Small channel chip."
+    },
+    {
+      "id": "s05",
+      "beat": "rehook",
+      "estStartSec": 14.6,
+      "estEndSec": 18.0,
+      "vo": "Penasaran uangmu paling banyak lari ke mana? Temi tunjukin.",
+      "onScreen": "Uangku ke mana aja? · Makan · Jajan · Transport · Paling banyak ke makan, nih.",
+      "visualIntent": "Small coins/notes run off-frame, then get pulled back into three growing category bars; the biggest bar lights up and Temi points at it. Bars carry no rupiah figures."
+    },
+    {
+      "id": "s06",
+      "beat": "proof",
+      "estStartSec": 18.0,
+      "estEndSec": 22.0,
+      "vo": "Pengin jajan? Tinggal tanya, berapa yang aman dipakai sampai gajian.",
+      "onScreen": "masih aman jajan nggak? · Aku hitungin yang aman dipakai sampai gajian, ya. · aman sampai gajian",
+      "visualIntent": "Playful iced-coffee/boba icon pops; user question bubble, Temi reply, then a gauge/progress bar fills into a green 'aman sampai gajian' zone. No big numbers; framed as an estimate, not a promise."
+    },
+    {
+      "id": "s07",
+      "beat": "payoff",
+      "estStartSec": 22.2,
+      "estEndSec": 25.8,
+      "vo": "Deg-degan boleh… panik jangan. Tenang, cukup chat Temi.",
+      "onScreen": "Deg-degan boleh. Panik jangan. → Tenang, cukup chat Temi",
+      "visualIntent": "Hook payoff: the s01 'Rp940 ribu / akun' card returns small in the background with an unchanged value (never shrinks, so nothing implies debt reduction). Temi waves in front; the s01 heartbeat pulse returns once and slows to calm."
+    },
+    {
+      "id": "s08",
+      "beat": "cta",
+      "estStartSec": 25.9,
+      "estEndSec": 28.3,
+      "vo": "Coba gratis di sigap titik a i.",
+      "onScreen": "Coba gratis di sigap.ai",
+      "captionOverride": "Coba gratis di sigap.ai",
+      "visualIntent": "End card: sigap.ai gradient logo (teal → blue → purple), Temi mascot idle, big URL. Hold about 1.7 s of silent tail (music only) to 30.0 s."
+    }
+  ]
+}
