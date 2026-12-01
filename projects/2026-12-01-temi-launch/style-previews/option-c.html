@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<!-- Style preview C "Sinyal Pop" — bang-motion (MIT). Key frame: hook color-block (t≈0.3) → turn through the sigap S mask (t=1.2) -->
+<head>
+<meta charset="utf-8">
+<title>Temi · opsi C · Sinyal Pop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@500;600;700&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--navy:#102A56;--green:#079C78;--mint:#D9FDD3;--blue:#1B64D0;--purple:#8E3CE8;--teal:#5DE9DE}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Big Shoulders Display',sans-serif}
+.layer{position:absolute;inset:0}
+/* tense field: navy + hard-edged concentric beat discs (flat) */
+#tense{background:linear-gradient(180deg,#0C2148,var(--navy) 60%,#0E2650)}
+.disc{position:absolute;left:50%;top:41%;border-radius:50%;transform:translate(-50%,-50%)}
+#d1{width:1500px;height:1500px;background:#132F62}
+#d2{width:1080px;height:1080px;background:#1A3A75}
+#d3{width:700px;height:700px;background:var(--purple)}
+.sym{position:absolute;background:url(../input/brand/logo.png) no-repeat 0 0;opacity:.0}
+#big{position:absolute;left:-40px;right:-40px;top:380px;text-align:center;font:900 700px/0.8 'Big Shoulders Display';color:#fff;letter-spacing:-14px;
+  text-shadow:14px 14px 0 rgba(7,21,48,.55)}
+#rp{position:absolute;left:70px;top:330px;padding:10px 34px 14px;border-radius:999px;background:#fff;color:var(--navy);font:800 92px/1 'Big Shoulders Display';transform:rotate(-8deg);box-shadow:8px 8px 0 var(--purple)}
+#ribu{position:absolute;left:0;right:0;top:1000px;text-align:center;font:800 120px/1 'Big Shoulders Display';color:var(--teal);letter-spacing:1px}
+#src{position:absolute;left:0;right:0;top:1140px;text-align:center;font:500 30px Inter;color:rgba(217,253,211,.7)}
+/* calm field: mint, revealed through the sigap S symbol */
+#calm{background:radial-gradient(70% 40% at 50% 60%,#ECFFE8,var(--mint) 70%),var(--mint)}
+#calm .sym{opacity:.16;filter:saturate(1.2)}
+#ghost{position:absolute;left:-40px;right:-40px;top:780px;text-align:center;font:900 470px/0.8 'Big Shoulders Display';color:var(--green);letter-spacing:-10px;opacity:.92}
+/* mascot */
+#temi{position:absolute;left:350px;top:770px;width:370px;transform-origin:50% 100%}
+#temi img{width:100%;display:block;filter:drop-shadow(12px 14px 0 rgba(16,42,86,.22))}
+/* stickers */
+#sticker{position:absolute;left:80px;top:380px;width:920px;padding:34px 46px 42px;border-radius:44px;background:#fff;border:7px solid var(--navy);
+  box-shadow:14px 14px 0 var(--navy);transform:rotate(-4deg);font:800 112px/0.95 'Big Shoulders Display';color:var(--navy);letter-spacing:-1px}
+#sticker em{font-style:normal;color:var(--purple)}
+#sticker:after{content:"";position:absolute;left:360px;bottom:-52px;width:70px;height:70px;background:#fff;border-right:7px solid var(--navy);border-bottom:7px solid var(--navy);transform:rotate(45deg) skew(10deg,10deg)}
+#chip{position:absolute;left:560px;top:236px;white-space:nowrap;padding:14px 26px 18px;border-radius:22px;background:var(--navy);color:#fff;font:800 54px/1 'Big Shoulders Display';transform:rotate(6deg);box-shadow:8px 8px 0 var(--purple)}
+#chip small{display:block;font:500 22px Inter;opacity:.7;margin-top:6px;letter-spacing:0}
+/* caption mock */
+#cap{position:absolute;left:7%;right:7%;top:68%;transform:translateY(-50%);text-align:center;font:800 94px/1.05 'Big Shoulders Display';text-transform:uppercase}
+#cap span{display:inline-block;margin:0 12px;color:var(--navy);-webkit-text-stroke:6px #fff;paint-order:stroke fill;text-shadow:0 5px 10px rgba(0,0,0,.35)}
+#cap span.on{color:var(--purple);transform:scale(1.06)}
+#grain{position:absolute;inset:-60px;filter:url(#g);opacity:.12;mix-blend-mode:overlay;pointer-events:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="layer" id="tense">
+    <div class="disc" id="d1"></div><div class="disc" id="d2"></div><div class="disc" id="d3"></div>
+    <div id="big">940</div><div id="rp">Rp</div>
+    <div id="ribu">ribu / akun</div>
+    <div id="src">Sumber: OJK · paylater perbankan · Juni 2026</div>
+  </div>
+  <div class="layer" id="calm">
+    <div class="sym" id="symA"></div>
+    <div id="ghost">tenang</div>
+  </div>
+  <div id="chip">Rp940 ribu / akun<small>OJK · Juni 2026</small></div>
+  <div id="temi"><img src="../assets/img/temi-cutout.png" alt=""></div>
+  <div id="sticker">Tenang,<br>cukup chat <em>Temi</em></div>
+  <div id="cap"><span>cukup</span><span>chat</span><span class="on">Temi</span></div>
+  <div id="grain"></div>
+</div>
+<script>
+const DURATION=3, tl=gsap.timeline({paused:true});
+const LOGO_W=1019, LOGO_H=298, SYM_W=235; // symbol occupies x 0..235 of logo.png
+const calm=document.getElementById('calm');
+// big rotating S symbol behind the calm field (background motion #6)
+const symA=document.getElementById('symA');
+const symScale=1500/SYM_W; Object.assign(symA.style,{width:SYM_W*symScale+'px',height:LOGO_H*symScale+'px',left:(540-SYM_W*symScale/2)+'px',top:(1000-LOGO_H*symScale/2)+'px',backgroundSize:(LOGO_W*symScale)+'px auto'});
+// mask reveal through the S symbol (transition §4c #5)
+const M={s:0};
+function setMask(){ if(M.s>=1){calm.style.webkitMaskImage='none';calm.style.maskImage='none';return;}
+  const k=Math.max(.001,M.s*14), w=LOGO_W*k, cx=540, cy=1000, sx=cx-(SYM_W*k)/2, sy=cy-(LOGO_H*k)/2;
+  const v=`url(../input/brand/logo.png)`; calm.style.webkitMaskImage=v; calm.style.maskImage=v;
+  calm.style.webkitMaskRepeat=calm.style.maskRepeat='no-repeat';
+  calm.style.webkitMaskSize=calm.style.maskSize=w+'px auto';
+  calm.style.webkitMaskPosition=calm.style.maskPosition=sx+'px '+sy+'px'; }
+setMask();
+// hook: beat discs snap (lub-dub), number thumps
+tl.fromTo('#d3',{scale:.82},{scale:1.08,duration:.08,ease:'power4.out'},0.05).to('#d3',{scale:.95,duration:.14},0.13)
+  .to('#d3',{scale:1.03,duration:.07},0.3).to('#d3',{scale:.9,duration:.3},0.37);
+tl.fromTo('#d2',{scale:.9},{scale:1.04,duration:.1,ease:'power4.out'},0.08).to('#d2',{scale:.97,duration:.3},0.18);
+tl.fromTo('#big',{scale:1},{scale:1.05,duration:.08,ease:'power4.out'},0.05).to('#big',{scale:1,duration:.16},0.13)
+  .to('#big',{scale:1.025,duration:.07},0.3).to('#big',{scale:1,duration:.2},0.37);
+tl.fromTo('#rp',{scale:0,rotation:-30},{scale:1,rotation:-8,duration:.3,ease:'back.out(2.5)'},0);
+tl.set(['#temi','#sticker','#chip','#cap'],{opacity:0},0);
+// TURN: Temi pops up, mint pours out through the sigap S
+tl.fromTo('#temi',{opacity:0,y:300,scale:.7},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(1.8)'},0.55);
+tl.to(M,{s:1,duration:.55,ease:'power3.in',onUpdate:setMask},0.6);
+tl.fromTo('#ghost',{y:80},{y:0,duration:.6,ease:'power3.out'},0.7);
+tl.fromTo('#chip',{opacity:0,scale:.3,rotation:-20},{opacity:1,scale:1,rotation:6,duration:.35,ease:'back.out(2.2)'},0.85);
+tl.fromTo('#sticker',{opacity:0,scale:.4,rotation:-14},{opacity:1,scale:1,rotation:-4,duration:.35,ease:'back.out(2)',transformOrigin:'40% 100%'},0.8);
+tl.to('#cap',{opacity:1,duration:.1},1.0);
+tl.fromTo('#symA',{rotation:0},{rotation:12,duration:2.4,ease:'none'},0.6);
+tl.to({},{duration:DURATION-tl.duration()});
+window.OPENER={W:1080,H:1920,DURATION,tl,ready:false,seek:t=>tl.seek(t,false)};
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{window.OPENER.ready=true;});
+</script>
+</body>
+</html>

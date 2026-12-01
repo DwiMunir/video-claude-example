@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<!-- Style preview B "Struk Deg-degan" — bang-motion (MIT). Key frame: hook receipt (t≈0.3) → turn slip "Tenang, cukup chat Temi" (t=1.2) -->
+<head>
+<meta charset="utf-8">
+<title>Temi · opsi B · Struk Deg-degan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Martian+Mono:wght@400;500;700&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--navy:#102A56;--ink:#0B1E3F;--green:#079C78;--mint:#E3F6EF;--paper:#F6F2E9;--blue:#1B64D0;--purple:#8E3CE8;--teal:#5DE9DE}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.layer{position:absolute;inset:0}
+/* tense: navy counter under a hard spotlight + blue halftone (riso spot 1) */
+#tense{background:radial-gradient(52% 32% at 50% 40%,#24457F 0%,#132F5E 45%,#0A1A38 100%)}
+.dots{position:absolute;inset:0;background-size:22px 22px}
+#tense .dots{background-image:radial-gradient(circle,rgba(27,100,208,.55) 30%,transparent 33%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 45%,#000 100%)}
+/* calm: mint riso paper, green + navy halftone misregistered */
+#calm{background:linear-gradient(170deg,#F3FBF6,var(--mint) 60%,#D6F0E4);clip-path:inset(100% 0 0 0)}
+#calm .d1{background-image:radial-gradient(circle,rgba(7,156,120,.42) 30%,transparent 33%);-webkit-mask-image:radial-gradient(70% 45% at 100% 100%,#000,transparent)}
+#calm .d2{background-image:radial-gradient(circle,rgba(16,42,86,.20) 30%,transparent 33%);transform:translate(5px,4px);-webkit-mask-image:radial-gradient(60% 40% at 0% 0%,#000,transparent)}
+#paperTex{position:absolute;inset:-40px;filter:url(#paper);opacity:.22;mix-blend-mode:multiply;pointer-events:none}
+/* printer slot */
+#slot{position:absolute;left:100px;top:236px;width:880px;height:44px;border-radius:22px;background:linear-gradient(180deg,#050C1C,#13284F);box-shadow:0 4px 0 rgba(255,255,255,.08)}
+/* receipt */
+#rc{position:absolute;left:140px;top:254px;width:800px;transform-origin:50% 0}
+#rc .paper{position:relative;background:var(--paper);padding:80px 64px 90px;font-family:'Martian Mono',monospace;color:var(--navy);
+  box-shadow:0 30px 60px rgba(0,0,0,.35);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/36px 100%}
+#rc .hd{font:500 30px 'Martian Mono';letter-spacing:2px;text-align:center;opacity:.75}
+#rc .rule{height:0;border-top:4px dashed rgba(16,42,86,.35);margin:30px 0}
+#rc .row{display:flex;justify-content:space-between;font:400 32px 'Martian Mono';opacity:.62;margin:22px 0}
+#rc .tot{font:500 32px 'Martian Mono';letter-spacing:3px;margin-top:6px}
+#rc .num{font:700 118px/1.05 'Martian Mono';letter-spacing:-6px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:8px}
+#rc .num small{font-size:52px;letter-spacing:-1px;margin-right:6px}
+#rc .per{font:500 40px 'Martian Mono';margin-top:6px}
+#rc .src{font:400 30px/1.35 'Martian Mono';opacity:.6;margin-top:34px}
+/* slip bubble (turn) */
+#slip{position:absolute;left:150px;top:560px;width:840px;transform:rotate(2deg);transform-origin:10% 100%}
+#slip .paper{background:#FFFDF7;padding:52px 60px 74px;box-shadow:0 24px 50px rgba(16,42,86,.18);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/32px 100%}
+#slip .t1{font:italic 600 118px/1 Fraunces;color:var(--navy);letter-spacing:-2px;text-shadow:4px 3px 0 rgba(93,233,222,.55)}
+#slip .t2{font:500 84px/1.12 Fraunces;color:var(--navy);margin-top:12px}
+#slip .t2 .k{position:relative;display:inline-block;color:var(--green);margin-left:26px}
+#slip .t2 .k svg{position:absolute;left:-30px;top:-14px;width:calc(100% + 60px);height:calc(100% + 30px);overflow:visible}
+#slip .tail{position:absolute;left:260px;bottom:-30px;width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-top:56px solid #FFFDF7}
+/* mascot */
+#temi{position:absolute;left:330px;top:900px;width:300px;transform-origin:50% 100%}
+#temi img{width:100%;display:block}
+#shadow{position:absolute;left:360px;top:1238px;width:240px;height:34px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,42,86,.28),transparent)}
+#stamp{position:absolute;left:120px;top:1000px;width:300px;height:150px;border:6px solid var(--green);border-radius:18px;transform:rotate(-8deg);
+  display:flex;align-items:center;justify-content:center;font:700 44px 'Martian Mono';color:var(--green);letter-spacing:4px;opacity:.85;mix-blend-mode:multiply}
+/* caption mock */
+#cap{position:absolute;left:7%;right:7%;top:68%;transform:translateY(-50%);text-align:center;font:700 74px/1.12 'Martian Mono'}
+#cap span{display:inline-block;margin:0 18px;color:#fff;-webkit-text-stroke:4.5px #102A56;paint-order:stroke fill;text-shadow:0 4px 9px rgba(0,0,0,.4);letter-spacing:-2px}
+#cap span.on{color:#9BF2C9;transform:scale(1.06)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="layer" id="tense"><div class="dots"></div></div>
+  <div class="layer" id="calm"><div class="dots d1"></div><div class="dots d2"></div></div>
+  <div id="slot"></div>
+  <div id="rc"><div class="paper">
+    <div class="hd">STRUK · PAYLATER</div>
+    <div class="rule"></div>
+    <div class="row"><span>jenis</span><span>paylater</span></div>
+    <div class="row"><span>hitungan</span><span>rata-rata/akun</span></div>
+    <div class="row"><span>periode</span><span>06/2026</span></div>
+    <div class="rule"></div>
+    <div class="tot">TOTAL</div>
+    <div class="num"><small>Rp</small>940.000</div>
+    <div class="per">/ akun</div>
+    <div class="src">Sumber: OJK · paylater<br>perbankan · Juni 2026</div>
+  </div></div>
+    <div id="shadow"></div>
+  <div id="temi"><img src="../assets/img/temi-cutout.png" alt=""></div>
+  <div id="slip"><div class="paper">
+    <div class="t1">Tenang,</div>
+    <div class="t2">cukup chat <span class="k">Temi<svg viewBox="0 0 200 100" preserveAspectRatio="none"><path id="circ" d="M18 60 C 10 22, 120 4, 180 28 C 205 40, 196 82, 120 92 C 60 99, 8 86, 16 52 C 20 36, 50 20, 92 16" fill="none" stroke="#079C78" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></div>
+  </div><div class="tail"></div></div>
+  <div id="cap"><span>cukup</span><span>chat</span><span class="on">Temi</span></div>
+  <div id="paperTex"></div>
+</div>
+<script>
+const DURATION=3, tl=gsap.timeline({paused:true});
+const circ=document.getElementById('circ'); const L=circ.getTotalLength(); circ.style.strokeDasharray=L;
+// hook: receipt feeds out with a heartbeat stutter
+tl.fromTo('#rc',{y:-120},{y:-40,duration:.12,ease:'power3.out'},0).to('#rc',{y:-30,duration:.1},0.12)
+  .to('#rc',{y:0,duration:.12,ease:'power3.out'},0.3).to('#rc',{y:6,duration:.2},0.42);
+tl.set(['#temi','#slip','#cap','#shadow'],{opacity:0},0);
+// TURN: printer stops, receipt is clipped aside (value intact), mint paper is pulled up from the bottom
+tl.to('#calm',{clipPath:'inset(0% 0 0 0)',duration:.5,ease:'power3.inOut'},0.55);
+tl.to('#slot',{y:-300,duration:.4,ease:'power2.in'},0.55);
+tl.to('#rc',{left:30,top:200,scale:.46,rotation:-6,duration:.55,ease:'power3.inOut'},0.58);
+tl.fromTo('#temi',{opacity:0,y:200},{opacity:1,y:0,duration:.5,ease:'back.out(1.5)'},0.7);
+tl.to('#shadow',{opacity:1,duration:.3},0.85);
+tl.fromTo('#slip',{opacity:0,y:-60,clipPath:'inset(0 0 100% 0)'},{opacity:1,y:0,clipPath:'inset(0 0 -20% 0)',duration:.4,ease:'steps(8)'},0.8);
+tl.fromTo(circ,{strokeDashoffset:L},{strokeDashoffset:0,duration:.25,ease:'power1.inOut'},1.05);
+tl.to('#cap',{opacity:1,duration:.12},1.0);
+tl.to('#paperTex',{opacity:.16,duration:.2},0.8);
+tl.to({},{duration:DURATION-tl.duration()});
+window.OPENER={W:1080,H:1920,DURATION,tl,ready:false,seek:t=>tl.seek(t,false)};
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{window.OPENER.ready=true;});
+</script>
+</body>
+</html>

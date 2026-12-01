@@ -12,17 +12,18 @@
     "brief": "approved",
     "research": "approved",
     "hook": "approved",
-    "script": "pending",
-    "style": "pending",
+    "script": "approved",
+    "style": "approved",
     "storyboard": "pending",
     "assets": "pending",
     "scenes": "pending",
     "assembly": "pending",
-    "qa": "pending"
+    "qa": "pending",
+    "voice": "approved"
   },
   "voice": {
-    "voiceId": null,
-    "voiceName": null,
+    "voiceId": "j0oas5XKKWRAofEDSB4S",
+    "voiceName": "Temi V2",
     "model": "eleven_multilingual_v2",
     "settings": {
       "stability": 0.45,
@@ -33,19 +34,20 @@
     "speed": 1
   },
   "music": {
-    "source": null,
+    "source": "eleven-music",
     "file": null,
     "volume": 0.22,
     "duckTo": 0.08
   },
   "captions": {
     "enabled": true,
-    "maxWords": 4,
+    "maxWords": 3,
     "position": "lower",
-    "fontFamily": null,
-    "color": "#FFFFFF",
-    "highlight": null,
-    "stroke": "#000000"
+    "fontFamily": "Big Shoulders Display",
+    "color": "#102A56",
+    "highlight": "#8E3CE8",
+    "stroke": "#FFFFFF",
+    "uppercase": true
   },
   "decisions": [
     {
@@ -67,6 +69,21 @@
       "date": "2026-12-01",
       "gate": "hook",
       "decision": "Hook #1 \"Hampir sejuta\" (31/35); hook #3 line used as follow-up; mandatory line at ~6–8s"
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "script",
+      "decision": "Script approved (67 words, ~28.3s). CTA VO spoken \"sigap dot a i\"; caption must display \"sigap.ai\" (captionOverride on s08)."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "voice",
+      "decision": "VO voice: Temi V2 (j0oas5XKKWRAofEDSB4S, user account voice) after 4 hook samples (Temi V2/V1, Maya, Senandika)"
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "style",
+      "decision": "Style C \"Sinyal Pop\" (user chose over ★B). Music: Eleven Music. Official WhatsApp & Telegram logos approved for channel chip (no WA UI copy)."
     }
   ],
   "goal": "Launch marketing video for Temi (teman kelola keuangan) — unique & engaging; CTA sigap.ai",
@@ -91,5 +108,6 @@
     "vo": "Hampir sejuta. Itu rata-rata utang paylater per akun.",
     "onScreen": "Rp940 ribu / akun",
     "source": "Sumber: OJK · paylater perbankan · Juni 2026"
-  }
+  },
+  "style": "C Sinyal Pop"
 }

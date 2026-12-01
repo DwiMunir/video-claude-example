@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<!-- Style preview A "Detak ke Napas" — bang-motion (MIT). Key frame: hook (t≈0.3) → turn "Tenang, cukup chat Temi" (t=1.2) -->
+<head>
+<meta charset="utf-8">
+<title>Temi · opsi A · Detak ke Napas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=block" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root{--navy:#102A56;--deep:#071530;--green:#079C78;--mint:#E3F6EF;--bubble:#D9FDD3;--blue:#1B64D0;--purple:#8E3CE8;--teal:#5DE9DE;--cyan:#BBF7F5}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--deep)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif}
+.layer{position:absolute;inset:0}
+/* tense surface: duotone navy + purple heartbeat glow (grainy gradient) */
+#tense{background:radial-gradient(60% 34% at 50% 44%,rgba(142,60,232,.55),rgba(27,100,208,.22) 48%,transparent 72%),linear-gradient(180deg,#050F26 0%,var(--navy) 55%,#0A1C40 100%)}
+#beat{position:absolute;left:50%;top:44%;width:980px;height:980px;margin:-490px 0 0 -490px;border-radius:50%;
+  background:radial-gradient(circle,rgba(160,90,255,.34),rgba(27,100,208,.12) 45%,transparent 68%);filter:blur(10px)}
+.ring{position:absolute;left:50%;top:44%;border-radius:50%;border:2px solid rgba(187,247,245,.16)}
+/* calm surface: mint mesh + teal/green blobs */
+#calm{background:linear-gradient(180deg,#F2FBF7 0%,var(--mint) 55%,#D3F1E6 100%);clip-path:circle(0px at 540px 1000px)}
+#calm i{position:absolute;border-radius:50%}
+#calm .b1{left:-300px;top:-260px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(93,233,222,.40),transparent 66%)}
+#calm .b2{left:380px;top:820px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(7,156,120,.22),transparent 66%)}
+#calm .b3{left:-200px;top:1180px;width:900px;height:900px;background:radial-gradient(circle,rgba(142,60,232,.10),transparent 66%)}
+#grain{position:absolute;inset:-60px;filter:url(#g);opacity:.2;mix-blend-mode:overlay;pointer-events:none}
+/* checkout card — glass */
+#card{position:absolute;left:90px;top:560px;width:900px;height:520px;border-radius:56px;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),rgba(7,21,48,.45);
+  border:2px solid rgba(255,255,255,.22);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 40px 90px rgba(0,0,0,.45);
+  backdrop-filter:blur(18px);transform-origin:0 0}
+#card .lbl{position:absolute;left:64px;top:58px;font:600 40px Inter;color:rgba(227,246,239,.78)}
+#card .num{position:absolute;left:58px;top:150px;font:600 136px/1 Unbounded;color:#fff;letter-spacing:-5px;font-variant-numeric:tabular-nums;white-space:nowrap;
+  text-shadow:0 6px 30px rgba(0,0,0,.35)}
+#card .num small{font-size:64px;letter-spacing:-1px;margin-right:10px;vertical-align:0.62em}
+#card .per{position:absolute;left:64px;top:340px;font:500 48px Unbounded;color:var(--cyan)}
+#card .src{position:absolute;left:64px;top:430px;font:500 30px Inter;color:rgba(227,246,239,.6)}
+/* mascot */
+#temi{position:absolute;left:350px;top:770px;width:380px;transform-origin:50% 100%}
+#temi img{width:100%;display:block;filter:drop-shadow(0 30px 40px rgba(16,42,86,.28))}
+#halo{position:absolute;left:290px;top:740px;width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(93,233,222,.55),rgba(93,233,222,0) 64%)}
+#shadow{position:absolute;left:410px;top:1200px;width:280px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(16,42,86,.25),transparent)}
+/* turn bubble */
+#bub{position:absolute;left:110px;top:520px;width:860px;padding:44px 56px 50px;border-radius:52px 52px 52px 14px;background:#fff;
+  box-shadow:0 30px 70px rgba(16,42,86,.18),inset 0 -6px 0 rgba(7,156,120,.10)}
+#bub .who{display:flex;align-items:center;gap:16px;font:700 32px Inter;color:var(--green);margin-bottom:14px}
+#bub .who b{width:18px;height:18px;border-radius:50%;background:var(--green)}
+#bub .line{font:500 80px/1.08 Unbounded;color:var(--navy);letter-spacing:-2px}
+#bub .line em{font-style:normal;color:var(--green)}
+#bub:after{content:"";position:absolute;left:300px;bottom:-26px;width:60px;height:60px;background:#fff;border-radius:0 0 18px 0;transform:rotate(45deg) skew(8deg,8deg)}
+/* caption mock (Remotion: top 68%, size 7.2% of width, stroke 6%) */
+#cap{position:absolute;left:7%;right:7%;top:68%;transform:translateY(-50%);text-align:center;font:800 78px/1.12 Inter}
+#cap span{display:inline-block;margin:0 10px;color:#fff;-webkit-text-stroke:4.7px #071530;paint-order:stroke fill;text-shadow:0 4px 9px rgba(0,0,0,.45)}
+#cap span.on{color:var(--teal);transform:scale(1.06)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="layer" id="tense"><div id="beat"></div></div>
+  <div class="layer" id="calm"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div id="halo"></div><div id="shadow"></div>
+  <div id="card"><div class="lbl">Rata-rata utang paylater</div>
+    <div class="num"><small>Rp</small><span id="n">940.000</span></div>
+    <div class="per">/ akun</div>
+    <div class="src">Sumber: OJK · paylater perbankan · Juni 2026</div></div>
+  <div id="temi"><img src="../assets/img/temi-cutout.png" alt=""></div>
+  <div id="bub"><div class="who"><b></b>Temi</div><div class="line">Tenang,<br>cukup chat <em>Temi</em></div></div>
+  <div id="cap"><span>cukup</span><span>chat</span><span class="on">Temi</span></div>
+  <div id="grain"></div>
+</div>
+<script>
+const DURATION=3, tl=gsap.timeline({paused:true});
+// rings (deterministic)
+const tense=document.getElementById('tense');
+for(let i=0;i<4;i++){const r=document.createElement('div');r.className='ring';const s=560+i*220;Object.assign(r.style,{width:s+'px',height:s+'px',margin:(-s/2)+'px 0 0 '+(-s/2)+'px'});tense.appendChild(r);}
+// heartbeat lub-dub on card + glow (0–0.9s)
+tl.fromTo('#beat',{scale:.9,opacity:.7},{scale:1.08,opacity:1,duration:.12,ease:'power2.out'},0.05)
+  .to('#beat',{scale:.95,opacity:.8,duration:.18},0.17)
+  .to('#beat',{scale:1.04,opacity:.95,duration:.1},0.35)
+  .to('#beat',{scale:.92,opacity:.75,duration:.3},0.45);
+tl.fromTo('#card',{scale:1},{scale:1.045,duration:.12,ease:'power2.out'},0.05).to('#card',{scale:1,duration:.18},0.17)
+  .to('#card',{scale:1.02,duration:.1},0.35).to('#card',{scale:1,duration:.25},0.45);
+tl.fromTo('.ring',{scale:.85,opacity:1},{scale:1.25,opacity:0,duration:.9,stagger:.08,ease:'power1.out'},0.05);
+// initial calm hidden
+tl.set(['#temi','#halo','#shadow','#bub','#cap'],{opacity:0},0);
+tl.set('#temi',{y:260},0);
+// TURN: Temi rises, mint breath expands from her (mascot-triggered surface change)
+tl.to('#temi',{opacity:1,y:0,duration:.55,ease:'back.out(1.4)'},0.55);
+tl.to('#calm',{clipPath:'circle(1500px at 540px 1000px)',duration:.6,ease:'power2.inOut'},0.62);
+tl.to('#grain',{opacity:.1,mixBlendMode:'multiply',duration:.3},0.8);
+tl.to(['#halo','#shadow'],{opacity:1,duration:.4},0.75);
+// card shrinks to corner, value unchanged, becomes navy chip
+tl.to('#card',{left:64,top:226,scale:.5,duration:.55,ease:'power3.inOut'},0.6);
+tl.to('#card',{background:'linear-gradient(160deg,#16356B,#102A56)',borderColor:'rgba(187,247,245,.35)',duration:.3},0.8);
+tl.fromTo('#bub',{opacity:0,y:40,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:'back.out(1.6)',transformOrigin:'20% 100%'},0.85);
+tl.to('#cap',{opacity:1,duration:.15},1.0);
+// Temi idle breath (60 bpm)
+tl.to('#temi',{y:-14,duration:.9,ease:'sine.inOut',yoyo:true,repeat:1},1.15);
+tl.to({},{duration:DURATION-tl.duration()});
+window.OPENER={W:1080,H:1920,DURATION,tl,ready:false,seek:t=>tl.seek(t,false)};
+Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>{window.OPENER.ready=true;});
+</script>
+</body>
+</html>

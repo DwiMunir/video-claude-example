@@ -13,7 +13,7 @@ Narator memakai VO ElevenLabs dan menyapa penonton dengan "kamu". Temi "bicara" 
 | s05 | 14,6–18,0 | rehook | Penasaran uangmu paling banyak lari ke mana? Temi tunjukin. | `Uangku ke mana aja?` → bar kategori: Makan · Jajan · Transport (yang terbesar menyala) · Temi: `Paling banyak ke makan, nih.` | Re-hook di ±49 %. Koin atau uang kecil "lari" ke luar frame, lalu ditarik masuk ke tiga bar kategori yang tumbuh. Bar terbesar menyala dan Temi menunjuknya. Bar tanpa angka rupiah. |
 | s06 | 18,0–22,0 | proof | Pengin jajan? Tinggal tanya, berapa yang aman dipakai sampai gajian. | Bubble user: `masih aman jajan nggak?` · Temi: `Aku hitungin yang aman dipakai sampai gajian, ya.` · gauge berlabel `aman sampai gajian` | Ikon es kopi atau boba muncul dengan gaya jenaka. Bubble pertanyaan masuk, Temi membalas, lalu gauge/progress bar terisi sampai zona hijau. Tidak ada angka besar. Visual ini adalah estimasi, bukan janji. |
 | s07 | 22,2–25,8 | payoff | Deg-degan boleh… panik jangan. Tenang, cukup chat Temi. | **Deg-degan boleh. Panik jangan.** → `Tenang, cukup chat Temi` | Payoff hook: kartu `Rp940 ribu / akun` dari s01 muncul lagi kecil di belakang. **Nilainya tidak berubah dan tidak mengecil**, jadi tidak tersirat Temi mengurangi utang. Temi melambai di depan. Denyut "deg-degan" dari s01 kembali sekali lalu melambat jadi tenang. |
-| s08 | 25,9–28,3 (+ hening ±1,7 dtk sampai 30,0) | cta | Coba gratis di sigap titik a i. | **Coba gratis di sigap.ai** · logo sigap.ai · maskot Temi | End card: logo gradien teal → biru → ungu, maskot Temi idle, URL besar. Sisa ±1,7 dtk tanpa VO (musik saja), end card tetap tampil. |
+| s08 | 25,9–28,3 (+ hening ±1,7 dtk sampai 30,0) | cta | Coba gratis di sigap dot a i. | **Coba gratis di sigap.ai** · logo sigap.ai · maskot Temi | End card: logo gradien teal → biru → ungu, maskot Temi idle, URL besar. Sisa ±1,7 dtk tanpa VO (musik saja), end card tetap tampil. |
 
 **Janji hook dibayar di mana:** s01 memunculkan pertanyaan "terus aku harus gimana sama angka ini?". s03 memberi jawaban emosional (tenang, ada Temi), s04–s06 menunjukkan caranya, dan s07 menutup secara eksplisit dengan merujuk ke angka tadi ("Deg-degan boleh… panik jangan") sambil kartu Rp940 ribu muncul lagi.
 
@@ -26,13 +26,13 @@ Narator memakai VO ElevenLabs dan menyapa penonton dengan "kamu". Temi "bicara" 
 Hanya **satu** angka pasar yang tampil di layar (Rp940 ribu). Statistik disebut "akun", tidak pernah "orang".
 
 ## Total
-- **Jumlah kata VO:** 67 (dihitung sesuai ucapan; "sigap titik a i" = 4 kata)
+- **Jumlah kata VO:** 67 (dihitung sesuai ucapan; "sigap dot a i" = 4 kata)
 - **Estimasi durasi VO:** ±28,3 dtk (±2,4 kata/dtk + jeda di "…"), ditambah ±1,7 dtk hening untuk end card, total **30 dtk**
 - Pertanyaan ke penonton: s05 (±15 dtk) dan s06 (±18 dtk). Re-hook di s05 (±49 %).
 
 ## Catatan delivery ElevenLabs
 - "…" pada s02, s03, dan s07 adalah jeda yang disengaja. s03 sebaiknya diucapkan pelan dan lega.
-- "sigap titik a i" ditulis fonetis supaya TTS tidak membaca "dot ai" atau "sigapai". **Caption harus di-override menjadi "sigap.ai"** (lihat catatan untuk producer).
+- "sigap dot a i" ditulis fonetis supaya TTS tidak membaca "dot ai" atau "sigapai". **Caption harus di-override menjadi "sigap.ai"** (lihat catatan untuk producer).
 - "paylater", "voice note", "WhatsApp", "Telegram", dan "download" sengaja dibiarkan dalam bahasa Inggris karena memang begitu diucapkan audiens. Cek pelafalan "paylater" (pei-lei-ter) saat uji TTS.
 
 ## Kepatuhan
