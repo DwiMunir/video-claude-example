@@ -17,8 +17,8 @@
     "storyboard": "approved",
     "assets": "approved",
     "scenes": "approved",
-    "assembly": "pending",
-    "qa": "pending",
+    "assembly": "approved",
+    "qa": "approved",
     "voice": "approved"
   },
   "voice": {
@@ -153,6 +153,11 @@
       "date": "2026-12-01",
       "gate": "qa",
       "decision": "QA FIX: caption colour override added for blue s05 (17.0–20.7) and teal s08 field; Temi/bars/corner card layout fixes sent to motion-builder; encode switched to yuv420p + 48 kHz."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "qa",
+      "decision": "Re-check after fixes: SHIP. Final out/2026-12-01-temi-launch-9x16.mp4 (35.1 s, 1080x1920, yuv420p, 48 kHz, -13.4 LUFS)."
     }
   ],
   "goal": "Launch marketing video for Temi (teman kelola keuangan) — unique & engaging; CTA sigap.ai",
@@ -179,5 +184,7 @@
     "source": "Sumber: OJK · paylater perbankan · Juni 2026"
   },
   "style": "C Sinyal Pop",
-  "sfxSource": "elevenlabs-sound-effects"
+  "sfxSource": "elevenlabs-sound-effects",
+  "coverFrameSec": 4,
+  "finalDurationSec": 35.1
 }

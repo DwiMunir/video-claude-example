@@ -58,7 +58,7 @@ html,body{width:100%;height:100%;background:#07152F;overflow:hidden}
 /* ---------- sticker family: 7px navy outline + 14px solid offset ---------- */
 .bub{position:absolute;background:#fff;border:7px solid var(--navy);border-radius:44px;box-shadow:14px 14px 0 var(--navy)}
 .tail{position:absolute;width:64px;height:64px;background:inherit;border-right:7px solid var(--navy);border-bottom:7px solid var(--navy)}
-#bubble{left:80px;top:384px;width:920px;height:300px;padding:36px 52px;font:800 116px/104px 'Big Shoulders Display';color:var(--navy);letter-spacing:-.5px}
+#bubble{left:80px;top:440px;width:920px;height:260px;padding:26px 52px;font:800 108px/98px 'Big Shoulders Display';color:var(--navy);letter-spacing:-.5px}
 #bubble .tail{left:380px;bottom:-38px;transform:rotate(45deg)}
 #bubble em{font-style:normal;color:var(--purple)}
 #bubble .w{display:inline-block}
@@ -66,7 +66,7 @@ html,body{width:100%;height:100%;background:#07152F;overflow:hidden}
 #dots i{width:42px;height:42px;border-radius:50%;background:var(--navy);display:block}
 
 /* ---------- s04 chat (brand-styled; NOT WhatsApp UI) ---------- */
-#panel{left:60px;top:360px;width:960px;height:830px;background:#fff;border:7px solid var(--navy);border-radius:52px;box-shadow:14px 14px 0 var(--navy)}
+#panel{left:60px;top:340px;width:960px;height:800px;background:#fff;border:7px solid var(--navy);border-radius:52px;box-shadow:14px 14px 0 var(--navy)}
 .cb{position:absolute;font:600 46px/1.2 Inter,sans-serif;color:var(--navy);border:5px solid var(--navy);padding:22px 32px;white-space:nowrap}
 .cb.me{background:var(--mint);border-radius:36px 36px 8px 36px}
 .cb.temi{background:#fff;border-radius:36px 36px 36px 8px;box-shadow:8px 8px 0 var(--purple)}
@@ -125,7 +125,7 @@ html,body{width:100%;height:100%;background:#07152F;overflow:hidden}
 
 /* ---------- screen layer (outside the camera rig) ---------- */
 #hud{position:absolute;inset:0;pointer-events:none}
-#stat{left:560px;top:236px;padding:16px 30px 16px;background:var(--navy);border:5px solid #fff;border-radius:24px;box-shadow:9px 9px 0 var(--purple);white-space:nowrap}
+#stat{right:64px;top:236px;padding:12px 28px 12px;background:var(--navy);border:5px solid #fff;border-radius:24px;box-shadow:9px 9px 0 var(--purple);white-space:nowrap}
 #stat .v{font:800 72px/1 'Big Shoulders Display';color:#fff;letter-spacing:.5px}
 #stat .s{font:500 30px/1.2 Inter,sans-serif;color:var(--ink2);opacity:.95;margin-top:6px}
 #src{left:0;width:1080px;top:1140px;text-align:center;font:600 34px/40px Inter,sans-serif;color:var(--ink2);opacity:.92}
@@ -499,18 +499,18 @@ tl.set(MASK,{on:0},T3+.35);   // full mint by T3+.35
 camSet(T3,{fx:540,fy:960,z:.96});
 cam(T3,.24,{fy:1150,z:1.25},'power2.out');                         // camera born low
 cam(T3+.26,.84,{fy:960,z:1.0},'power3.out');                       // tilt up with Temi, settle home ~7.6
-cam(T3+1.12,.75,{z:1.035},'sine.inOut');
+cam(T3+1.12,.75,{z:1.03},'sine.inOut');
 tl.set(['#avatars','#kamu','#poster'],{autoAlpha:0},T3+.02);   // hard cut on the music pop: s02 stickers + text gone, mint S takes the frame
         // carried away on the outgoing navy layer
 tl.set('#ghostWrap',{autoAlpha:1},T3+.08);
 tl.fromTo('#ghost',{x:-260},{x:0,duration:.9,ease:'power4.out',immediateRender:false},T3+.08);
 blurTween('#ghost',T3+.08,40,0,.7,{ease:'power4.out',...H});
 tl.set(temi,{autoAlpha:1},T3+.1);
-tl.fromTo(TM,{x:540,y:1900,s:.66},{y:1195,duration:.8,ease:'back.out(1.6)',immediateRender:false},T3+.1);
+tl.fromTo(TM,{x:540,y:1900,s:.66},{y:1172,duration:.8,ease:'back.out(1.6)',immediateRender:false},T3+.1);
 tl.fromTo(TM,{wave:0},{wave:.6,duration:.2,immediateRender:false},T3+.3).to(TM,{wave:0,duration:.4},T3+.95);   // hello flutter
 /* typing bubble in the pause, resolves on "cukup" */
 tl.set($$('#btext .w'),{autoAlpha:0},0);
-slap('#bubble',9.22,{rot:-4,origin:'40% 100%'});   // typing dots in the "Tenang…" tail
+slap('#bubble',9.22,{rot:-2,origin:'40% 100%'});   // typing dots in the "Tenang…" tail
 tl.to('#dots i',{scale:0,duration:.16,ease:'back.in(2)',stagger:.03},W('cukup')-.06);
 tl.set('#dots',{autoAlpha:0},W('cukup')+.12);
 const bw=$$('#btext .w');
@@ -520,21 +520,21 @@ const X3=10.80;   // "Temi." ends 10.72, "Ketik" 11.06
 exitTo('#bubble',X3,{y:-420,dur:.36});
 exitTo('#stat',X3,{x:520,y:-120,rot:12,dur:.4});
 tl.to('#ghost',{y:260,opacity:0,duration:.42,ease:'power2.in'},X3);
-tl.to(TM,{x:190,y:1195,s:.42,duration:.55,ease:'power3.inOut'},X3);
+tl.to(TM,{x:160,y:1150,s:.38,duration:.55,ease:'power3.inOut'},X3);   // bottom-left, off-frame during the chat close-ups
 
 /* ---------- s04 · "Ketik atau voice note, pakai bahasa sehari-hari. Langsung di WhatsApp atau Telegram, tanpa download." ---------- */
 slap('#panel',X3+.16,{rot:-3,spin:-10,dur:.45});
 cam(X3+.1,.5,{fx:690,fy:680,z:1.3},'power2.inOut');                 // inside-the-chat MCU
 slap('#u1',W('ketik'),{origin:'100% 100%',spin:8});
-cam(W('voice')-.15,.6,{fy:820},'power2.inOut');
+cam(W('voice')-.15,.6,{fy:780},'power2.inOut');
 slap('#vn',W('voice'),{origin:'100% 100%',spin:8});
 tl.fromTo(VN,{a:0},{a:1,duration:.2,immediateRender:false},W('voice')+.1).to(VN,{a:0,duration:.3},W('bahasa')+.3);
-cam(W('bahasa')-.25,.6,{fx:470,fy:960,z:1.26},'power2.inOut');
+cam(W('bahasa')-.25,.6,{fx:470,fy:1000,z:1.26},'power2.inOut');
 slap('#r1',W('bahasa'),{origin:'0% 100%',spin:-8});
 tl.fromTo(TM,{talk:0},{talk:1,duration:.15,immediateRender:false},W('bahasa')).to(TM,{talk:0,duration:.25},W('sehari-hari')+.5);
 tl.fromTo(TM,{hop:0},{hop:1,duration:.14,ease:'power2.out',immediateRender:false},W('bahasa')).to(TM,{hop:0,duration:.3,ease:'bounce.out'},W('bahasa')+.14);
 const LG=W('sehari-hari')+.41;   // check-pop SFX 13.70   // log entry = "otomatis dicatat"
-cam(LG-.05,.45,{fx:640,fy:1020,z:1.18},'power2.inOut');
+cam(LG-.05,.45,{fx:540,fy:1000,z:1.08},'power2.inOut');   // whole panel on-frame
 /* log entry pops OUT of the reply bubble and lands (check-pop LG+.25) */
 tl.set('#log',{autoAlpha:1},LG);
 tl.fromTo('#log',{x:-300,y:-170,scale:.3,rotation:-20},{x:0,y:0,scale:1,rotation:4,duration:.3,ease:'back.out(1.8)',immediateRender:false},LG);
@@ -568,15 +568,15 @@ COINS.forEach((c,i)=>{tl.to(c.el,{x:c.side*(760+i*12),duration:.55,ease:'power2.
 /* bars grow on "Temi"; coins zip back in and get eaten */
 const TB=W('temi',1);
 tl.set('.bar',{autoAlpha:1},TB);
-tl.fromTo('#bMakan',{width:0},{width:1240,duration:.44,ease:'power2.in',immediateRender:false},TB);
-tl.to('#bMakan',{width:1110,duration:.5,ease:'elastic.out(1,.45)'},TB+.44);
-tl.fromTo('#bJajan',{width:0},{width:760,duration:.42,ease:'power3.out',immediateRender:false},TB+.07);
-tl.fromTo('#bTrans',{width:0},{width:520,duration:.42,ease:'power3.out',immediateRender:false},TB+.14);
+tl.fromTo('#bMakan',{width:0},{width:1200,duration:.28,ease:'power2.in',immediateRender:false},TB);
+tl.to('#bMakan',{width:1110,duration:.35,ease:'elastic.out(1,.5)'},TB+.28);
+tl.fromTo('#bJajan',{width:0},{width:760,duration:.28,ease:'power3.out',immediateRender:false},TB+.03);
+tl.fromTo('#bTrans',{width:0},{width:520,duration:.26,ease:'power3.out',immediateRender:false},TB+.06);
 const TIPS=[[960,535],[640,685],[400,835]];
 COINS.forEach((c,i)=>{const [tx,ty]=TIPS[i%3];tl.fromTo(c.el,{x:c.side*900,y:ty-c.y-60,scale:1},{x:tx-c.x,y:ty-c.y,scale:.15,autoAlpha:0,duration:.34,ease:'power2.in',immediateRender:false},TB+.05+i*.025);});
-cam(TB,.44,{fx:690,fy:760,z:1.08},'power2.in');                     // dolly with the bars
-tl.fromTo(CAM,{sh:9},{sh:0,duration:.28,ease:'power2.out',immediateRender:false},TB+.44);   // crash bump
-cam(TB+.56,.4,{fx:540,fy:960,z:1.0},'power2.inOut');
+cam(TB,.28,{z:1.03},'power2.in');                                   // push with the bars (no x-dolly: labels never cropped)
+tl.fromTo(CAM,{sh:9},{sh:0,duration:.28,ease:'power2.out',immediateRender:false},TB+.28);   // crash bump
+cam(TB+.4,.4,{fx:540,fy:960,z:1.0},'power2.inOut');
 slap('#qb2',TB+.22,{rot:-2,origin:'20% 100%'});
 exitTo('#qb1',TB+.18,{x:700,y:0,rot:20,dur:.3});
 /* Temi points on "tunjukin" — Makan lights up */
@@ -591,7 +591,7 @@ STARS.forEach((s,i)=>{tl.set(s.el,{autoAlpha:1},TP+.18);tl.fromTo(s.el,{x:0,y:0,
 const PA=W('pengin')-.21;   // 20.62
 tl.fromTo(PAR,{dx:0},{dx:1700,duration:.46,ease:'power2.in',immediateRender:false},PA);
 blurTween('#train',PA+.05,0,30,.4,{ease:'power2.in',...H});
-tl.to(TM,{x:900,duration:.5,ease:'power3.inOut'},PA+.06);
+tl.to(TM,{x:1500,duration:.3,ease:'power2.in'},PA+.06);   // shoved out of frame by the train
 tl.set(['#f-blue','#train'],{autoAlpha:0},PA+.5);
 
 /* ---------- s06 · "Pengin jajan? Tinggal tanya, berapa yang aman dipakai sampai gajian." ---------- */
@@ -601,11 +601,12 @@ cam(PA+.3,.5,{fx:540,fy:620,z:1.3},'power3.out');                    // close-up
 cam(W('tinggal')-.1,.55,{fy:700,z:1.1},'power2.inOut');
 slap('#u2',W('tinggal'),{origin:'100% 100%',spin:8});
 const B6=W('berapa');
-tl.to('#boba',{x:375,y:160,scale:.5,rotation:8,duration:.5,ease:'power3.inOut'},B6);   // becomes an accessory right of the gauge
+tl.to('#boba',{x:340,y:-90,scale:.45,rotation:8,duration:.5,ease:'power3.inOut'},B6);   // becomes an accessory right of the gauge
 exitTo('#u2',B6,{y:-200,dur:.36});                                         // chat scroll
 slap('#r2',B6+.05,{origin:'100% 100%',spin:-8});
 const G6=W('berapa')+.4;
-cam(G6,.6,{fx:540,fy:840,z:1.15},'power2.inOut');                      // look down to the gauge
+cam(B6,.45,{fx:540,fy:880,z:1.06},'power2.inOut');
+tl.set(TM,{y:1060,s:.34},B6);tl.fromTo(TM,{x:1500},{x:862,duration:.5,ease:'back.out(1.6)',immediateRender:false},B6+.45);   // Temi back, right of the gauge, inside frame                      // look down to the gauge
 slap('#gauge',G6,{rot:0,spin:-8,dur:.45});
 tl.set(GA,{a:-180},0);
 tl.to(GA,{a:-12,duration:W('gajian')-(W('sampai')-.13),ease:'power2.inOut'},W('sampai')-.13);    // sweep into the green zone on "gajian"
@@ -643,12 +644,12 @@ tl.set('#f-calm',{autoAlpha:1},RP+.68);tl.set('#ghostWrap',{autoAlpha:0},RP+.68)
 exitTo('#panik',W('jangan',0)+.62,{y:-300,dur:.32});
 const T7=W('tenang',1);
 tl.set(temi,{autoAlpha:1},T7);
-tl.fromTo(TM,{y:2500},{y:1195,duration:.55,ease:'back.out(1.7)',immediateRender:false},T7);
+tl.fromTo(TM,{y:2500},{y:1172,duration:.55,ease:'back.out(1.7)',immediateRender:false},T7);
 tl.fromTo(TM,{wave:0},{wave:1,duration:.2,immediateRender:false},T7+.2).to(TM,{wave:0,duration:.3},T7+1.6);   // 3 waves
 tl.set(bw,{autoAlpha:0},T7);tl.set('#dots',{autoAlpha:0},T7);
-slap('#bubble',29.314,{rot:-4,origin:'40% 100%'});   // slap SFX 29.314
+slap('#bubble',29.314,{rot:-2,origin:'40% 100%'});   // slap SFX 29.314
 rise(bw,[29.33,29.33,W('chat',1),W('temi',2)]);
-cam(T7+.02,1.3,{fy:1000,z:1.08},'power2.inOut');                          // push to Temi
+cam(T7+.02,1.3,{fy:960,z:1.03},'power2.inOut');   // gentle push: bubble stays clear of the card, Temi above y 1180                          // push to Temi
 
 /* ---------- s08 · CTA "Coba gratis di sigap dot a i." — fields snap teal → blue → white, logo locked ---------- */
 const WE=(w,n=0)=>{let k=0;for(const x of VO.words){if(norm(x[0])===w){if(k===n)return x[2];k++;}}};

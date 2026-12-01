@@ -77,3 +77,13 @@ Passes:
 - First frame: navy + motion, not black ✅.
 - **Cover frame suggestion: 4.0 s** ("Rp940 ribu / akun" + full OJK source label; strongest scroll-stopper). Alternative: **30.4 s** (Temi + "Tenang, cukup chat Temi" bubble, brand-friendly).
 - After the fixes, re-check 17–25 s against the right-rail UI (x > 960, y 900–1500).
+
+---
+## Re-check after fixes (producer, 2026-12-01)
+- Blocking 1 (captions on blue s05): fixed — colorOverride 17.0–20.7 white/navy-stroke/teal highlight; verified at 17.6, 19.0, 20.3 s.
+- Blocking 2 (Temi in caption band s06): fixed — Temi absent 20.7–23.45, re-enters at x≈805–1000, y≤1151; verified at 21.2, 22.5, 24.2, 24.8 s.
+- Blocking 3 (bars cropped s05): fixed — labels fully readable 19.9–20.62; verified at 20.3 s. Crash SFX moved to 19.42.
+- Non-blocking fixed: stat card fully on-frame (right edge ≤1016), bubble/card overlap at rest removed, chat panel above caption band, s08 teal caption override, encode now yuv420p tv-range + 48 kHz (-13.4 LUFS integrated).
+- Remaining non-blocking: captions duplicate on-screen text in a few beats (by design, word captions); transient overlaps only during entrances/camera moves.
+
+**Verdict: SHIP.** Cover frame: 4.0 s (out/cover-4.0s.png); alt 30.4 s.

@@ -157,9 +157,9 @@
   },
   {
     "file": "assets/sfx/sfx-crash-bump.mp3",
-    "at": 19.537,
+    "at": 19.42,
     "volume": 0.35,
-    "note": "s05 bars grow on Temi (19.587); bump lands ~+0.45"
+    "note": "s05 bars crash: visual lands ~19.87 (Makan hits edge); sound onset +0.45"
   },
   {
     "file": "assets/sfx/sfx-whoosh-parade.mp3",
