@@ -3,29 +3,59 @@
   "source": "User creative brief 'GAJIAN KE MANA?' (input/raw.md) — VO lines verbatim; only v4 emotion tags added.",
   "estimatedDurationSec": 30,
   "scenes": [
-    { "id": "s01", "beat": "hook", "voice": "narrator", "estStartSec": 0, "estEndSec": 4,
+    {
+      "id": "s01",
+      "beat": "hook",
+      "estStartSec": 0,
+      "estEndSec": 4,
       "vo": "[excited, shouting] Gajian! [happy] Akhirnya bisa hidup tenang!",
       "onScreen": "GAJIANNN! 💸",
-      "visualIntent": "Fast zoom-in to smartphone salary notification; young adult jumps with joy holding phone; bills & coins pop around; whip pan following the jump." },
-    { "id": "s02", "beat": "problem", "voice": "narrator", "estStartSec": 4, "estEndSec": 8,
+      "visualIntent": "Fast zoom-in to smartphone salary notification; young adult jumps with joy holding phone; bills & coins pop around; whip pan following the jump."
+    },
+    {
+      "id": "s02",
+      "beat": "problem",
+      "estStartSec": 4,
+      "estEndSec": 8,
       "vo": "[confused] Baru lima hari... [shocked] kok saldo udah ikut menghilang?",
       "onScreen": "5 HARI KEMUDIAN...",
-      "visualIntent": "Calendar spins; '5 HARI KEMUDIAN...'; character opens wallet: happy → shock; coffee cup, food packaging, online package, shopping bag, delivery receipt swirl; money sucked into a spending vortex; orbit camera." },
-    { "id": "s03", "beat": "relatable humor (UMKM)", "voice": "narrator", "estStartSec": 8, "estEndSec": 12,
+      "visualIntent": "Calendar spins; '5 HARI KEMUDIAN...'; character opens wallet: happy → shock; coffee cup, food packaging, online package, shopping bag, delivery receipt swirl; money sucked into a spending vortex; orbit camera."
+    },
+    {
+      "id": "s03",
+      "beat": "relatable humor (UMKM)",
+      "estStartSec": 8,
+      "estEndSec": 12,
       "vo": "[curious] Yang punya usaha? [puzzled] Omzet ada, tapi untungnya ke mana?",
       "onScreen": "OMZET ≠ UNTUNG",
-      "visualIntent": "Match cut empty wallet → cash drawer; small shop owner counting money; receipts flood the table, calculator, cash, notebook; numbers (pemasukan/modal/pengeluaran) spin around; owner scratches head; medium shot push-in." },
-    { "id": "s04", "beat": "solution", "voice": "temi", "estStartSec": 12, "estEndSec": 16,
+      "visualIntent": "Match cut empty wallet → cash drawer; small shop owner counting money; receipts flood the table, calculator, cash, notebook; numbers (pemasukan/modal/pengeluaran) spin around; owner scratches head; medium shot push-in."
+    },
+    {
+      "id": "s04",
+      "beat": "solution",
+      "estStartSec": 12,
+      "estEndSec": 16,
       "vo": "[playful] Eits! Duitnya jangan cuma lewat. [cheerful] Catat dulu dong!",
       "onScreen": "KENALAN SAMA TEMI!",
-      "visualIntent": "Everything freezes; teal light; glowing portal opens; official Temi bounces out, confident pose, waves; scattered receipts tidy themselves; low-angle hero shot, dolly-in." },
-    { "id": "s05", "beat": "product demo", "voice": "narrator", "estStartSec": 16, "estEndSec": 24,
+      "visualIntent": "Everything freezes; teal light; glowing portal opens; official Temi bounces out, confident pose, waves; scattered receipts tidy themselves; low-angle hero shot, dolly-in."
+    },
+    {
+      "id": "s05",
+      "beat": "product demo",
+      "estStartSec": 16,
+      "estEndSec": 24,
       "vo": "[upbeat] Tinggal chat, kirim suara, atau foto nota. [confident] Temi bantu catat semuanya!",
       "onScreen": "A: 'Makan siang 35 ribu.' → 'Siap! Pengeluaran Rp35.000 sudah dicatat.' · B: voice note 'Penjualan hari ini satu juta lima ratus ribu.' → tercatat · C: foto nota → terbaca → tercatat",
-      "visualIntent": "Smartphone centre, Temi beside it pointing; three clear demos (chat, voice note, receipt photo) in a chat UI styled like the real product (WhatsApp/Telegram chat as on sigap.ai — brand bubbles, not a copied WA UI); UI slide, bubble pop, phone 3D rotation, push-in, parallax." },
-    { "id": "s06", "beat": "payoff & brand reveal", "voice": "narrator", "estStartSec": 24, "estEndSec": 30,
+      "visualIntent": "Smartphone centre, Temi beside it pointing; three clear demos (chat, voice note, receipt photo) in a chat UI styled like the real product (WhatsApp/Telegram chat as on sigap.ai — brand bubbles, not a copied WA UI); UI slide, bubble pop, phone 3D rotation, push-in, parallax."
+    },
+    {
+      "id": "s06",
+      "beat": "payoff & brand reveal",
+      "estStartSec": 24,
+      "estEndSec": 30,
       "vo": "[warm] Biar uangmu nggak misterius lagi. [proud, smiling] Temi, teman kelola keuanganmu!",
       "onScreen": "UANG LEBIH TERPANTAU. HIDUP LEBIH TENANG. / TEMI — Teman Kelola Keuangan — by Sigap.ai / Mulai sekarang di sigap.ai",
-      "visualIntent": "Phone rotates to centre; chat recap card (Pemasukan / Pengeluaran / Untung, as on sigap.ai 'Otomatis Dicatat') with a simple chart drawing on, then a 'Laporan' PDF arrives in chat (no invented app dashboard); both characters calm & smiling, Temi in the middle points to the logo; brand reveal; pull-back; hold for CTA." }
+      "visualIntent": "Phone rotates to centre; chat recap card (Pemasukan / Pengeluaran / Untung, as on sigap.ai 'Otomatis Dicatat') with a simple chart drawing on, then a 'Laporan' PDF arrives in chat (no invented app dashboard); both characters calm & smiling, Temi in the middle points to the logo; brand reveal; pull-back; hold for CTA."
+    }
   ]
 }

@@ -71,6 +71,11 @@
       "date": "2026-12-01",
       "gate": "voice",
       "decision": "Narrator = Maya (U3dExJoUNcmTY5H6GMuG) after 4 v4 samples (Senandika, Tri, WING, Maya); Temi = Temi V2."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "voice",
+      "decision": "User: all VO in Temi V2 (single voice); narrator Maya dropped."
     }
   ],
   "goal": "Brand awareness & product introduction for Temi (Sigap.ai) — campaign GAJIAN KE MANA?",
@@ -82,25 +87,6 @@
   "audience": "Primary: karyawan, freelancer, individu sulit kontrol pengeluaran. Secondary: UMKM, pedagang.",
   "coreMessage": "Uangmu jangan sampai cuma numpang lewat. Kenali, catat, dan kelola keuanganmu bersama Temi.",
   "cta": "Mulai sekarang di sigap.ai",
-  "voices": {
-    "narrator": {
-      "voiceId": "U3dExJoUNcmTY5H6GMuG",
-      "voiceName": "Maya - Warm, Calm and Soft",
-      "settings": {
-        "stability": 0.3,
-        "similarity_boost": 0.8
-      }
-    },
-    "temi": {
-      "voiceId": "j0oas5XKKWRAofEDSB4S",
-      "voiceName": "Temi V2",
-      "settings": {
-        "stability": 0.35,
-        "similarity_boost": 0.8
-      }
-    }
-  },
-  "voiceGapSec": 0.15,
   "brandAssets": {
     "mascot": "assets/img/temi-cutout.png",
     "layers": [
