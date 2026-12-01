@@ -4,7 +4,7 @@ import type { CaptionStyle, Word } from './types';
 
 type Page = { words: Word[]; start: number; end: number };
 
-const buildPages = (words: Word[], maxWords: number): Page[] => {
+const buildPages = (words: Word[], maxWords: number, hold = 0.6): Page[] => {
   const pages: Page[] = [];
   let cur: Word[] = [];
   const flush = () => { if (cur.length) pages.push({ words: cur, start: cur[0].start, end: cur[cur.length - 1].end }); cur = []; };
@@ -16,7 +16,7 @@ const buildPages = (words: Word[], maxWords: number): Page[] => {
   });
   flush();
   // keep each page on screen until the next one starts (max +0.6s)
-  return pages.map((p, i) => ({ ...p, end: Math.min(pages[i + 1]?.start ?? p.end + 0.6, p.end + 0.6) }));
+  return pages.map((p, i) => ({ ...p, end: Math.min(pages[i + 1]?.start ?? p.end + hold, p.end + hold) }));
 };
 
 const useGoogleFont = (family: string | null, weight: number) => {
@@ -44,7 +44,7 @@ export const Captions: React.FC<{ words: Word[]; offset: number; style: CaptionS
   const { fps, width, height } = useVideoConfig();
   const weight = style.fontWeight ?? 800;
   useGoogleFont(style.fontFamily, weight);
-  const pages = useMemo(() => buildPages(words, style.maxWords || 4), [words, style.maxWords]);
+  const pages = useMemo(() => buildPages(words, style.maxWords || 4, style.holdSec ?? 0.6), [words, style.maxWords, style.holdSec]);
   const t = frame / fps - offset;
   const page = pages.find((p) => t >= p.start - 0.05 && t < p.end);
   if (!page) return null;

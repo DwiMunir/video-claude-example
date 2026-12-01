@@ -30,9 +30,16 @@ export const Final: React.FC<FinalProps> = (p) => {
       if (t > e && t - e < 0.6) duck = Math.max(duck, 1 - (t - e) / 0.6);
     }
     const level = p.musicVolume + (p.duckTo - p.musicVolume) * duck;
-    const fadeIn = Math.min(1, t / 0.8);
+    const fi = p.musicFadeIn ?? 0.8;
+    const fadeIn = fi > 0 ? Math.min(1, t / fi) : 1;
     const fadeOut = Math.min(1, Math.max(0, (total - t) / 1.5));
-    return level * fadeIn * fadeOut;
+    // optional per-range gain (e.g. lift the music during a deliberate VO pause), 0.2 s ramps
+    let gain = 1;
+    for (const r of p.musicGain || []) {
+      const ramp = Math.min(1, Math.max(0, Math.min(t - r.from, r.to - t) / 0.2 + 0.5));
+      if (t > r.from - 0.1 && t < r.to + 0.1) gain *= 1 + (r.gain - 1) * ramp;
+    }
+    return Math.min(1, level * gain) * fadeIn * fadeOut;
   };
 
   return (

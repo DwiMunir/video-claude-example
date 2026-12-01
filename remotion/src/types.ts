@@ -11,6 +11,7 @@ export type CaptionStyle = {
   stroke: string | null;
   sizeScale?: number; // 1 = default size
   uppercase?: boolean;
+  holdSec?: number; // how long a caption page stays after its last word (default 0.6)
   colorOverrides?: { from: number; to: number; color?: string; stroke?: string | null; highlight?: string | null }[]; // VO-time ranges (s)
 };
 
@@ -27,6 +28,8 @@ export type FinalProps = {
   music: string | null;
   musicVolume: number;
   duckTo: number;
+  musicFadeIn?: number; // seconds, 0 = none (default 0.8)
+  musicGain?: { from: number; to: number; gain: number }[];
   words: Word[];
   captions: CaptionStyle;
   sfx: Sfx[];

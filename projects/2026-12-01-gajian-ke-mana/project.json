@@ -68,7 +68,15 @@
       "finalHit": 27,
       "tailEnd": 30
     },
-    "landmarkNotes": "drop = \"Eits!\" 11.20 (sfx-sparkle-hit). logo motif under \"keuanganmu\" 25.92 with sfx-brand-pop; \"Temi,\" itself is at 24.47 (sfx-whoosh-collapse). finalHit 27.00 = last word end 26.96 + 0.04 (target was +0.15; the beat grid puts the last accent at 27.00). Tail rings to 30.0 with no fade; −21 dB at 27.5, −37 dB at 28.5, −51 dB at 29.5 relative to full scale RMS. Music file has a 15 ms click guard at the very end only. Remotion <Audio loop> is harmless because the file is 30.0 s."
+    "landmarkNotes": "drop = \"Eits!\" 11.20 (sfx-sparkle-hit). logo motif under \"keuanganmu\" 25.92 with sfx-brand-pop; \"Temi,\" itself is at 24.47 (sfx-whoosh-collapse). finalHit 27.00 = last word end 26.96 + 0.04 (target was +0.15; the beat grid puts the last accent at 27.00). Tail rings to 30.0 with no fade; −21 dB at 27.5, −37 dB at 28.5, −51 dB at 29.5 relative to full scale RMS. Music file has a 15 ms click guard at the very end only. Remotion <Audio loop> is harmless because the file is 30.0 s.",
+    "fadeIn": 0,
+    "gainRanges": [
+      {
+        "from": 18.3,
+        "to": 20.25,
+        "gain": 1.8
+      }
+    ]
   },
   "captions": {
     "enabled": true,
@@ -79,7 +87,8 @@
     "color": "#FFFFFF",
     "highlight": "#FFD15C",
     "stroke": "#102A56",
-    "sizeScale": 1
+    "sizeScale": 1,
+    "holdSec": 0.25
   },
   "decisions": [
     {
@@ -131,6 +140,11 @@
       "date": "2026-12-01",
       "gate": "assets",
       "decision": "Assets accepted by producer: 7 character poses, 17 props (pastel blank money is the consistent money language — accepted), music edited (E minor, drop 11.20, synthesized logo motif 25.95, final hit 27.00; music stop 6.32–7.01 kept for record-scratch gag), 28 SFX/44 cues incl. temi-chirp."
+    },
+    {
+      "date": "2026-12-01",
+      "gate": "qa",
+      "decision": "QA FIX: scene fixes (PDF bubble out of caption band & ≥1 s, Selasa 1 Desember, chip/edge/duplicate/nota/header polish) sent to motion-builder; engine: music fade-in 0 (first hit on frame 1), music +5 dB during VO pause 18.3–20.25, caption hold 0.25 s, Rec.709 tags, audio trimmed to video length."
     }
   ],
   "goal": "Brand awareness & product introduction for Temi (Sigap.ai) — campaign GAJIAN KE MANA?",

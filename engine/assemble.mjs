@@ -67,8 +67,10 @@ for (const ratio of ratios) {
     visual, vo, voOffset, music,
     musicVolume: project.music?.volume ?? 0.22,
     duckTo: project.music?.duckTo ?? 0.08,
+    musicFadeIn: project.music?.fadeIn ?? 0.8,
+    musicGain: project.music?.gainRanges || [],
     words,
-    captions: { enabled: !args['no-captions'] && cap.enabled !== false, maxWords: cap.maxWords ?? 4, position: cap.position ?? 'lower', fontFamily: cap.fontFamily ?? null, fontWeight: cap.fontWeight ?? 800, color: cap.color ?? '#FFFFFF', highlight: cap.highlight ?? null, stroke: cap.stroke ?? '#000000', sizeScale: cap.sizeScale ?? 1, uppercase: !!cap.uppercase, colorOverrides: cap.colorOverrides || [] },
+    captions: { enabled: !args['no-captions'] && cap.enabled !== false, maxWords: cap.maxWords ?? 4, position: cap.position ?? 'lower', fontFamily: cap.fontFamily ?? null, fontWeight: cap.fontWeight ?? 800, color: cap.color ?? '#FFFFFF', highlight: cap.highlight ?? null, stroke: cap.stroke ?? '#000000', sizeScale: cap.sizeScale ?? 1, uppercase: !!cap.uppercase, colorOverrides: cap.colorOverrides || [], holdSec: cap.holdSec ?? 0.6 },
     sfx: sfxList.map(({ src, at, volume }) => ({ src, at, volume })),
     background: project.background || '#000000',
   };
@@ -86,7 +88,7 @@ for (const ratio of ratios) {
 
   // loudness normalise to -14 LUFS (YouTube/TikTok/IG target); video re-encoded to limited-range yuv420p (platform-safe)
   const tmp = out.replace(/\.mp4$/, '.tmp.mp4');
-  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, '-vf', 'scale=out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', args.draft ? '28' : '18', '-preset', 'medium', '-color_range', 'tv', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp]);
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', out, '-vf', 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-crf', args.draft ? '28' : '18', '-preset', 'medium', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-t', String(length), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp]);
   execFileSync('mv', [tmp, out]);
   console.log(`✔ ${out}`);
 }
